@@ -1,8 +1,9 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KDAC TECH — L’IA au service de votre entreprise</title>
-<meta name="description" content="KDAC TECH conçoit des logiciels et des agents d’intelligence artificielle pour les entreprises et les promoteurs du Maroc.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect x=%278%27 y=%278%27 width=%2710%27 height=%2748%27 rx=%273%27 fill=%27%2312163A%27/%3E%3Cpath d=%27M18 32L50 10%27 stroke=%27%2312163A%27 stroke-width=%279%27 stroke-linecap=%27round%27/%3E%3Cpath d=%27M18 32L50 54%27 stroke=%27%234361FF%27 stroke-width=%279%27 stroke-linecap=%27round%27/%3E%3Ccircle cx=%2718%27 cy=%2732%27 r=%278%27 fill=%27%2300A08B%27/%3E%3C/svg%3E">
+<meta name="description" content="KDAC TECH conçoit des logiciels et des agents d’intelligence artificielle pour les entreprises du Maroc : Komtara, l’ERP marocain tout-en-un, Mouakili et Wassit.">
+<link rel="icon" type="image/png" sizes="32x32" href="logos/kdactech-favicon-32.png">
+<link rel="apple-touch-icon" href="logos/kdactech-apple-touch-icon-180.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -26,7 +27,9 @@ a{color:#3448D1}a:hover{color:#12163A}
 .demo-form input,.demo-form select,.demo-form textarea{box-sizing:border-box;font:16px Inter,sans-serif;color:#12163A;background:#F4F6FB;border:1px solid #DDE1EE;border-radius:10px;padding:11px 12px;min-height:44px;width:100%}
 .demo-form input:focus,.demo-form select:focus,.demo-form textarea:focus{outline:2px solid #4361FF;outline-offset:1px}
 .merci{display:none;margin:8px 0 0;background:#12163A;color:#FFFFFF;border-radius:12px;padding:14px 16px;font:600 15px/22px Inter,sans-serif}
-.merci:target{display:block}
+.merci:target,.merci.visible{display:block}
+.echec{background:#B4232A}
+.demo-form button[disabled]{opacity:.6;cursor:wait}
 @media(max-width:800px){.contact-box{grid-template-columns:1fr;padding:28px 20px}.demo-form{grid-template-columns:1fr;padding:18px}}
 </style>
 </head><body>
@@ -35,7 +38,7 @@ a{color:#3448D1}a:hover{color:#12163A}
   <header style="border-bottom: 1px solid #DDE1EE; background: #FFFFFF">
     <div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px">
       <a href="#accueil" style="display: flex; align-items: center; gap: 10px; text-decoration: none" aria-label="KDAC TECH, accueil">
-        <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="10" height="48" rx="3" fill="#12163A"/><path d="M18 32 L50 10" stroke="#12163A" stroke-width="9" stroke-linecap="round"/><path d="M18 32 L50 54" stroke="#4361FF" stroke-width="9" stroke-linecap="round"/><circle cx="18" cy="32" r="8" fill="#00A08B"/></svg>
+        <img src="logos/kdactech-marque.png" width="40" height="40" alt="">
         <span style="display: flex; flex-direction: column; line-height: 1"><span style="font: 700 22px 'Space Grotesk', sans-serif; color: #12163A">KDAC</span><span style="font: 400 10px 'Space Grotesk', sans-serif; letter-spacing: 5px; color: #3448D1; margin-top: 3px">TECH</span></span>
       </a>
       <nav class="nav" aria-label="Navigation principale" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px">
@@ -52,25 +55,25 @@ a{color:#3448D1}a:hover{color:#12163A}
     <div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; gap: 56px; padding-top: 96px; padding-bottom: 96px">
       <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
         <span style="align-self: flex-start; background: #00C2A8; color: #12163A; font: 600 12px/1 Inter, sans-serif; letter-spacing: 1px; padding: 8px 12px; border-radius: 999px">L’IA AU SERVICE DE VOTRE ENTREPRISE</span>
-        <h1 style="margin: 0; font: 700 56px/60px 'Space Grotesk', sans-serif; letter-spacing: -1px">Des outils intelligents pour les entreprises et les promoteurs du Maroc</h1>
-        <p style="margin: 0; font-size: 18px; line-height: 28px; color: #C7CDF5; max-width: 560px">KDAC TECH conçoit des logiciels et des agents d’intelligence artificielle qui répondent à vos clients, trouvent les bonnes affaires et chiffrent vos projets. Vos données restent hébergées au Maroc.</p>
+        <h1 style="margin: 0; font: 700 56px/60px 'Space Grotesk', sans-serif; letter-spacing: -1px">Des outils intelligents pour les entreprises du Maroc</h1>
+        <p style="margin: 0; font-size: 18px; line-height: 28px; color: #C7CDF5; max-width: 560px">KDAC TECH conçoit des logiciels et des agents d’intelligence artificielle qui gèrent votre activité, répondent à vos clients et vous font gagner du temps. Vos données restent hébergées au Maroc.</p>
         <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px">
           <a href="#produits" class="btn btn-primary">Découvrir nos produits</a>
-          <a href="#contact" class="btn btn-ghost">Nous contacter</a>
+          <a href="#demo" class="btn btn-ghost">▶ Voir la démo (3 min)</a>
         </div>
       </div>
       <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
         <div style="background: #232A5C; border-radius: 24px; padding: 22px 24px; display: flex; gap: 16px; align-items: center">
           <div style="flex: none"><svg width="48" height="48" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="10" width="9" height="46" rx="3" fill="#FFFFFF"/><rect x="47" y="10" width="9" height="46" rx="3" fill="#FFFFFF"/><path d="M13 14 L32 38 L51 14" stroke="#4361FF" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="38" r="7" fill="#00C2A8"/></svg></div>
-          <div><div style="font: 700 20px 'Space Grotesk', sans-serif">Moudabir</div><div style="font-size: 14px; color: #C7CDF5">Vos agents IA répondent sur WhatsApp et par e-mail.</div></div>
+          <div><div style="font: 700 20px 'Space Grotesk', sans-serif">Mouakili</div><div style="font-size: 14px; color: #C7CDF5">Vos agents IA répondent sur WhatsApp et par e-mail.</div></div>
         </div>
         <div style="background: #232A5C; border-radius: 24px; padding: 22px 24px; display: flex; gap: 16px; align-items: center; margin-left: 32px">
           <div style="flex: none"><svg width="48" height="48" viewBox="0 0 64 64" aria-hidden="true"><path d="M16 32 H48" stroke="#4361FF" stroke-width="6" stroke-linecap="round"/><circle cx="14" cy="32" r="10" fill="#FFFFFF"/><circle cx="50" cy="32" r="10" fill="#00C2A8"/><circle cx="32" cy="32" r="6" fill="#C6D0FF"/></svg></div>
           <div><div style="font: 700 20px 'Space Grotesk', sans-serif">Wassit</div><div style="font-size: 14px; color: #C7CDF5">Cédants et repreneurs d’entreprises se trouvent.</div></div>
         </div>
         <div style="background: #232A5C; border-radius: 24px; padding: 22px 24px; display: flex; gap: 16px; align-items: center">
-          <div style="flex: none"><svg width="48" height="48" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="36" width="11" height="20" rx="3" fill="#FFFFFF"/><rect x="26" y="24" width="11" height="32" rx="3" fill="#4361FF"/><rect x="44" y="14" width="11" height="42" rx="3" fill="#FBBF24"/><circle cx="49.5" cy="8" r="5.5" fill="#00C2A8"/></svg></div>
-          <div><div style="font: 700 20px 'Space Grotesk', sans-serif">Moutawir</div><div style="font-size: 14px; color: #C7CDF5">Le simulateur qui chiffre un terrain en quelques minutes.</div></div>
+          <div style="flex: none"><img src="logos/komtara-icone.png" width="40" height="40" alt="" style="border-radius:10px"></div>
+          <div><div style="font: 700 20px 'Space Grotesk', sans-serif">Komtara</div><div style="font-size: 14px; color: #C7CDF5">L’ERP marocain tout-en-un, conforme au CGI.</div></div>
         </div>
       </div>
     </div>
@@ -84,7 +87,7 @@ a{color:#3448D1}a:hover{color:#12163A}
       </div>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
         <article style="border: 1px solid #DDE1EE; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
-          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><span style="display: flex; align-items: center; gap: 10px"><svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="10" width="9" height="46" rx="3" fill="#12163A"/><rect x="47" y="10" width="9" height="46" rx="3" fill="#12163A"/><path d="M13 14 L32 38 L51 14" stroke="#4361FF" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="38" r="7" fill="#00A08B"/></svg><span style="font: 700 28px 'Space Grotesk', sans-serif">Moudabir</span></span><span style="background: #00C2A8; color: #12163A; font: 600 12px Inter, sans-serif; padding: 6px 10px; border-radius: 999px">Janvier 2027</span></div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><span style="display: flex; align-items: center; gap: 10px"><svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="10" width="9" height="46" rx="3" fill="#12163A"/><rect x="47" y="10" width="9" height="46" rx="3" fill="#12163A"/><path d="M13 14 L32 38 L51 14" stroke="#4361FF" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="38" r="7" fill="#00A08B"/></svg><span style="font: 700 28px 'Space Grotesk', sans-serif">Mouakili</span></span><span style="background: #00C2A8; color: #12163A; font: 600 12px Inter, sans-serif; padding: 6px 10px; border-radius: 999px">Janvier 2027</span></div>
           <p style="margin: 0; font-size: 16px; line-height: 24px; color: #4A5070">Des agents IA spécialisés qui travaillent pour votre entreprise, jour et nuit.</p>
           <ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 26px">
             <li>Réponses aux clients sur WhatsApp, 24 h/24</li>
@@ -94,7 +97,7 @@ a{color:#3448D1}a:hover{color:#12163A}
           <a href="#contact" style="margin-top: auto; font: 600 15px Inter, sans-serif">Demander une démo →</a>
         </article>
         <article style="border: 1px solid #DDE1EE; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
-          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><span style="display: flex; align-items: center; gap: 10px"><svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><path d="M16 32 H48" stroke="#4361FF" stroke-width="6" stroke-linecap="round"/><circle cx="14" cy="32" r="10" fill="#12163A"/><circle cx="50" cy="32" r="10" fill="#00A08B"/><circle cx="32" cy="32" r="6" fill="#C6D0FF"/></svg><span style="font: 700 28px 'Space Grotesk', sans-serif">Wassit</span></span><span style="background: #F4F6FB; color: #4A5070; border: 1px solid #DDE1EE; font: 600 12px Inter, sans-serif; padding: 6px 10px; border-radius: 999px">Bientôt</span></div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><span style="display: flex; align-items: center; gap: 10px"><svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><path d="M16 32 H48" stroke="#4361FF" stroke-width="6" stroke-linecap="round"/><circle cx="14" cy="32" r="10" fill="#12163A"/><circle cx="50" cy="32" r="10" fill="#00A08B"/><circle cx="32" cy="32" r="6" fill="#C6D0FF"/></svg><span style="font: 700 28px 'Space Grotesk', sans-serif">Wassit</span></span><span style="background: #00C2A8; color: #12163A; font: 600 12px Inter, sans-serif; padding: 6px 10px; border-radius: 999px">Janvier 2027</span></div>
           <p style="margin: 0; font-size: 16px; line-height: 24px; color: #4A5070">La plateforme marocaine de la cession d’entreprises et de fonds de commerce.</p>
           <ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 26px">
             <li>Annonces de cession vérifiées</li>
@@ -104,16 +107,31 @@ a{color:#3448D1}a:hover{color:#12163A}
           <a href="#contact" style="margin-top: auto; font: 600 15px Inter, sans-serif">Être prévenu du lancement →</a>
         </article>
         <article style="border: 1px solid #DDE1EE; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
-          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><span style="display: flex; align-items: center; gap: 10px"><svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="36" width="11" height="20" rx="3" fill="#12163A"/><rect x="26" y="24" width="11" height="32" rx="3" fill="#4361FF"/><rect x="44" y="14" width="11" height="42" rx="3" fill="#D97706"/><circle cx="49.5" cy="8" r="5.5" fill="#00A08B"/></svg><span style="font: 700 28px 'Space Grotesk', sans-serif">Moutawir</span></span><span style="background: #F4F6FB; color: #4A5070; border: 1px solid #DDE1EE; font: 600 12px Inter, sans-serif; padding: 6px 10px; border-radius: 999px">Bientôt</span></div>
-          <p style="margin: 0; font-size: 16px; line-height: 24px; color: #4A5070">L’outil d’analyse de terrains pensé pour les promoteurs immobiliers.</p>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><span style="display: flex; align-items: center; gap: 10px"><img src="logos/komtara-icone.png" width="36" height="36" alt="" style="border-radius: 9px"><span style="font: 700 28px 'Space Grotesk', sans-serif">Komtara</span></span><span style="background: #00C2A8; color: #12163A; font: 600 12px Inter, sans-serif; padding: 6px 10px; border-radius: 999px">Disponible</span></div>
+          <p style="margin: 0; font-size: 16px; line-height: 24px; color: #4A5070">L’ERP marocain tout-en-un : trésorerie, ventes, stock, achats, comptabilité et paie.</p>
           <ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 26px">
-            <li>Simulateur de projet complet</li>
-            <li>Frais d’acte et charges calculés</li>
-            <li>Comparaison de plusieurs terrains</li>
+            <li>Factures conformes au CGI (ICE, article 145)</li>
+            <li>Agent IA intégré</li>
+            <li>Données hébergées au Maroc</li>
           </ul>
-          <a href="#contact" style="margin-top: auto; font: 600 15px Inter, sans-serif">Être prévenu du lancement →</a>
+          <a href="#demo" style="margin-top: auto; font: 600 15px Inter, sans-serif">Voir la démo →</a>
         </article>
       </div>
+    </div>
+  </section>
+
+  <section id="demo" style="background: #12163A; color: #FFFFFF; padding: 96px 0">
+    <div class="wrap" style="display: flex; flex-direction: column; gap: 32px; align-items: center">
+      <div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px; text-align: center">
+        <span style="font: 600 12px Inter, sans-serif; letter-spacing: 1px; color: #00C2A8">DÉMONSTRATION</span>
+        <h2 style="margin: 0; font: 700 40px/48px 'Space Grotesk', sans-serif; letter-spacing: -1px">Komtara en 3 minutes</h2>
+        <p style="margin: 0; font-size: 18px; line-height: 28px; color: #C7CDF5">De la création de la société à l’encaissement de la première facture : devis, commande, livraison, facture conforme et tableau de bord.</p>
+      </div>
+      <video controls preload="none" playsinline poster="video/komtara-demo-affiche.jpg" style="width: 100%; max-width: 1040px; aspect-ratio: 16 / 9; border-radius: 20px; background: #0B0E26; box-shadow: 0 24px 60px rgba(0,0,0,.35)">
+        <source src="video/komtara-demo.mp4" type="video/mp4">
+        Votre navigateur ne peut pas lire cette vidéo.
+      </video>
+      <a href="#contact" class="btn btn-primary">Demander une démo personnalisée</a>
     </div>
   </section>
 
@@ -166,11 +184,13 @@ a{color:#3448D1}a:hover{color:#12163A}
           <h2 style="margin: 0; font: 700 36px/44px 'Space Grotesk', sans-serif; letter-spacing: -1px; color: #12163A">Demandez une démo</h2>
           <p style="margin: 0; font-size: 16px; line-height: 24px; color: #12163A">Dites-nous en quelques mots ce que vous cherchez : nous vous recontactons sous 24 heures ouvrées pour organiser une démonstration.</p>
           <p style="margin: 0; font-size: 16px; line-height: 24px; color: #12163A">Vous pouvez aussi écrire directement à <strong>contact@kdactech.com</strong>.</p>
-          <p id="merci" class="merci">Merci ! Votre demande a bien été envoyée. Nous revenons vers vous très vite.</p>
+          <p id="merci" class="merci" role="status">Merci ! Votre demande a bien été envoyée. Nous revenons vers vous très vite.</p>
+          <p id="echec" class="merci echec" role="alert">Votre demande n’a pas pu partir. Réessayez dans un instant, ou écrivez-nous à contact@kdactech.com.</p>
         </div>
-        <form class="demo-form" action="https://formsubmit.co/contact@kdactech.com" method="POST">
+        <form class="demo-form" action="https://formsubmit.co/f635a95653323b96ef00268f5a28ad23" method="POST">
           <input type="hidden" name="_subject" value="Nouvelle demande de démo — kdactech.com">
           <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
           <input type="hidden" name="_next" value="https://www.kdactech.com/#merci">
           <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
           <label>Nom et prénom<input name="Nom" required autocomplete="name"></label>
@@ -179,9 +199,9 @@ a{color:#3448D1}a:hover{color:#12163A}
           <label>Téléphone<input type="tel" name="Téléphone" autocomplete="tel"></label>
           <label class="full">Produit qui vous intéresse
             <select name="Produit">
-              <option>Moudabir — agent IA pour la gestion</option>
+              <option>Mouakili — agent IA pour la gestion</option>
               <option>Wassit — cession d'entreprises</option>
-              <option>Moutawir — promotion immobilière</option>
+              <option>Komtara — ERP de gestion</option>
               <option>Autre / je ne sais pas encore</option>
             </select>
           </label>
@@ -208,4 +228,25 @@ a{color:#3448D1}a:hover{color:#12163A}
     </div>
   </footer>
 </div>
+<script>
+// Envoi de la demande de démo sans quitter la page : le visiteur voit toujours le résultat.
+(function () {
+  var form = document.querySelector('.demo-form');
+  if (!form || !window.fetch) return;
+  var ok = document.getElementById('merci'), ko = document.getElementById('echec'), btn = form.querySelector('button[type=submit]');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    ok.classList.remove('visible'); ko.classList.remove('visible');
+    var label = btn.textContent; btn.disabled = true; btn.textContent = 'Envoi en cours…';
+    fetch('https://formsubmit.co/ajax/f635a95653323b96ef00268f5a28ad23', { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d && (d.success === true || d.success === 'true')) { form.reset(); ok.classList.add('visible'); ok.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+        else { ko.classList.add('visible'); }
+      })
+      .catch(function () { ko.classList.add('visible'); })
+      .then(function () { btn.disabled = false; btn.textContent = label; });
+  });
+})();
+</script>
 </body></html>
