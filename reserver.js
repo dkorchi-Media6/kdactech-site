@@ -1,13 +1,10 @@
 /* v165 — Réservation d'essai de Komtara : formulaire de www.kdactech.com, envoyé au serveur Komtara.
-   Mêmes contrôles que le serveur (qui les refait tous) : ICE à 15 chiffres, RC pour les sociétés, e-mail professionnel,
+   Mêmes contrôles que le serveur (qui les refait tous) : ICE à 15 chiffres, RC pour les sociétés, e-mail valide (v166 : toutes les adresses acceptées),
    mobile 06/07 obligatoire, fixe 05 facultatif, accord sur les données. */
 (function(){
   var API = (document.documentElement.getAttribute("data-api-komtara") || "https://www.komtara.com");
   var f = document.querySelector("form.essai-form"); if(!f) return;
   var SOCIETES = ["SARL","SARL AU","SA","SNC"];
-  var GRATUITS = ["gmail.com","googlemail.com","hotmail.com","hotmail.fr","outlook.com","outlook.fr","live.com","live.fr","msn.com","yahoo.com","yahoo.fr","ymail.com",
-    "rocketmail.com","icloud.com","me.com","mac.com","aol.com","aol.fr","gmx.com","gmx.fr","gmx.net","mail.com","protonmail.com","proton.me","pm.me","yandex.com",
-    "yandex.ru","zoho.com","zohomail.com","laposte.net","orange.fr","wanadoo.fr","free.fr","sfr.fr","tutanota.com","tuta.io","hey.com","inbox.com","qq.com","163.com","mail.ru","caramail.com"];
   var act = f.querySelector('[name="activite"]');
   function remplir(L){
     act.innerHTML = '<option value="">Choisissez…</option>' + L.map(function(x){var o=document.createElement("option");o.textContent=x;return o.outerHTML}).join("") + '<option>Autre</option>';
@@ -53,9 +50,7 @@
     if(!d.activite) E.push(["activite","Choisissez l'activité."]);
     if(!d.nom) E.push(["nom","Indiquez votre nom et prénom."]);
     if(!d.fonction) E.push(["fonction","Indiquez votre fonction."]);
-    var dom=d.email.split("@")[1]||"";
     if(!/^[^@\s,;<>]+@([A-Za-z0-9-]+\.)+[A-Za-z]{2,}$/.test(d.email)) E.push(["email","Adresse e-mail incorrecte."]);
-    else if(GRATUITS.indexOf(dom)>=0) E.push(["email","Indiquez l'e-mail de votre entreprise : les messageries gratuites (Gmail, Hotmail, Outlook, Yahoo…) ne sont pas acceptées."]);
     var m=tel(d.mobile); if(!m || "67".indexOf(m.charAt(1))<0) E.push(["mobile","Numéro marocain commençant par 06 ou 07."]);
     if(d.fixe){ var x=tel(d.fixe); if(!x || x.charAt(1)!=="5") E.push(["fixe","Numéro marocain commençant par 05."]) }
     if(!d.accord) E.push(["accord","Cochez la case pour continuer."]);
