@@ -1,413 +1,462 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KDAC TECH — Komtara, le logiciel de gestion des entreprises marocaines</title>
-<meta name="description" content="KDAC TECH, éditeur marocain de logiciels de gestion : Komtara, progiciel de gestion intégré (PGI, ou ERP) pour les entreprises marocaines, Mouakili et Promoteur immobilier.">
-<link rel="icon" href="favicon.ico?v=2" sizes="any">
-<link rel="apple-touch-icon" href="logos/kdactech-apple-touch-icon-180.png">
-<link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-sans-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/ibm-plex-sans-latin-700-normal.woff2) format("woff2")}
-:root{--encre:#0F1333;--texte:#30354F;--doux:#5F6580;--bleu:#3448D1;--bleu-f:#2737A8;--bleu-c:#EEF0FD;--fond:#F7F8FA;--ligne:#E4E6EE;--blanc:#fff;--r:14px}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--blanc);color:var(--texte);font:400 17px/1.6 "IBM Plex Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-a{color:var(--bleu)}a:hover{color:var(--encre)}
-img,video{max-width:100%}
-.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
-h1,h2,h3{color:var(--encre);font-weight:600;margin:0;text-wrap:balance}
-h1{font-size:clamp(38px,5.6vw,68px);line-height:1.04;letter-spacing:-.035em}
-h2{font-size:clamp(30px,3.6vw,46px);line-height:1.1;letter-spacing:-.03em}
-h3{font-size:19px;line-height:1.3;letter-spacing:-.01em}
-p{margin:0}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;font:600 16px/1 "IBM Plex Sans",sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
-.btn-p{background:var(--encre);color:#fff}.btn-p:hover{background:#262B5C;color:#fff}
-.btn-b{background:var(--bleu);color:#fff}.btn-b:hover{background:var(--bleu-f);color:#fff}
-.btn-s{border-color:var(--ligne);color:var(--encre);background:#fff;box-shadow:0 1px 2px rgba(15,19,51,.05)}.btn-s:hover{border-color:#C5C9D8;color:var(--encre)}
-.btn:active{transform:translateY(1px)}
-:focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
-.sur{font-size:14px;font-weight:600;color:var(--bleu);margin-bottom:14px;display:block}
-
-/* en-tête */
-.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
-.top.ombre{border-bottom-color:var(--ligne)}
-.top .wrap{display:flex;align-items:center;gap:32px;min-height:68px}
-.marque{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--encre);font-weight:700;font-size:18px;letter-spacing:.02em;white-space:nowrap}
-.nav{display:flex;gap:28px;align-items:center}
-.nav a{color:var(--texte);text-decoration:none;font-size:15px;font-weight:500}.nav a:hover{color:var(--encre)}
-.droite{margin-left:auto;display:flex;align-items:center;gap:18px}
-.tel{font-size:15px;font-weight:600;color:var(--encre);text-decoration:none;white-space:nowrap}
-.top .btn{min-height:40px;padding:0 16px;font-size:15px}
-
-/* haut de page */
-.hero{position:relative;padding:88px 0 0;text-align:center;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:auto -20% -10% -20%;height:70%;background:radial-gradient(60% 60% at 50% 70%,rgba(52,72,209,.13),rgba(52,72,209,0) 70%);pointer-events:none}
-.pastille{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border:1px solid var(--ligne);border-radius:999px;font-size:14px;font-weight:500;color:var(--encre);text-decoration:none;background:#fff;box-shadow:0 1px 2px rgba(15,19,51,.04)}
-.pastille b{background:var(--bleu-c);color:var(--bleu);font-weight:600;border-radius:999px;padding:3px 10px}
-.pastille .court{display:none}
-.pastille:hover{border-color:#C5C9D8;color:var(--encre)}
-.hero h1{max-width:980px;margin:28px auto 0}
-.hero h1 em{font-style:normal;color:var(--bleu)}
-.chapo{font-size:clamp(17px,1.6vw,20px);color:var(--doux);max-width:680px;margin:24px auto 0;line-height:1.55}
-.hero-act{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
-.hero-note{font-size:14px;color:var(--doux);margin-top:16px}
-.fenetre{position:relative;margin:64px auto 0;max-width:1120px;border:1px solid var(--ligne);border-radius:16px 16px 0 0;border-bottom:0;background:#fff;box-shadow:0 30px 80px -30px rgba(15,19,51,.35),0 0 0 6px rgba(255,255,255,.6);overflow:hidden}
-.barre{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--ligne);background:#FAFAFC}
-.barre i{width:11px;height:11px;border-radius:50%;display:block}
-.barre i:nth-child(1){background:#FF5F57}.barre i:nth-child(2){background:#FEBC2E}.barre i:nth-child(3){background:#28C840}
-.barre span{flex:1;text-align:center;font-size:13px;color:var(--doux);margin-right:40px}
-.fenetre video{display:block;width:100%;aspect-ratio:16/9;background:#EFEDE6}
-.son{position:absolute;right:16px;bottom:16px;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:rgba(15,19,51,.82);color:#fff;font:600 14px "IBM Plex Sans",sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
-.son:hover{background:var(--encre)}
-
-/* faits */
-.faits{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne);background:#fff;position:relative}
-.faits div{padding:28px 28px;border-left:1px solid var(--ligne)}.faits div:first-child{border-left:0}
-.faits b{display:block;color:var(--encre);font-size:16px;font-weight:600}.faits span{font-size:15px;color:var(--doux)}
-
-section{padding:120px 0}
-.fond{background:var(--fond)}
-.intro{max-width:720px;margin-bottom:56px}
-.intro.centre{margin-left:auto;margin-right:auto;text-align:center}
-.intro p{color:var(--doux);font-size:19px;margin-top:18px}
-
-/* modules en onglets */
-.onglets{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:48px;align-items:start}
-.liste{display:flex;flex-direction:column;gap:4px}
-.liste button{all:unset;box-sizing:border-box;cursor:pointer;padding:18px 20px;border-radius:12px;border:1px solid transparent;display:block;position:relative;transition:background .15s,border-color .15s}
-.liste button b{display:block;color:var(--encre);font-size:17px;font-weight:600}
-.liste button span{display:block;color:var(--doux);font-size:15px;line-height:1.5;margin-top:4px;max-height:0;overflow:hidden;opacity:0;transition:max-height .3s,opacity .3s,margin .3s}
-.liste button:hover{background:var(--fond)}
-.liste button[aria-selected="true"]{background:#fff;border-color:var(--ligne);box-shadow:0 1px 2px rgba(15,19,51,.04),0 12px 24px -16px rgba(15,19,51,.18)}
-.liste button[aria-selected="true"] span{max-height:120px;opacity:1}
-.liste button[aria-selected="true"]::before{content:"";position:absolute;left:-1px;top:16px;bottom:16px;width:3px;border-radius:3px;background:var(--bleu)}
-.liste button:focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
-.scene{background:linear-gradient(160deg,#EEF0FD 0%,#F7F8FA 55%,#ECEFF5 100%);border:1px solid var(--ligne);border-radius:20px;padding:40px;min-height:560px;display:flex;align-items:center;justify-content:center}
-.scene figure{margin:0;width:100%;display:none}
-.scene figure.actif{display:block;animation:entre .35s ease-out}
-.scene img{display:block;margin:0 auto;border-radius:12px;border:1px solid var(--ligne);background:#fff;box-shadow:0 24px 60px -24px rgba(15,19,51,.35);max-height:520px;width:auto;height:auto;max-width:100%}
-.scene figcaption{text-align:center;font-size:14px;color:var(--doux);margin-top:18px}
-@keyframes entre{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.aussi{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
-.aussi div{border:1px solid var(--ligne);border-radius:var(--r);padding:20px 22px;background:#fff}
-.aussi b{display:block;color:var(--encre);font-weight:600}.aussi span{font-size:15px;color:var(--doux)}
-
-/* pourquoi */
-.trois{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.carte{background:#fff;border:1px solid var(--ligne);border-radius:18px;padding:32px;display:flex;flex-direction:column;gap:12px}
-.carte .ic{width:44px;height:44px;border-radius:12px;background:var(--bleu-c);display:flex;align-items:center;justify-content:center;margin-bottom:8px}
-.carte p{color:var(--doux);font-size:16px}
-.carte ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
-.carte li{display:flex;gap:10px;font-size:15px;color:var(--texte)}
-.carte li::before{content:"";flex:none;width:16px;height:16px;margin-top:4px;border-radius:50%;background:var(--bleu-c) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%233448D1' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
-
-/* produits */
-.produits{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:20px}
-.prod{border:1px solid var(--ligne);border-radius:18px;padding:32px;background:#fff;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden}
-.prod.principal{background:var(--encre);border-color:var(--encre);color:#C9CDE6}
-.prod.principal h3{color:#fff}.prod.principal p{color:#C9CDE6}
-.prod.principal::after{content:"";position:absolute;right:-80px;bottom:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(closest-side,rgba(52,72,209,.55),rgba(52,72,209,0))}
-.etiq{align-self:flex-start;font-size:13px;font-weight:600;border-radius:999px;padding:4px 12px;background:var(--bleu-c);color:var(--bleu)}
-.prod.principal .etiq{background:rgba(255,255,255,.12);color:#fff}
-.prod h3{font-size:22px}
-.prod p{color:var(--doux);font-size:16px;flex:1}
-.prod a{font-weight:600;font-size:15px;text-decoration:none;position:relative;z-index:1}
-.prod.principal a{color:#fff}
-.prod .ar{font-weight:500;font-size:16px;color:var(--doux);margin-left:6px}
-
-/* histoire */
-.frise{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative}
-.frise::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:linear-gradient(90deg,var(--ligne),var(--bleu))}
-.frise li{padding:36px 24px 0 0;position:relative}
-.frise li::before{content:"";position:absolute;top:0;left:0;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid #B9BED0}
-.frise li:last-child::before{background:var(--bleu);border-color:var(--bleu);box-shadow:0 0 0 6px var(--bleu-c)}
-.frise .an{font-weight:600;color:var(--bleu);font-size:15px}
-.frise h3{font-size:18px;margin:6px 0 8px}
-.frise p{font-size:15px;color:var(--doux);line-height:1.55}
-
-/* formulaires (repris tels quels) */
-.demo-form{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;background:#fff;border:1px solid var(--ligne);border-radius:18px;padding:32px;box-shadow:0 24px 60px -36px rgba(15,19,51,.3)}
-.demo-form label{display:flex;flex-direction:column;gap:6px;font:600 14px/20px "IBM Plex Sans",sans-serif;color:var(--encre)}
-.demo-form .full{grid-column:1/-1}
-.demo-form input,.demo-form select,.demo-form textarea{font:16px "IBM Plex Sans",sans-serif;color:var(--encre);background:#fff;border:1px solid #CDD1DE;border-radius:10px;padding:11px 12px;min-height:46px;width:100%}
-.demo-form input:focus,.demo-form select:focus,.demo-form textarea:focus{outline:2px solid var(--bleu);outline-offset:1px;border-color:var(--bleu)}
-.demo-form button{min-height:52px;border-radius:10px;font:600 16px "IBM Plex Sans",sans-serif;background:var(--encre);color:#fff;border:0;cursor:pointer}
-.demo-form button:hover{background:#262B5C}
-.essai-form .sec{grid-column:1/-1;font:600 13px/18px "IBM Plex Sans",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--doux);margin:8px 0 -4px}
-.essai-form .sec:first-child{margin-top:0}
-.essai-form .opt,.essai-form .aide{font-weight:400;color:var(--doux);font-size:13px}
-.essai-form .accord{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400}
-.essai-form .accord input{width:20px;min-height:20px;height:20px;margin:0;flex:none;accent-color:var(--bleu)}
-.essai-note{grid-column:1/-1;margin:0;font-size:13px;color:var(--doux);line-height:1.5}
-.msg-err{font-size:13px;line-height:1.4;font-weight:500;color:#9B1C1C}.msg-err~.aide{display:none}.demo-form [aria-invalid="true"]{border-color:#B4232A;background:#FFF7F7}.demo-form button[disabled]{opacity:.6;cursor:wait}
-.deux{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);gap:64px;align-items:start}
-.etapes{margin:28px 0 0;padding:0;list-style:none;counter-reset:e;display:flex;flex-direction:column;gap:16px}
-.etapes li{display:grid;grid-template-columns:32px 1fr;gap:14px;counter-increment:e;font-size:16px;align-items:start}
-.etapes li::before{content:counter(e);width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid var(--ligne);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;color:var(--bleu)}
-.etapes b{color:var(--encre)}
-.coord{margin-top:28px;display:flex;flex-direction:column;gap:8px;font-size:16px}
-.coord b{color:var(--encre)}
-.merci{display:none;margin:20px 0 0;background:var(--encre);color:#fff;border-radius:10px;padding:14px 16px;font-weight:600;font-size:15px}.merci:target,.merci.visible{display:block}.echec{background:#9B1C1C}
-
-/* questions */
-.faq{max-width:820px;margin:0 auto;border-top:1px solid var(--ligne)}
-.faq details{border-bottom:1px solid var(--ligne)}
-.faq summary{list-style:none;cursor:pointer;padding:24px 40px 24px 0;font-size:18px;font-weight:600;color:var(--encre);position:relative}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"";position:absolute;right:6px;top:50%;width:12px;height:12px;margin-top:-8px;border-right:2px solid var(--doux);border-bottom:2px solid var(--doux);transform:rotate(45deg);transition:transform .2s}
-.faq details[open] summary::after{transform:rotate(-135deg);margin-top:-2px}
-.faq details p{padding:0 40px 24px 0;color:var(--doux)}
-
-/* appel final */
-.final{padding:0 0 120px}
-.bande{background:radial-gradient(70% 90% at 50% 120%,#2F40B8 0%,rgba(47,64,184,0) 70%),var(--encre);border-radius:24px;padding:72px 48px;text-align:center;position:relative;overflow:hidden}
-.bande h2{color:#fff;position:relative}.bande p{color:#C9CDE6;position:relative;margin:16px auto 0;max-width:560px;font-size:18px}
-.bande .hero-act{position:relative}
-.bande .btn-s{background:transparent;color:#fff;border-color:rgba(255,255,255,.3);box-shadow:none}.bande .btn-s:hover{border-color:#fff;color:#fff}
-
-footer{border-top:1px solid var(--ligne);padding:56px 0 40px;font-size:15px;color:var(--doux)}
-.pied{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}
-.pied b{display:block;color:var(--encre);margin-bottom:12px;font-size:15px}
-.pied a{display:block;color:var(--doux);text-decoration:none;margin:6px 0}.pied a:hover{color:var(--encre)}
-.mentions{margin-top:40px;padding-top:24px;border-top:1px solid var(--ligne);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-
-/* apparition au défilement */
-.js .rev{opacity:0;transform:translateY(16px);transition:opacity .6s ease-out,transform .6s ease-out}
-.js .rev.vu{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rev{opacity:1;transform:none;transition:none}.scene figure.actif{animation:none}}
-
-@media(max-width:1000px){
- .nav,.tel{display:none}
- .onglets{grid-template-columns:1fr;gap:24px}
- .liste{flex-direction:row;overflow-x:auto;gap:8px;padding-bottom:4px}
- .liste button{flex:none;padding:10px 16px;border-color:var(--ligne);border-radius:999px}
- .liste button span,.liste button::before{display:none}
- .liste button b{font-size:15px}
- .scene{padding:20px;min-height:0}
- .aussi,.faits{grid-template-columns:1fr 1fr}
- .faits div:nth-child(3){border-left:0}.faits div:nth-child(-n+2){border-bottom:1px solid var(--ligne)}
- .trois,.produits{grid-template-columns:1fr}
- .frise{grid-template-columns:1fr}.frise::before{left:7px;right:auto;top:0;bottom:0;width:2px;height:auto;background:linear-gradient(180deg,var(--ligne),var(--bleu))}
- .frise li{padding:0 0 28px 40px}
- .deux{grid-template-columns:1fr;gap:32px}
- .pied{grid-template-columns:1fr 1fr}
-}
-@media(max-width:640px){
- .wrap{padding:0 20px}
- section{padding:80px 0}
- .hero{padding-top:56px}
- .top .btn{padding:0 12px;font-size:14px}
- .pastille .long{display:none}.pastille .court{display:inline}
- .fenetre{margin-top:44px;border-radius:12px 12px 0 0}
- .barre span{display:none}
- .son{right:10px;bottom:10px;min-height:36px;font-size:13px}
- .faits{grid-template-columns:1fr}.faits div{border-left:0!important;border-bottom:1px solid var(--ligne);padding:18px 20px}.faits div:last-child{border-bottom:0}
- .aussi{grid-template-columns:1fr}
- .demo-form{grid-template-columns:1fr;padding:20px}
- .bande{padding:56px 24px;border-radius:18px}
- .pied{grid-template-columns:1fr}
-}
-</style></head><body>
-<script>document.documentElement.classList.add('js')</script>
+<html lang="fr-MA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KDAC TECH — Logiciels métiers et agents IA au Maroc</title>
+<meta name="description" content="Éditeur marocain de logiciels métiers et d’agents IA : ERP Komtara, Mounaach Akari, Wassit et MounassiQ. Données hébergées au Maroc, conformes à la loi 09-08.">
+<link rel="canonical" href="https://www.kdactech.com/">
+<link rel="alternate" hreflang="fr-MA" href="https://www.kdactech.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KDAC TECH">
+<meta property="og:locale" content="fr_MA">
+<meta property="og:title" content="KDAC TECH — Logiciels métiers et agents IA au Maroc">
+<meta property="og:description" content="Éditeur marocain de logiciels métiers et d’agents IA : ERP Komtara, Mounaach Akari, Wassit et MounassiQ. Données hébergées au Maroc, conformes à la loi 09-08.">
+<meta property="og:url" content="https://www.kdactech.com/">
+<meta property="og:image" content="https://www.kdactech.com/assets/img/og-kdactech.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#12163a">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.kdactech.com/#organisation","name":"KDAC TECH","legalName":"KDAC TECH SARL AU","url":"https://www.kdactech.com/","logo":"https://www.kdactech.com/assets/img/kdactech-logo-512.png","email":"contact@kdactech.com","telephone":"+212520071581","foundingDate":"2026","identifier":[{"@type":"PropertyValue","propertyID":"ICE","value":"004094967000080"}],"address":{"@type":"PostalAddress","streetAddress":"294 Espace Anfa, bd Yacoub El Mansour, bureau 16","postalCode":"20230","addressLocality":"Casablanca","addressCountry":"MA"},"areaServed":{"@type":"Country","name":"Maroc"},"contactPoint":[{"@type":"ContactPoint","contactType":"sales","email":"contact@kdactech.com","telephone":"+212520071581","areaServed":"MA","availableLanguage":["fr","ar"]}]},{"@type":"WebSite","@id":"https://www.kdactech.com/#site","url":"https://www.kdactech.com/","name":"KDAC TECH","inLanguage":"fr-MA","publisher":{"@id":"https://www.kdactech.com/#organisation"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
 <header class="top"><div class="wrap">
- <a class="marque" href="#accueil"><img src="logos/kdactech-marque.png" width="32" height="32" alt="">KDAC TECH</a>
- <nav class="nav" aria-label="Navigation principale"><a href="#komtara">Komtara</a><a href="#pourquoi">Pourquoi Komtara</a><a href="#produits">Nos logiciels</a><a href="#histoire">Notre histoire</a><a href="#questions">Questions</a></nav>
- <div class="droite"><a class="tel" href="tel:+212520071581">05 20 07 15 81</a><a class="btn btn-p" href="#essai">Réservez votre essai</a></div>
+<a class="brand" href="/" aria-label="KDAC TECH, accueil"><img src="/assets/img/kdactech-marque.png" width="34" height="34" alt="">KDAC TECH</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="nav" id="nav" aria-label="Navigation principale"><a href="/produits/komtara/">Komtara</a><a href="/produits/mounaach-akari/">Mounaach Akari</a><a href="/produits/wassit/">Wassit</a><a href="/produits/mounassiq/">MounassiQ</a><a href="/services/">Services</a><a href="/securite-donnees/">Sécurité</a><a class="btn btn-p" href="/contact/">Demander une démo</a></nav>
 </div></header>
+<main id="main">
+<section class="hero">
+<div class="wrap">
+<div>
+<p class="kicker">Éditeur de logiciels à Casablanca</p>
+<h1>Logiciels métiers et agents IA pour les entreprises et promoteurs immobiliers au Maroc</h1>
+<p class="lead">KDAC TECH conçoit et édite quatre logiciels : un ERP pour gérer l’entreprise, un outil de faisabilité pour les promoteurs, une plateforme de cession d’entreprises et des agents IA. Vos données restent hébergées au Maroc.</p>
+<div class="actions"><a class="btn btn-p" href="/contact/">Demander une démo</a><a class="btn btn-s" href="#produits">Voir les logiciels</a></div>
+<ul class="proof">
+<li>Serveurs au Maroc</li><li>Conforme à la loi 09-08</li><li>Factures conformes au CGI</li><li>Équipe à Casablanca, clients partout au Maroc</li>
+</ul>
+</div>
+<figure class="scene"><button class="pause" type="button" aria-pressed="false">Mettre en pause</button><svg viewBox="0 0 640 430" role="img" aria-labelledby="kt-t kt-d" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+<title id="kt-t">Komtara : de la livraison à l'écriture comptable</title>
+<desc id="kt-d">Un document avance du devis au bon de livraison, à la facture puis à l'écriture comptable. Le stock réel et le stock virtuel diminuent, la facture se remplit et l'écriture CGNC est contrôlée équilibrée.</desc>
+<style>
+.kt-c{fill:var(--card);stroke:var(--line)}
+.kt-s{fill:var(--bg2)}
+.kt-i{fill:var(--ink)}.kt-m{fill:var(--muted)}.kt-a{fill:var(--accent)}
+.kt-l{stroke:var(--line2);stroke-width:2;fill:none}
+.kt-t{font-size:13px}.kt-b{font-weight:600}.kt-h{font-size:15px;font-weight:600}
+.kt-n{font-variant-numeric:tabular-nums}
+.kt-dot{animation:kt-move 10s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes kt-move{0%,12%{transform:translateX(0)}22%,40%{transform:translateX(150px)}50%,62%{transform:translateX(300px)}72%,100%{transform:translateX(450px)}}
+.kt-st{animation:kt-step 10s infinite}
+.kt-st2{animation-delay:1.9s}.kt-st3{animation-delay:4.4s}.kt-st4{animation-delay:6.6s}
+@keyframes kt-step{0%{fill:var(--card)}6%,92%{fill:var(--mint-bg)}100%{fill:var(--card)}}
+.kt-row{animation:kt-in 10s infinite}
+.kt-r2{animation-delay:.25s}.kt-r3{animation-delay:.5s}.kt-r4{animation-delay:.75s}
+@keyframes kt-in{0%,40%{opacity:0;transform:translateY(6px)}48%,94%{opacity:1;transform:none}100%{opacity:0}}
+.kt-bar{transform-box:fill-box;transform-origin:left center}
+.kt-real{animation:kt-real 10s infinite}
+@keyframes kt-real{0%,28%{transform:scaleX(1)}38%,92%{transform:scaleX(.78)}100%{transform:scaleX(1)}}
+.kt-virt{animation:kt-virt 10s infinite}
+@keyframes kt-virt{0%,6%{transform:scaleX(1)}16%,92%{transform:scaleX(.78)}100%{transform:scaleX(1)}}
+.kt-ok{animation:kt-ok 10s infinite}
+.kt-o2{animation-delay:.3s}.kt-o3{animation-delay:.6s}
+@keyframes kt-ok{0%,72%{opacity:0}76%,96%{opacity:1}100%{opacity:0}}
+.kt-bal{animation:kt-bal 10s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes kt-bal{0%,82%{opacity:0;transform:scale(.9)}86%,96%{opacity:1;transform:none}100%{opacity:0}}
+</style>
+<rect class="kt-s" x="0" y="0" width="640" height="430" rx="14"/>
+<!-- Chaîne documentaire -->
+<line class="kt-l" x1="85" y1="44" x2="535" y2="44"/>
+<g class="kt-t kt-b">
+ <rect class="kt-c kt-st" x="20" y="26" width="130" height="36" rx="18"/><text class="kt-i" x="85" y="49" text-anchor="middle">Devis</text>
+ <rect class="kt-c kt-st kt-st2" x="170" y="26" width="130" height="36" rx="18"/><text class="kt-i" x="235" y="49" text-anchor="middle">Bon de livraison</text>
+ <rect class="kt-c kt-st kt-st3" x="320" y="26" width="130" height="36" rx="18"/><text class="kt-i" x="385" y="49" text-anchor="middle">Facture</text>
+ <rect class="kt-c kt-st kt-st4" x="470" y="26" width="150" height="36" rx="18"/><text class="kt-i" x="545" y="49" text-anchor="middle">Écriture CGNC</text>
+</g>
+<g class="kt-dot"><circle cx="85" cy="76" r="6" fill="var(--mint)"/></g>
 
-<main id="accueil">
-<div class="hero"><div class="wrap">
- <a class="pastille" href="#essai"><b>Accès anticipé</b><span class="long">Ouverture à toutes les entreprises en janvier 2027 →</span><span class="court">Ouverture en janvier 2027 →</span></a>
- <h1>Komtara, progiciel de gestion intégré (PGI) pour les <em>entreprises marocaines</em></h1>
- <p class="chapo">Ventes, stock, achats et importations, trésorerie, comptabilité et paie, dans un seul logiciel. Vos factures sont conformes à l’article 145 du CGI.</p>
- <div class="hero-act"><a class="btn btn-b" href="#essai">Réservez votre essai</a><a class="btn btn-s" href="#komtara">Découvrir Komtara</a></div>
- <p class="hero-note">14 jours d’essai gratuit · sans engagement · réservé aux entreprises</p>
- <div class="fenetre">
-  <div class="barre" aria-hidden="true"><i></i><i></i><i></i><span>Komtara</span></div>
-  <video id="demo" muted loop playsinline preload="none" poster="video/komtara-demo-affiche.jpg" aria-label="Présentation de Komtara en 3 minutes : de la création de la société à l’encaissement de la première facture"><source src="video/komtara-demo.mp4" type="video/mp4"></video>
-  <button class="son" id="son" type="button"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7-4.5z" fill="currentColor"/></svg>Regarder la présentation (3 min)</button>
- </div>
-</div></div>
-<div class="faits"><div><b>Édité au Maroc</b><span>par KDAC TECH, à Casablanca</span></div><div><b>Conforme au CGI</b><span>ICE, IF, RC sur chaque facture</span></div><div><b>Données au Maroc</b><span>serveurs situés au Maroc</span></div><div><b>Dans l’informatique depuis 1991</b><span>plus de 30 ans d’entreprise</span></div></div>
+<!-- Facture -->
+<rect class="kt-c" x="20" y="96" width="340" height="208" rx="12"/>
+<text class="kt-h kt-i" x="40" y="126">Facture F-2027-0142</text>
+<text class="kt-t kt-m" x="40" y="146">Client : ICE et IF contrôlés · TVA 20 %</text>
+<line x1="40" y1="160" x2="340" y2="160" stroke="var(--line)"/>
+<g class="kt-t kt-n">
+ <g class="kt-row"><text class="kt-i" x="40" y="186">Ciment CPJ 45 · 40 sacs</text><text class="kt-i" x="340" y="186" text-anchor="end">3 120,00</text></g>
+ <g class="kt-row kt-r2"><text class="kt-i" x="40" y="212">Fer à béton Ø 12 · 1,2 t</text><text class="kt-i" x="340" y="212" text-anchor="end">12 413,33</text></g>
+ <g class="kt-row kt-r3"><text class="kt-m" x="40" y="242">Total HT</text><text class="kt-m" x="340" y="242" text-anchor="end">15 533,33</text><text class="kt-m" x="40" y="262">TVA 20 %</text><text class="kt-m" x="340" y="262" text-anchor="end">3 106,67</text></g>
+ <g class="kt-row kt-r4"><rect x="30" y="272" width="320" height="24" rx="6" fill="var(--mint-bg)"/><text class="kt-a kt-b" x="40" y="289">Total TTC (DH)</text><text class="kt-a kt-b" x="340" y="289" text-anchor="end">18 640,00</text></g>
+</g>
 
-<section id="komtara"><div class="wrap">
- <div class="intro rev"><span class="sur">Komtara</span><h2>Toute votre entreprise, du devis jusqu’à l’encaissement</h2><p>Un seul logiciel pour suivre l’activité de votre entreprise. Chaque information n’est saisie qu’une fois.</p></div>
- <div class="onglets rev">
-  <div class="liste" role="tablist" aria-label="Modules de Komtara">
-   <button role="tab" id="t1" aria-controls="p1" aria-selected="true"><b>Tableau de bord</b><span>Banques et caisse, factures à encaisser et à payer, trésorerie prévue sur 13 semaines.</span></button>
-   <button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1"><b>Clients et fournisseurs</b><span>ICE, IF et RC contrôlés à la saisie, coordonnées et responsables à contacter.</span></button>
-   <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1"><b>Achats et importations</b><span>Réception en stock, frais d’approche et droits de douane : le coût de revient se calcule seul.</span></button>
-   <button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1"><b>Ventes et factures</b><span>Du devis à la facture, avec la marge sur chaque vente et le suivi des règlements.</span></button>
-   <button role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex="-1"><b>Facture conforme</b><span>ICE, IF, RC, TVA et montant en lettres : la facture est prête à imprimer ou à envoyer.</span></button>
-  </div>
-  <div class="scene">
-   <figure role="tabpanel" id="p1" aria-labelledby="t1" class="actif"><img src="ecrans/tableau.webp" width="1920" height="1080" alt="Tableau de bord de Komtara : comptes bancaires et caisse, factures à encaisser, encaissements de l’année et trésorerie prévue" loading="lazy"><figcaption>Le tableau de bord, mis à jour à chaque encaissement.</figcaption></figure>
-   <figure role="tabpanel" id="p2" aria-labelledby="t2" hidden><img src="ecrans/clients.webp" width="878" height="747" alt="Fiche nouveau client de Komtara avec ICE, IF et RC" loading="lazy"><figcaption>Nouveau client : l’ICE est contrôlé pendant la saisie.</figcaption></figure>
-   <figure role="tabpanel" id="p3" aria-labelledby="t3" hidden><img src="ecrans/achats.webp" width="878" height="860" alt="Nouvel achat avec frais d’approche et coût de revient dans Komtara" loading="lazy"><figcaption>Réception d’un achat : le stock entre au coût de revient.</figcaption></figure>
-   <figure role="tabpanel" id="p4" aria-labelledby="t4" hidden><img src="ecrans/facture.webp" width="878" height="724" alt="Facture dans Komtara avec la marge sur les matériaux" loading="lazy"><figcaption>La facture, son origine (commande, devis, livraison) et la marge réalisée.</figcaption></figure>
-   <figure role="tabpanel" id="p5" aria-labelledby="t5" hidden><img src="ecrans/pdf.webp" width="812" height="730" alt="Facture imprimée par Komtara avec ICE, IF, RC et TVA" loading="lazy"><figcaption>La facture conforme, prête à envoyer.</figcaption></figure>
-  </div>
- </div>
- <div class="aussi rev"><div><b>Stock</b><span>Articles, dépôts, mouvements, inventaires</span></div><div><b>Trésorerie</b><span>Banques, caisse, prévision sur 13 semaines</span></div><div><b>Comptabilité</b><span>Journaux, grand livre, balance, TVA</span></div><div><b>Paie</b><span>Salariés, congés, bulletins, CNSS</span></div></div>
+<!-- Stock -->
+<rect class="kt-c" x="380" y="96" width="240" height="208" rx="12"/>
+<text class="kt-h kt-i" x="400" y="126">Stock · Ciment CPJ 45</text>
+<text class="kt-t kt-m" x="400" y="146">Dépôt Casablanca</text>
+<text class="kt-t kt-i" x="400" y="180">Stock réel</text>
+<rect x="400" y="188" width="200" height="14" rx="7" fill="var(--bg2)"/>
+<rect class="kt-bar kt-real" x="400" y="188" width="180" height="14" rx="7" fill="var(--ink)"/>
+<text class="kt-t kt-i" x="400" y="232">Stock virtuel</text>
+<text class="kt-t kt-m" x="400" y="250">réel − réservé + commandé</text>
+<rect x="400" y="258" width="200" height="14" rx="7" fill="var(--bg2)"/>
+<rect class="kt-bar kt-virt" x="400" y="258" width="150" height="14" rx="7" fill="var(--mint)"/>
+<text class="kt-t kt-m" x="400" y="292">Mis à jour à chaque mouvement</text>
+
+<!-- Écriture CGNC -->
+<rect class="kt-c" x="20" y="320" width="600" height="96" rx="12"/>
+<text class="kt-h kt-i" x="40" y="347">Journal des ventes</text>
+<g class="kt-t kt-n">
+ <text class="kt-m" x="40" y="372">3421 Clients</text><text class="kt-i" x="300" y="372" text-anchor="end">D 18 640,00</text>
+ <text class="kt-m" x="40" y="392">7111 Ventes de marchandises</text><text class="kt-i" x="300" y="392" text-anchor="end">C 15 533,33</text>
+ <text class="kt-m" x="40" y="410">4455 État, TVA facturée</text><text class="kt-i" x="300" y="410" text-anchor="end">C 3 106,67</text>
+ <g fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+  <path class="kt-ok" d="M314 367l4 4 8-8"/><path class="kt-ok kt-o2" d="M314 387l4 4 8-8"/><path class="kt-ok kt-o3" d="M314 405l4 4 8-8"/>
+ </g>
+</g>
+<g class="kt-bal">
+ <rect x="410" y="352" width="190" height="40" rx="20" fill="var(--mint-bg)"/>
+ <path d="M430 372l6 6 12-12" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+ <text class="kt-a kt-b kt-t" x="458" y="377">Débit = crédit</text>
+</g>
+</svg><figcaption>Illustration animée : flux de facturation, stock réel et virtuel, contrôle CGNC.</figcaption></figure>
+</div>
+</section>
+
+<div class="band-pub"><div class="wrap"><aside class="pub pub-banniere" data-slot="accueil-haut" aria-label="Espace publicitaire"><span class="pub-lab">Espace publicitaire · 728 × 90 sur ordinateur, 320 × 100 sur mobile</span><a class="pub-in" href="/contact/?produit=publicite"><b>Votre publicité ici</b><span>Touchez les décideurs des entreprises et les promoteurs au Maroc</span><span class="pub-cta">Réserver cet espace</span></a></aside></div></div>
+
+<section class="band" id="produits" aria-labelledby="p-t">
+<div class="wrap">
+<div class="head">
+<h2 id="p-t">Quatre logiciels, un même socle</h2>
+<p class="lead">Chaque produit répond à un métier précis. Tous partagent la même infrastructure hébergée au Maroc, la même exigence de sécurité et la même équipe.</p>
+</div>
+<div class="grid2">
+<a class="prod" href="/produits/komtara/"><figure class="shot-card"><img src="/assets/ecrans/facture.webp" width="878" height="724" loading="lazy" alt="Écran de facture dans Komtara : origine de la facture et marge réalisée."><figcaption>Capture réelle de Komtara : la facture et sa marge.</figcaption></figure>
+<div class="body"><h3>Komtara <span class="tag live">Accès anticipé</span></h3>
+<p class="ar" lang="ar" dir="rtl">قم ترى</p>
+<p class="what">ERP cloud pour gérer toute l’entreprise.</p>
+<ul><li>Facturation conforme, du devis à l’encaissement</li><li>Stock réel et virtuel, achats et importations</li><li>Comptabilité selon le plan CGNC, contrôles d’audit</li></ul>
+<span class="more">Découvrir Komtara</span></div></a>
+
+<a class="prod" href="/produits/mounaach-akari/"><figure class="scene"><button class="pause" type="button" aria-pressed="false">Mettre en pause</button><svg viewBox="0 0 640 430" role="img" aria-labelledby="ak-t ak-d" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+<title id="ak-t">Mounaach Akari : de la parcelle au bilan promoteur</title>
+<desc id="ak-d">Une parcelle est tracée, les reculs réglementaires apparaissent, l'emprise constructible se dessine, puis trois scénarios financiers sont comparés et le meilleur est mis en avant.</desc>
+<style>
+.ak-c{fill:var(--card);stroke:var(--line)}
+.ak-i{fill:var(--ink)}.ak-m{fill:var(--muted)}.ak-am{fill:var(--amber)}
+.ak-t{font-size:13px}.ak-b{font-weight:600}.ak-h{font-size:15px;font-weight:600}.ak-n{font-variant-numeric:tabular-nums}
+.ak-grid{stroke:var(--line);stroke-width:1}
+.ak-parcel{fill:var(--amber-bg);stroke:var(--amber);stroke-width:2.5;stroke-dasharray:820;animation:ak-draw 11s infinite}
+@keyframes ak-draw{0%{stroke-dashoffset:820}14%,94%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+.ak-recul{fill:none;stroke:var(--amber);stroke-width:1.5;stroke-dasharray:6 5;animation:ak-fade 11s infinite}
+@keyframes ak-fade{0%,16%{opacity:0}22%,94%{opacity:1}100%{opacity:0}}
+.ak-bat{transform-box:fill-box;transform-origin:center bottom;animation:ak-rise 11s cubic-bezier(.3,.7,.3,1) infinite}
+@keyframes ak-rise{0%,24%{transform:scaleY(0);opacity:0}34%,94%{transform:none;opacity:1}100%{opacity:0}}
+.ak-row{animation:ak-row 11s infinite}
+.ak-r2{animation-delay:.35s}.ak-r3{animation-delay:.7s}.ak-r4{animation-delay:1.05s}
+@keyframes ak-row{0%,30%{opacity:0;transform:translateX(8px)}38%,94%{opacity:1;transform:none}100%{opacity:0}}
+.ak-bar{transform-box:fill-box;transform-origin:center bottom;animation:ak-bar 11s cubic-bezier(.3,.7,.3,1) infinite}
+.ak-b2{animation-delay:.3s}.ak-b3{animation-delay:.6s}
+@keyframes ak-bar{0%,52%{transform:scaleY(0)}62%,94%{transform:none}100%{transform:scaleY(0)}}
+.ak-best{animation:ak-best 11s infinite}
+@keyframes ak-best{0%,70%{opacity:0}76%,94%{opacity:1}100%{opacity:0}}
+</style>
+<rect fill="var(--bg2)" width="640" height="430" rx="14"/>
+<!-- Plan -->
+<rect class="ak-c" x="20" y="20" width="300" height="390" rx="12"/>
+<text class="ak-h ak-i" x="40" y="50">Parcelle · Titre foncier</text>
+<text class="ak-t ak-m ak-n" x="40" y="70">Superficie 2 450 m²</text>
+<g class="ak-grid">
+ <path d="M40 90H300M40 130H300M40 170H300M40 210H300M40 250H300M40 290H300M40 330H300M40 370H300M80 82V385M120 82V385M160 82V385M200 82V385M240 82V385M280 82V385"/>
+</g>
+<path class="ak-parcel" d="M62 112 L286 96 L296 352 L54 372 Z"/>
+<path class="ak-recul" d="M88 134 L262 122 L270 330 L82 346 Z"/>
+<rect class="ak-bat" x="104" y="150" width="148" height="174" rx="4" fill="var(--amber)" opacity=".85"/>
+<g class="ak-bat"><path d="M104 208H252M104 266H252M154 150V324M204 150V324" stroke="var(--card)" stroke-width="2" opacity=".7"/></g>
+<text class="ak-t ak-am ak-b" x="270" y="118" text-anchor="end">Recul 5 m</text>
+<text class="ak-t ak-m" x="40" y="400">Voie publique</text>
+<line x1="132" y1="396" x2="300" y2="396" stroke="var(--line2)" stroke-width="2"/>
+
+<!-- Faisabilité -->
+<rect class="ak-c" x="340" y="20" width="280" height="186" rx="12"/>
+<text class="ak-h ak-i" x="360" y="50">Faisabilité urbanistique</text>
+<g class="ak-t ak-n">
+ <g class="ak-row"><text class="ak-m" x="360" y="82">Emprise au sol max.</text><text class="ak-i ak-b" x="600" y="82" text-anchor="end">60 %</text></g>
+ <g class="ak-row ak-r2"><text class="ak-m" x="360" y="110">Hauteur autorisée</text><text class="ak-i ak-b" x="600" y="110" text-anchor="end">R+4</text></g>
+ <g class="ak-row ak-r3"><text class="ak-m" x="360" y="138">Surface de plancher</text><text class="ak-i ak-b" x="600" y="138" text-anchor="end">7 350 m²</text></g>
+ <g class="ak-row ak-r4"><rect x="352" y="154" width="256" height="34" rx="8" fill="var(--amber-bg)"/><text class="ak-am ak-b" x="362" y="176">Logements estimés</text><text class="ak-am ak-b" x="598" y="176" text-anchor="end">84</text></g>
+</g>
+
+<!-- Scénarios -->
+<rect class="ak-c" x="340" y="220" width="280" height="190" rx="12"/>
+<text class="ak-h ak-i" x="360" y="250">Marge nette par scénario</text>
+<line x1="360" y1="370" x2="600" y2="370" stroke="var(--line2)"/>
+<rect class="ak-bar" x="380" y="318" width="44" height="52" rx="4" fill="var(--line2)"/>
+<rect class="ak-bar ak-b2" x="458" y="296" width="44" height="74" rx="4" fill="var(--amber)"/>
+<rect class="ak-bar ak-b3" x="536" y="330" width="44" height="40" rx="4" fill="var(--line2)"/>
+<g class="ak-t ak-n" text-anchor="middle">
+ <text class="ak-m" x="402" y="392">A · R+3</text><text class="ak-i ak-b" x="402" y="310">14 %</text>
+ <text class="ak-am ak-b" x="480" y="392">B · R+4</text><text class="ak-i ak-b" x="480" y="288">19 %</text>
+ <text class="ak-m" x="558" y="392">C · bureaux</text><text class="ak-i ak-b" x="558" y="322">11 %</text>
+</g>
+<g class="ak-best"><text class="ak-t ak-b" x="480" y="350" text-anchor="middle" fill="#fff">Retenu</text></g>
+</svg><figcaption>Illustration animée : parcelle, faisabilité urbanistique et scénarios financiers. Valeurs d’exemple.</figcaption></figure>
+<div class="body"><h3>Mounaach Akari <span class="tag">Janvier 2027</span></h3>
+<p class="ar" lang="ar" dir="rtl">المنعش العقاري</p>
+<p class="what">Analyse foncière et faisabilité pour les promoteurs immobiliers.</p>
+<ul><li>Constructibilité d’une parcelle selon les règles d’urbanisme</li><li>Bilan promoteur et marge, scénario par scénario</li><li>Planning opérationnel et comparaison de terrains</li></ul>
+<span class="more">Découvrir Mounaach Akari</span></div></a>
+
+<a class="prod" href="/produits/wassit/"><figure class="scene"><button class="pause" type="button" aria-pressed="false">Mettre en pause</button><svg viewBox="0 0 640 430" role="img" aria-labelledby="ws-t ws-d" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+<title id="ws-t">Wassit : mise en relation entre cédant et repreneurs</title>
+<desc id="ws-d">Une fiche de cession structurée se remplit, puis elle est rapprochée de trois profils de repreneurs. Un seul correspond aux critères : l'accord de confidentialité est signé et la mise en relation est faite.</desc>
+<style>
+.ws-c{fill:var(--card);stroke:var(--line)}
+.ws-i{fill:var(--ink)}.ws-m{fill:var(--muted)}.ws-a{fill:var(--accent)}
+.ws-t{font-size:13px}.ws-b{font-weight:600}.ws-h{font-size:15px;font-weight:600}
+.ws-row{animation:ws-row 10s infinite}
+.ws-r2{animation-delay:.3s}.ws-r3{animation-delay:.6s}.ws-r4{animation-delay:.9s}.ws-r5{animation-delay:1.2s}
+@keyframes ws-row{0%,4%{opacity:0;transform:translateY(6px)}12%,94%{opacity:1;transform:none}100%{opacity:0}}
+.ws-link{fill:none;stroke:var(--line2);stroke-width:2;stroke-dasharray:240;animation:ws-link 10s infinite}
+@keyframes ws-link{0%,26%{stroke-dashoffset:240}36%,94%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+.ws-no{animation:ws-no 10s infinite}
+@keyframes ws-no{0%,44%{opacity:1}52%,94%{opacity:.35}100%{opacity:1}}
+.ws-yes{fill:none;stroke:var(--accent);stroke-width:3;stroke-dasharray:240;animation:ws-yes 10s infinite}
+@keyframes ws-yes{0%,46%{stroke-dashoffset:240}56%,94%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+.ws-sel{animation:ws-sel 10s infinite}
+@keyframes ws-sel{0%,50%{stroke:var(--line);stroke-width:1}56%,94%{stroke:var(--accent);stroke-width:2.5}100%{stroke:var(--line)}}
+.ws-pop{transform-box:fill-box;transform-origin:center;animation:ws-pop 10s infinite}
+.ws-p2{animation-delay:1.3s}
+@keyframes ws-pop{0%,60%{opacity:0;transform:scale(.92)}66%,94%{opacity:1;transform:none}100%{opacity:0}}
+</style>
+<rect fill="var(--bg2)" width="640" height="430" rx="14"/>
+<!-- Fiche cédant -->
+<rect class="ws-c" x="20" y="20" width="270" height="300" rx="12"/>
+<text class="ws-t ws-a ws-b" x="40" y="48">Fiche de cession · W-0217</text>
+<text class="ws-h ws-i" x="40" y="72">Distributeur alimentaire</text>
+<line x1="40" y1="88" x2="270" y2="88" stroke="var(--line)"/>
+<g class="ws-t">
+ <g class="ws-row"><text class="ws-m" x="40" y="116">Ville</text><text class="ws-i" x="270" y="116" text-anchor="end">Casablanca</text></g>
+ <g class="ws-row ws-r2"><text class="ws-m" x="40" y="146">Chiffre d'affaires</text><text class="ws-i" x="270" y="146" text-anchor="end">4 à 6 M DH</text></g>
+ <g class="ws-row ws-r3"><text class="ws-m" x="40" y="176">Effectif</text><text class="ws-i" x="270" y="176" text-anchor="end">12 salariés</text></g>
+ <g class="ws-row ws-r4"><text class="ws-m" x="40" y="206">Motif</text><text class="ws-i" x="270" y="206" text-anchor="end">Départ en retraite</text></g>
+ <g class="ws-row ws-r5"><text class="ws-m" x="40" y="236">Type</text><text class="ws-i" x="270" y="236" text-anchor="end">Cession de parts</text></g>
+</g>
+<rect x="32" y="256" width="246" height="48" rx="8" fill="var(--bg2)"/>
+<path d="M50 274v-4a6 6 0 0 1 12 0v4" fill="none" stroke="var(--muted)" stroke-width="2"/><rect x="46" y="274" width="20" height="15" rx="3" fill="var(--muted)"/>
+<text class="ws-t ws-m" x="78" y="277">Identité du cédant masquée</text>
+<text class="ws-t ws-m" x="78" y="295">jusqu'à l'accord de confidentialité</text>
+
+<!-- Liens -->
+<path class="ws-link" d="M290 120 C 340 120, 340 70, 380 70"/>
+<path class="ws-link" d="M290 170 C 340 170, 340 170, 380 170"/>
+<path class="ws-link" d="M290 220 C 340 220, 340 270, 380 270"/>
+<path class="ws-yes" d="M290 170 C 340 170, 340 170, 380 170"/>
+
+<!-- Repreneurs -->
+<g class="ws-no"><rect class="ws-c" x="380" y="36" width="240" height="68" rx="12"/>
+ <text class="ws-t ws-b ws-i" x="398" y="64">Repreneur A · Rabat</text><text class="ws-t ws-m" x="398" y="86">Cherche : industrie, 10 à 20 M DH</text></g>
+<rect class="ws-c ws-sel" x="380" y="136" width="240" height="68" rx="12"/>
+<text class="ws-t ws-b ws-i" x="398" y="164">Repreneur B · Casablanca</text><text class="ws-t ws-m" x="398" y="186">Cherche : distribution, 3 à 8 M DH</text>
+<g class="ws-no"><rect class="ws-c" x="380" y="236" width="240" height="68" rx="12"/>
+ <text class="ws-t ws-b ws-i" x="398" y="264">Repreneur C · Tanger</text><text class="ws-t ws-m" x="398" y="286">Cherche : services, moins de 2 M DH</text></g>
+
+<!-- Étapes de mise en relation -->
+<g class="ws-pop"><rect x="20" y="338" width="290" height="72" rx="12" fill="var(--mint-bg)"/>
+ <path d="M42 374l7 7 14-14" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+ <text class="ws-t ws-a ws-b" x="74" y="368">Profil qualifié</text><text class="ws-t ws-i" x="74" y="388">Secteur, budget et zone concordent</text></g>
+<g class="ws-pop ws-p2"><rect x="330" y="338" width="290" height="72" rx="12" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>
+ <path d="M350 378v-5a7 7 0 0 1 14 0v5" fill="none" stroke="var(--accent)" stroke-width="2"/><rect x="346" y="377" width="22" height="16" rx="3" fill="var(--accent)"/>
+ <text class="ws-t ws-a ws-b" x="384" y="368">Confidentialité signée</text><text class="ws-t ws-i" x="384" y="388">Mise en relation avec le cédant</text></g>
+</svg><figcaption>Illustration animée : fiche de cession et mise en relation qualifiée. Profils d’exemple.</figcaption></figure>
+<div class="body"><h3>Wassit <span class="tag">En préparation</span></h3>
+<p class="ar" lang="ar" dir="rtl">الوسيط</p>
+<p class="what">La cession d’entreprises et de fonds de commerce, structurée.</p>
+<ul><li>Fiches de cession complètes et comparables</li><li>Repreneurs qualifiés avant toute mise en relation</li><li>Identité du cédant protégée jusqu’à l’accord de confidentialité</li></ul>
+<span class="more">Découvrir Wassit</span></div></a>
+
+<a class="prod" href="/produits/mounassiq/"><figure class="scene"><button class="pause" type="button" aria-pressed="false">Mettre en pause</button><svg viewBox="0 0 640 430" role="img" aria-labelledby="md-t md-d" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+<title id="md-t">MounassiQ : messages WhatsApp, e-mails et tâches traités en continu</title>
+<desc id="md-d">Un client écrit sur WhatsApp la nuit et reçoit une réponse. Des e-mails arrivent et sont classés vers le bon service. Des tâches administratives sont cochées l'une après l'autre, avec une validation humaine.</desc>
+<style>
+.md-c{fill:var(--card);stroke:var(--line)}
+.md-i{fill:var(--ink)}.md-m{fill:var(--muted)}.md-a{fill:var(--accent)}
+.md-t{font-size:13px}.md-b{font-weight:600}.md-h{font-size:15px;font-weight:600}
+.md-in{animation:md-in 9s infinite}
+@keyframes md-in{0%,3%{opacity:0;transform:translateY(8px)}9%,94%{opacity:1;transform:none}100%{opacity:0}}
+.md-typing{animation:md-typ 9s infinite}
+@keyframes md-typ{0%,10%{opacity:0}13%,24%{opacity:1}27%,100%{opacity:0}}
+.md-dot{animation:md-dot .9s infinite}
+.md-d2{animation-delay:.15s}.md-d3{animation-delay:.3s}
+@keyframes md-dot{0%,100%{opacity:.3}50%{opacity:1}}
+.md-out{animation:md-out 9s infinite}
+@keyframes md-out{0%,26%{opacity:0;transform:translateY(8px)}32%,94%{opacity:1;transform:none}100%{opacity:0}}
+.md-mail{animation:md-mail 9s cubic-bezier(.5,0,.3,1) infinite}
+.md-m2{animation-delay:.5s}.md-m3{animation-delay:1s}
+@keyframes md-mail{0%,30%{opacity:0;transform:translateX(-24px)}38%,94%{opacity:1;transform:none}100%{opacity:0}}
+.md-lab{animation:md-lab 9s infinite}
+.md-l2{animation-delay:.5s}.md-l3{animation-delay:1s}
+@keyframes md-lab{0%,42%{opacity:0}48%,94%{opacity:1}100%{opacity:0}}
+.md-tick{stroke-dasharray:24;animation:md-tick 9s infinite}
+.md-k2{animation-delay:.5s}.md-k3{animation-delay:1s}
+@keyframes md-tick{0%,58%{stroke-dashoffset:24}64%,94%{stroke-dashoffset:0}100%{stroke-dashoffset:24}}
+.md-hum{animation:md-hum 9s infinite}
+@keyframes md-hum{0%,78%{opacity:0}84%,94%{opacity:1}100%{opacity:0}}
+</style>
+<rect fill="var(--bg2)" width="640" height="430" rx="14"/>
+<!-- WhatsApp -->
+<rect class="md-c" x="20" y="20" width="290" height="250" rx="12"/>
+<circle cx="44" cy="46" r="10" fill="var(--mint)"/><path d="M39 46l3.5 3.5 7-7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="md-h md-i" x="62" y="51">WhatsApp</text><text class="md-t md-m" x="290" y="51" text-anchor="end">02:14</text>
+<g class="md-in"><rect x="36" y="74" width="214" height="56" rx="12" fill="var(--bg2)"/>
+ <text class="md-t md-i" x="50" y="98">Bonjour, vous livrez à Agadir ?</text><text class="md-t md-m" x="50" y="118">Client · 02:14</text></g>
+<g class="md-typing"><rect x="200" y="146" width="64" height="30" rx="15" fill="var(--mint-bg)"/>
+ <circle class="md-dot" cx="218" cy="161" r="4" fill="var(--accent)"/><circle class="md-dot md-d2" cx="232" cy="161" r="4" fill="var(--accent)"/><circle class="md-dot md-d3" cx="246" cy="161" r="4" fill="var(--accent)"/></g>
+<g class="md-out"><rect x="64" y="146" width="230" height="74" rx="12" fill="var(--mint-bg)"/>
+ <text class="md-t md-i" x="78" y="170">Oui, sous 48 h. Voulez-vous</text><text class="md-t md-i" x="78" y="188">le tarif et les délais par écrit ?</text><text class="md-t md-a md-b" x="78" y="208">MounassiQ · 02:14</text></g>
+<text class="md-t md-m" x="36" y="254">Réponses 24 h/24, selon vos règles</text>
+
+<!-- E-mails -->
+<rect class="md-c" x="330" y="20" width="290" height="250" rx="12"/>
+<text class="md-h md-i" x="350" y="51">Boîte de réception</text>
+<g class="md-t">
+ <g class="md-mail"><rect x="346" y="72" width="258" height="50" rx="8" fill="var(--bg2)"/><text class="md-i md-b" x="360" y="93">Demande de devis</text><text class="md-m" x="360" y="111">Société cliente</text></g>
+ <g class="md-lab"><rect x="508" y="83" width="86" height="26" rx="13" fill="var(--mint-bg)"/><text class="md-a md-b" x="551" y="100" text-anchor="middle">Commercial</text></g>
+ <g class="md-mail md-m2"><rect x="346" y="134" width="258" height="50" rx="8" fill="var(--bg2)"/><text class="md-i md-b" x="360" y="155">Facture fournisseur</text><text class="md-m" x="360" y="173">PDF joint</text></g>
+ <g class="md-lab md-l2"><rect x="502" y="145" width="92" height="26" rx="13" fill="var(--mint-bg)"/><text class="md-a md-b" x="548" y="162" text-anchor="middle">Comptabilité</text></g>
+ <g class="md-mail md-m3"><rect x="346" y="196" width="258" height="50" rx="8" fill="var(--bg2)"/><text class="md-i md-b" x="360" y="217">Réclamation livraison</text><text class="md-m" x="360" y="235">Client existant</text></g>
+ <g class="md-lab md-l3"><rect x="510" y="207" width="84" height="26" rx="13" fill="var(--amber-bg)"/><text x="552" y="224" text-anchor="middle" font-weight="600" fill="var(--amber)">Prioritaire</text></g>
+</g>
+
+<!-- Tâches -->
+<rect class="md-c" x="20" y="286" width="600" height="124" rx="12"/>
+<text class="md-h md-i" x="40" y="314">Tâches administratives</text>
+<g class="md-t" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <rect x="40" y="330" width="18" height="18" rx="4" stroke="var(--line2)" stroke-width="1.5"/><path class="md-tick" d="M44 339l4 4 7-8" stroke="var(--accent)" stroke-width="2.4"/>
+ <rect x="40" y="362" width="18" height="18" rx="4" stroke="var(--line2)" stroke-width="1.5"/><path class="md-tick md-k2" d="M44 371l4 4 7-8" stroke="var(--accent)" stroke-width="2.4"/>
+</g>
+<g class="md-t">
+ <text class="md-i" x="70" y="344">Relancer les factures échues</text>
+ <text class="md-i" x="70" y="376">Mettre à jour les fiches clients</text>
+</g>
+<g class="md-t" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <rect x="330" y="330" width="18" height="18" rx="4" stroke="var(--line2)" stroke-width="1.5"/><path class="md-tick md-k3" d="M334 339l4 4 7-8" stroke="var(--accent)" stroke-width="2.4"/>
+</g>
+<text class="md-t md-i" x="360" y="344">Préparer le compte rendu du jour</text>
+<g class="md-hum"><rect x="330" y="358" width="272" height="34" rx="17" fill="var(--mint-bg)"/>
+ <circle cx="352" cy="375" r="8" fill="none" stroke="var(--accent)" stroke-width="2"/><path d="M340 389a12 8 0 0 1 24 0" fill="none" stroke="var(--accent)" stroke-width="2"/>
+ <text class="md-t md-a md-b" x="372" y="380">Validé par votre équipe</text></g>
+</svg><figcaption>Illustration animée : WhatsApp, e-mails et tâches traités en continu. Messages d’exemple.</figcaption></figure>
+<div class="body"><h3>MounassiQ <span class="tag">Janvier 2027</span></h3>
+<p class="ar" lang="ar" dir="rtl">المنسّق</p>
+<p class="what">Des agents IA qui travaillent pour votre entreprise, 24 h/24.</p>
+<ul><li>Réponses aux clients sur WhatsApp, jour et nuit</li><li>Tri et réponses aux e-mails</li><li>Tâches administratives répétitives, sous votre contrôle</li></ul>
+<span class="more">Découvrir MounassiQ</span></div></a>
+</div>
+</div>
+</section>
+
+<section class="band alt" aria-labelledby="k-t">
+<div class="wrap split">
+<div>
+<p class="kicker">Disponible maintenant</p>
+<h2 id="k-t">Komtara ouvre en accès anticipé</h2>
+<p class="lead" style="margin-top:14px">Un nombre limité d’entreprises peut utiliser Komtara dès aujourd’hui. L’ouverture à toutes les entreprises est prévue en janvier 2027.</p>
+<div class="actions"><a class="btn btn-p" href="/contact/?produit=komtara">Demander mon essai</a><a class="btn btn-s" href="/produits/komtara/">Voir le détail</a></div>
+</div>
+<div class="facts two">
+<div><b>14 jours</b><span>d’essai gratuit, sans engagement</span></div>
+<div><b>1</b><span>base de données par société</span></div>
+<div><b>13 semaines</b><span>de trésorerie prévisionnelle</span></div>
+<div><b>Art. 145</b><span>du CGI : mentions légales sur chaque facture</span></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="gouvernance" aria-labelledby="g-t">
+<div class="wrap">
+<div class="head">
+<h2 id="g-t">Crédibilité et gouvernance</h2>
+<p class="lead">Confier sa gestion ou ses données à un éditeur demande de la confiance. Voici sur quoi elle repose, sans promesse invérifiable.</p>
+</div>
+<div class="gov">
+<section><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></div><h3>Approche souveraine</h3>
+<ul><li>Serveurs situés au Maroc</li><li>Une base de données séparée pour chaque société cliente</li><li>Vos données ne sont ni revendues, ni utilisées pour entraîner des modèles d’IA</li><li>Équipe et support à Casablanca</li></ul></section>
+<section><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Sécurité des données</h3>
+<ul><li>Données chiffrées en transit et au repos</li><li>Sauvegardes quotidiennes</li><li>Double authentification à la connexion</li><li>Traitement conforme à la loi n° 09-08 — déclaration CNDP en cours de finalisation</li></ul></section>
+<section><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>Rigueur d’exécution</h3>
+<ul><li>Dans l’informatique et la gestion d’entreprise depuis 1991</li><li>Logiciels d’abord éprouvés sur nos propres activités</li><li>Ce qui est disponible et ce qui est en préparation est indiqué clairement</li><li>Société de droit marocain, ICE 004094967000080</li></ul></section>
+</div>
+<div class="split" style="margin-top:clamp(40px,5vw,64px)">
+<div>
+<h3 style="font-size:24px;margin-bottom:12px">Plus de 30 ans à créer et diriger des entreprises</h3>
+<p>Nos logiciels ne viennent pas d’un laboratoire. Ils reprennent des méthodes de gestion appliquées pendant des années dans nos propres sociétés : services informatiques, distribution, centre d’appels, promotion immobilière.</p>
+<p><a href="/securite-donnees/">Notre politique de sécurité des données</a></p>
+</div>
+<ol class="timeline">
+<li><time>1991</time><span>Media-Sys Informatique, société de services informatiques</span></li>
+<li><time>1998 – 2006</time><span>Gigasoft : matériel, réseaux, équipement d’établissements d’enseignement</span></li>
+<li><time>2006 – 2010</time><span>Accès Call Center, centre d’appels</span></li>
+<li><time>2010 – 2024</time><span>Promotion immobilière, programmes en Algérie et en Espagne</span></li>
+<li><time>Aujourd’hui</time><span>KDAC TECH, éditeur de logiciels à Casablanca</span></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="band alt" aria-labelledby="s-t">
+<div class="wrap split">
+<div>
+<h2 id="s-t">Un accompagnement autour de nos logiciels</h2>
+<p class="lead" style="margin-top:14px">Nous aidons à démarrer : reprise des données, paramétrage, formation, et études techniques ou de faisabilité quand un projet le demande.</p>
+<p><a href="/services/">Voir les services d’accompagnement</a></p>
+</div>
+<ul class="checks">
+<li><b>Intégration et déploiement</b> : reprise de vos fichiers, paramétrage, formation des équipes.</li>
+<li><b>Connecteurs</b> : liaison avec votre banque, votre site ou vos outils existants.</li>
+<li><b>Études</b> : faisabilité technique, foncière ou de marché avant d’investir.</li>
+</ul>
+</div>
+</section>
+
+<section class="band" aria-labelledby="pub-t">
+<div class="wrap">
+<div class="head"><h2 id="pub-t">Partenaires et annonceurs</h2>
+<p class="lead">Banques, notaires, fournisseurs du bâtiment, cabinets comptables : présentez votre offre aux entreprises et aux promoteurs qui utilisent nos logiciels. <a href="/annoncer/">Formats et conditions</a></p></div>
+<div class="grid3"><aside class="pub pub-pave" data-slot="accueil-pave-1" aria-label="Espace publicitaire"><span class="pub-lab">Espace publicitaire · 300 × 250</span><a class="pub-in" href="/contact/?produit=publicite"><b>Votre publicité ici</b><span>Touchez les décideurs des entreprises et les promoteurs au Maroc</span><span class="pub-cta">Réserver cet espace</span></a></aside><aside class="pub pub-pave" data-slot="accueil-pave-2" aria-label="Espace publicitaire"><span class="pub-lab">Espace publicitaire · 300 × 250</span><a class="pub-in" href="/contact/?produit=publicite"><b>Votre publicité ici</b><span>Touchez les décideurs des entreprises et les promoteurs au Maroc</span><span class="pub-cta">Réserver cet espace</span></a></aside><aside class="pub pub-pave" data-slot="accueil-pave-3" aria-label="Espace publicitaire"><span class="pub-lab">Espace publicitaire · 300 × 250</span><a class="pub-in" href="/contact/?produit=publicite"><b>Votre publicité ici</b><span>Touchez les décideurs des entreprises et les promoteurs au Maroc</span><span class="pub-cta">Réserver cet espace</span></a></aside></div>
+</div>
+</section>
+
+<section class="band night" aria-labelledby="cta-t"><div class="wrap cta">
+<div><h2 id="cta-t">Voyons ensemble ce que nos logiciels peuvent faire pour vous</h2>
+<p>Démonstration de 30 minutes, en visio ou dans nos bureaux à Casablanca. Réponse sous 24 heures ouvrées.</p></div>
+<div class="actions" style="margin:0"><a class="btn btn-p" href="/contact/">Demander une démo</a>
+<a class="btn btn-s" href="mailto:contact@kdactech.com">contact@kdactech.com</a></div>
 </div></section>
-
-<section id="pourquoi" class="fond"><div class="wrap">
- <div class="intro centre rev"><span class="sur">Pourquoi Komtara</span><h2>Conçu pour les entreprises marocaines</h2><p>Pas un logiciel étranger adapté après coup : Komtara part des règles et des habitudes du Maroc.</p></div>
- <div class="trois">
-  <div class="carte rev"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3448D1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></div><h3>Factures conformes au CGI</h3><p>Les mentions exigées par l’article 145 sont sur chaque facture.</p><ul><li>ICE, IF et RC du client et de votre société</li><li>TVA marocaine, montants en dirhams</li><li>Montant total écrit en lettres</li></ul></div>
-  <div class="carte rev" id="donnees"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3448D1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>Vos données au Maroc</h3><p>Hébergées au Maroc et protégées par la loi 09-08. Ni revendues, ni utilisées pour entraîner des modèles d’IA.</p><ul><li>Données chiffrées, sauvegardes quotidiennes</li><li>Accès protégé par double authentification</li><li>Une base séparée pour chaque société</li></ul></div>
-  <div class="carte rev"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3448D1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Prêt en quelques minutes</h3><p>Choisissez votre activité : Komtara crée votre catalogue d’articles de départ.</p><ul><li>Rien à installer, accessible depuis votre navigateur</li><li>Un menu clair, chaque module en un coup d’œil</li><li>Tout reste modifiable ensuite</li></ul></div>
- </div>
-</div></section>
-
-<section id="produits"><div class="wrap">
- <div class="intro rev"><span class="sur">Nos logiciels</span><h2>Trois logiciels, une même exigence</h2><p>Komtara est ouvert en accès anticipé. Deux nouveaux logiciels arrivent en janvier 2027.</p></div>
- <div class="produits">
-  <div class="prod principal rev"><span class="etiq">Accès anticipé</span><img src="logos/komtara-icone.png" width="40" height="40" alt=""><h3>Komtara</h3><p>Le progiciel de gestion intégré des entreprises marocaines : ventes, stock, achats et importations, trésorerie, comptabilité et paie.</p><a href="#essai">Réservez votre essai →</a></div>
-  <div class="prod rev"><span class="etiq">Janvier 2027</span><svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="10" width="9" height="46" rx="3" fill="#0F1333"/><rect x="47" y="10" width="9" height="46" rx="3" fill="#0F1333"/><path d="M13 14 L32 38 L51 14" stroke="#3448D1" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Mouakili</h3><p>Des agents IA qui répondent à vos clients sur WhatsApp et par e-mail, et s’occupent des tâches administratives répétitives.</p><a href="#contact">Être prévenu du lancement →</a></div>
-  <div class="prod rev"><span class="etiq">Janvier 2027</span><svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 54 H54" stroke="#0F1333" stroke-width="5" stroke-linecap="round"/><rect x="14" y="22" width="16" height="32" rx="2" fill="#0F1333"/><rect x="34" y="10" width="16" height="44" rx="2" fill="#3448D1"/><rect x="39" y="17" width="6" height="6" rx="1" fill="#fff"/><rect x="39" y="28" width="6" height="6" rx="1" fill="#fff"/><rect x="19" y="29" width="6" height="6" rx="1" fill="#fff"/></svg><h3>Promoteur immobilier<span class="ar" lang="ar" dir="rtl">منعش عقاري</span></h3><p>La gestion de vos programmes, du terrain à la livraison : réserve foncière, consultation des entreprises avec le bureau d’études, lots, ventes et encaissements.</p><a href="#contact">Être prévenu du lancement →</a></div>
- </div>
-</div></section>
-
-<section id="histoire" class="fond"><div class="wrap">
- <div class="intro rev"><span class="sur">Notre histoire</span><h2>Plus de 30 ans à créer et diriger des entreprises</h2><p>Nos logiciels ne viennent pas d’un laboratoire. Ils ont d’abord servi à gérer nos propres sociétés.</p></div>
- <ol class="frise rev">
-  <li><div class="an">1991</div><h3>Media-Sys Informatique</h3><p>Société de services informatiques à Berrouaghia (Médéa).</p></li>
-  <li><div class="an">1998 – 2006</div><h3>Gigasoft, Alger</h3><p>Vente de matériel et installation de réseaux. Représentant de Fujitsu Siemens Computers en Algérie, équipement d’universités, de lycées et de collèges.</p></li>
-  <li><div class="an">2006 – 2010</div><h3>Accès Call Center</h3><p>Centre d’appels à Alger.</p></li>
-  <li><div class="an">2010 – 2024</div><h3>Promotion immobilière</h3><p>Programmes réalisés en Algérie et en Espagne.</p></li>
-  <li><div class="an">Aujourd’hui</div><h3>KDAC TECH</h3><p>Éditeur de logiciels de gestion au Maroc, à Casablanca.</p></li>
- </ol>
-</div></section>
-
-<section id="essai"><div class="wrap deux">
- <div class="rev"><span class="sur">Accès anticipé</span><h2>Réservez votre essai de Komtara</h2><p style="margin-top:18px;color:var(--doux);font-size:18px">Komtara ouvre d’abord à un nombre limité d’entreprises. Réservez votre essai gratuit de 14 jours : nous vérifions votre entreprise, puis nous créons votre espace.</p>
-  <ol class="etapes"><li><span><b>Vous réservez</b> avec les coordonnées de votre entreprise.</span></li><li><span><b>Vous confirmez votre e-mail</b> par le lien reçu.</span></li><li><span><b>Nous vérifions</b> votre ICE et votre registre de commerce.</span></li><li><span><b>Vous recevez votre accès</b> à Komtara.</span></li></ol></div>
- <form class="demo-form essai-form rev" novalidate>
-          <div class="sec">L’entreprise</div>
-          <label class="full">Raison sociale<input name="raison" autocomplete="organization" required></label>
-          <label>Forme juridique<select name="forme" required><option value="">Choisissez…</option><option>SARL</option><option>SARL AU</option><option>SA</option><option>SNC</option><option>Entreprise individuelle</option><option>Auto-entrepreneur</option><option>Profession libérale</option></select></label>
-          <label>ICE<input name="ice" inputmode="numeric" maxlength="15" placeholder="15 chiffres" required></label>
-          <label><span>N° RC <span class="opt">(sociétés)</span></span><input name="rc" inputmode="numeric"></label>
-          <label><span>Ville du tribunal <span class="opt">(RC)</span></span><input name="rc_ville"></label>
-          <label>Ville<input name="ville" autocomplete="address-level2" required></label>
-          <label>Activité<select name="activite" required><option value="">Choisissez…</option><option>Négoce de matériaux</option><option>Distribution</option><option>Services</option></select></label>
-          <div class="sec">Le responsable</div>
-          <label>Nom et prénom<input name="nom" autocomplete="name" required></label>
-          <label>Fonction<input name="fonction" autocomplete="organization-title" required></label>
-          <label class="full">E-mail<input type="email" name="email" autocomplete="email"><span class="aide">De préférence l’adresse de votre entreprise. Vous recevrez un lien pour la confirmer.</span></label>
-          <label>Mobile<input type="tel" name="mobile" autocomplete="tel" placeholder="06 ou 07…" required></label>
-          <label><span>Téléphone fixe <span class="opt">(facultatif)</span></span><input type="tel" name="fixe" placeholder="05…"></label>
-          <label class="full accord"><input type="checkbox" name="accord" required><span>J’accepte que KDAC TECH utilise ces informations pour vérifier mon entreprise et me contacter au sujet de Komtara. <a href="#donnees">Vos données</a></span></label>
-          <button type="submit" class="btn full">Réserver mon essai</button>
-          <p class="essai-note">Réservé aux entreprises et aux professionnels. Les demandes incomplètes ne sont pas traitées.</p>
- </form>
-</div></section>
-
-<section id="questions" class="fond"><div class="wrap">
- <div class="intro centre rev"><span class="sur">Questions</span><h2>Questions fréquentes</h2></div>
- <div class="faq rev">
-  <details><summary>Qui peut réserver un essai de Komtara ?</summary><p>Les entreprises et les professionnels établis au Maroc : sociétés (SARL, SARL AU, SA, SNC), entreprises individuelles, auto-entrepreneurs et professions libérales. Il faut un ICE et une adresse e-mail ; le numéro de RC est demandé aux sociétés.</p></details>
-  <details><summary>Combien coûte l’essai ?</summary><p>Rien. L’essai dure 14 jours, il est gratuit et sans engagement.</p></details>
-  <details><summary>Que se passe-t-il à la fin des 14 jours ?</summary><p>Vous choisissez de souscrire un abonnement pour continuer. Vos données sont conservées pendant ce temps.</p></details>
-  <details><summary>Pourquoi vérifiez-vous mon entreprise ?</summary><p>Pendant l’accès anticipé, Komtara est ouvert à un nombre limité d’entreprises. Nous vérifions votre ICE et votre registre de commerce avant de créer votre espace.</p></details>
-  <details><summary>Où sont hébergées mes données ?</summary><p>Sur des serveurs situés au Maroc. Chaque société a sa propre base, chiffrée et sauvegardée chaque jour. Vos données ne sont ni revendues ni utilisées pour entraîner des modèles d’IA.</p></details>
-  <details><summary>Faut-il installer quelque chose ?</summary><p>Non. Komtara s’utilise depuis votre navigateur, avec une connexion protégée par double authentification.</p></details>
- </div>
-</div></section>
-
-<section id="contact"><div class="wrap deux">
- <div class="rev"><span class="sur">Contact</span><h2>Parlons de votre entreprise</h2><p style="margin-top:18px;color:var(--doux);font-size:18px">Dites-nous ce que vous cherchez : nous vous recontactons sous 24 heures ouvrées.</p>
-  <div class="coord"><span>Bureau : <a href="tel:+212520071581"><b>05 20 07 15 81</b></a></span><span>Mobile : <a href="tel:+212677202033"><b>06 77 20 20 33</b></a></span><span>E-mail : <a href="mailto:contact@kdactech.com"><b>contact@kdactech.com</b></a></span><span>294 Espace Anfa, bd Yacoub El Mansour, bureau 16, 20230 Casablanca</span></div>
-  <p id="merci" class="merci" role="status">Merci ! Votre demande a bien été envoyée. Nous revenons vers vous très vite.</p>
-  <p id="echec" class="merci echec" role="alert">Votre demande n’a pas pu partir. Réessayez dans un instant, ou écrivez-nous à contact@kdactech.com.</p></div>
- <form class="demo-form contact-form rev" action="https://formsubmit.co/f635a95653323b96ef00268f5a28ad23" method="POST">
-          <input type="hidden" name="_subject" value="Nouvelle prise de contact — kdactech.com">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="false">
-          <input type="hidden" name="_next" value="https://www.kdactech.com/#merci">
-          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-          <label>Nom et prénom<input name="Nom" required autocomplete="name"></label>
-          <label>Société<input name="Société" autocomplete="organization"></label>
-          <label>E-mail<input type="email" name="email" required autocomplete="email"></label>
-          <label>Téléphone<input type="tel" name="Téléphone" autocomplete="tel"></label>
-          <label class="full">Produit qui vous intéresse
-            <select name="Produit"><option>Komtara — logiciel de gestion</option><option>Mouakili — agents IA</option><option>Promoteur immobilier — gestion des programmes</option><option>Autre / je ne sais pas encore</option></select>
-          </label>
-          <label class="full">Votre message<textarea name="Message" rows="4"></textarea></label>
-          <button type="submit" class="btn full">Envoyer ma demande</button>
- </form>
-</div></section>
-
-<div class="final"><div class="wrap"><div class="bande rev">
- <h2>Prêt à essayer Komtara ?</h2><p>14 jours d’essai gratuit, sans engagement. Nous créons votre espace dès que votre entreprise est vérifiée.</p>
- <div class="hero-act"><a class="btn btn-b" href="#essai">Réservez votre essai</a><a class="btn btn-s" href="tel:+212520071581">Appeler le 05 20 07 15 81</a></div>
-</div></div></div>
 </main>
-
-<footer><div class="wrap">
- <div class="pied">
-  <div><a class="marque" href="#accueil" style="margin:0 0 14px"><img src="logos/kdactech-marque.png" width="28" height="28" alt="">KDAC TECH</a><p>Éditeur marocain de logiciels de gestion.<br>294 Espace Anfa, bd Yacoub El Mansour, bureau 16, 20230 Casablanca</p></div>
-  <div><b>Logiciels</b><a href="#komtara">Komtara</a><a href="#produits">Mouakili</a><a href="#produits">Promoteur immobilier</a></div>
-  <div><b>Entreprise</b><a href="#histoire">Notre histoire</a><a href="#questions">Questions fréquentes</a><a href="#contact">Contact</a></div>
-  <div><b>Nous joindre</b><a href="tel:+212520071581">05 20 07 15 81</a><a href="tel:+212677202033">06 77 20 20 33</a><a href="mailto:contact@kdactech.com">contact@kdactech.com</a></div>
- </div>
- <div class="mentions"><span>KDAC TECH SARL AU · ICE 004094967000080</span><span><a href="#" style="color:inherit">Mentions légales</a> · <a href="cookies.html" style="color:inherit">Cookies</a></span></div>
+<footer class="foot"><div class="wrap">
+<div class="cols">
+<div><a class="brand" href="/"><img src="/assets/img/kdactech-marque.png" width="34" height="34" alt="">KDAC TECH</a>
+<p>Éditeur marocain de logiciels métiers et d’agents IA.</p>
+<address>KDAC TECH SARL AU<br>294 Espace Anfa, bd Yacoub El Mansour, bureau 16<br>20230 Casablanca, Maroc<br>
+<a href="tel:+212520071581">05 20 07 15 81</a> · <a href="mailto:contact@kdactech.com">contact@kdactech.com</a></address></div>
+<nav aria-labelledby="f-p"><h2 id="f-p">Produits</h2><ul>
+<li><a href="/produits/komtara/">Komtara</a></li><li><a href="/produits/mounaach-akari/">Mounaach Akari</a></li>
+<li><a href="/produits/wassit/">Wassit</a></li><li><a href="/produits/mounassiq/">MounassiQ</a></li></ul></nav>
+<nav aria-labelledby="f-s"><h2 id="f-s">Société</h2><ul>
+<li><a href="/services/">Services</a></li><li><a href="/securite-donnees/">Sécurité des données</a></li><li><a href="/annoncer/">Annoncer sur le site</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
+<nav aria-labelledby="f-l"><h2 id="f-l">Informations légales</h2><ul>
+<li><a href="/mentions-legales/">Mentions légales</a></li><li><a href="/confidentialite/">Confidentialité et cookies</a></li></ul></nav>
+</div>
+<div class="legal"><span>© 2026 KDAC TECH SARL AU · ICE 004094967000080</span><span>Traitement conforme à la loi n° 09-08 — déclaration CNDP en cours de finalisation</span></div>
 </div></footer>
-
-<script>
-// En-tête : un trait apparaît quand on fait défiler la page.
-(function(){var t=document.querySelector('.top');function f(){t.classList.toggle('ombre',window.scrollY>8)}addEventListener('scroll',f,{passive:true});f()})();
-
-// Apparition douce des blocs (désactivée si l'utilisateur limite les animations).
-(function(){
-  var els=document.querySelectorAll('.rev');
-  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('vu')});return}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
-  els.forEach(function(e){io.observe(e)});
-})();
-
-// Vidéo du haut : lecture muette en boucle quand elle est visible ; le bouton la relance depuis le début, avec le son et les commandes.
-(function(){
-  var v=document.getElementById('demo'),b=document.getElementById('son');if(!v)return;
-  var calme=matchMedia('(prefers-reduced-motion: reduce)').matches, choisi=false;
-  if(!calme&&'IntersectionObserver' in window){
-    new IntersectionObserver(function(es){es.forEach(function(e){if(choisi)return;if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.25}).observe(v);
-  }
-  b.addEventListener('click',function(){choisi=true;v.loop=false;v.muted=false;v.controls=true;v.currentTime=0;v.play();b.hidden=true});
-})();
-
-// Onglets des modules (clavier : flèches gauche/droite/haut/bas).
-(function(){
-  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
-  function choisir(t,focus){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;var p=document.getElementById(x.getAttribute('aria-controls'));p.hidden=!on;p.classList.toggle('actif',on)});if(focus)t.focus()}
-  tabs.forEach(function(t,i){
-    t.addEventListener('click',function(){choisir(t)});
-    t.addEventListener('keydown',function(e){var k=e.key,n=null;if(k==='ArrowDown'||k==='ArrowRight')n=tabs[(i+1)%tabs.length];if(k==='ArrowUp'||k==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];if(n){e.preventDefault();choisir(n,true)}});
-  });
-})();
-
-// Envoi de la prise de contact sans quitter la page : le visiteur voit toujours le résultat.
-(function () {
-  var form = document.querySelector('form.contact-form');
-  if (!form || !window.fetch) return;
-  var ok = document.getElementById('merci'), ko = document.getElementById('echec'), btn = form.querySelector('button[type=submit]');
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    ok.classList.remove('visible'); ko.classList.remove('visible');
-    var label = btn.textContent; btn.disabled = true; btn.textContent = 'Envoi en cours…';
-    fetch('https://formsubmit.co/ajax/f635a95653323b96ef00268f5a28ad23', { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) })
-      .then(function (r) { return r.json(); })
-      .then(function (d) {
-        if (d && (d.success === true || d.success === 'true')) { form.reset(); ok.classList.add('visible'); ok.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
-        else { ko.classList.add('visible'); }
-      })
-      .catch(function () { ko.classList.add('visible'); })
-      .then(function () { btn.disabled = false; btn.textContent = label; });
-  });
-})();
-</script>
-<script src="reserver.js"></script>
-</body></html>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>
