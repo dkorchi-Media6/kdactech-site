@@ -465,3 +465,14 @@ html.still .scene *{animation:none!important}
   .nav a{padding:14px 8px;border-bottom:1px solid var(--line);border-radius:0}
   .nav .btn{margin:14px 0 0;border-radius:10px}
 }
+/* Applications pas encore ouvertes : message de lancement à la place de l'essai */
+.launch-note{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;margin:0;padding:12px 14px;border-radius:10px;background:var(--bg2);border-left:3px solid var(--pc,var(--accent));font-size:15px;color:var(--text)}
+.launch-note b{color:var(--ink);font-family:var(--f-title)}
+.launch-note a{font-weight:600;color:var(--accent)}
+.card-p .launch-note{margin:0 28px 26px}
+.card-p .links{padding-bottom:12px}
+.hero .launch-note{background:#152F45;border-left-color:#C85A28;margin-top:28px;color:#D9DEE4}
+.hero .launch-note + .actions{margin-top:16px}
+.soon-list{list-style:none;margin:0 0 4px;padding:0}
+.soon-list li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:15.5px}
+.soon-list span{font-family:var(--f-mono);font-size:12.5px;color:var(--muted)}

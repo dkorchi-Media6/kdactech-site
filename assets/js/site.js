@@ -45,18 +45,12 @@
     const EMAIL = 'contact@kdactech.com';
     const LABELS = { mounassiq: 'MounassiQ', wassit: 'Wassit', 'mounaach-akari': 'Mounaach Akari', autre: 'Autre ou projet sur mesure', komtara: 'ERP Komtara', publicite: 'Espace publicitaire' };
     const FREE = /@(gmail|hotmail|outlook|live|yahoo|icloud|aol|gmx|proton(mail)?|menara)\./i;
-    const sel = form.elements.besoin;
-
-    /* Pré-sélection depuis ?produit=… */
-    const want = new URLSearchParams(location.search).get('produit');
-    if (want && LABELS[want]) sel.value = want;
 
     const rules = {
       nom: v => v.trim().length >= 3 ? '' : 'Indiquez votre nom et prénom.',
       societe: v => v.trim().length >= 2 ? '' : 'Indiquez le nom de votre société.',
       email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Saisissez une adresse e-mail valide, par exemple nom@entreprise.ma.',
-      tel: v => /^(\+212|00212|0)[5-7]\d{8}$/.test(v.replace(/[\s.\-()]/g, '')) ? '' : 'Saisissez un numéro marocain valide, par exemple 06 12 34 56 78.',
-      besoin: v => v ? '' : 'Choisissez ce qui vous intéresse.'
+      tel: v => /^(\+212|00212|0)[5-7]\d{8}$/.test(v.replace(/[\s.\-()]/g, '')) ? '' : 'Saisissez un numéro marocain valide, par exemple 06 12 34 56 78.'
     };
     const check = name => {
       const el = form.elements[name];
