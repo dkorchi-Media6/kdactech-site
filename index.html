@@ -30,7 +30,7 @@
 <header class="top"><div class="wrap">
 <a class="brand" href="/" aria-label="KDAC TECH, accueil"><img src="/assets/img/kdactech-marque.png" width="34" height="34" alt="">KDAC TECH</a>
 <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-<nav class="nav" id="nav" aria-label="Navigation principale"><a href="/produits/komtara/">ERP Komtara</a><a href="/produits/mounassiq/">MounassiQ</a><a href="/produits/mounaach-akari/">Mounaach Akari</a><a href="/produits/wassit/">Wassit</a><a href="/services/">Services</a><a href="/securite-donnees/">Données</a><a class="btn btn-p" href="/contact/">Essai gratuit</a></nav>
+<nav class="nav" id="nav" aria-label="Navigation principale"><a href="/produits/komtara/">ERP Komtara</a><a href="/produits/mounassiq/">MounassiQ</a><a href="/produits/mounaach-akari/">Mounaach Akari</a><a href="/produits/wassit/">Wassit</a><a href="/services/">Services</a><a href="/securite-donnees/">Données</a><a class="btn btn-p" href="/essai/">Essai gratuit</a></nav>
 </div></header>
 <main id="main">
 <!-- Section 1 — Héros -->
@@ -88,7 +88,7 @@
 <p class="what">L’ERP cloud pour gérer toute l’entreprise.</p>
 <ul><li>Facturation conforme, du devis à l’encaissement</li><li>Stock réel et virtuel, achats et importations</li><li>Comptabilité selon le plan CGNC</li></ul>
 <p class="links"><a class="go" href="/produits/komtara/">Découvrir Komtara</a></p>
-<p class="card-cta"><a class="btn btn-p" href="/contact/">Essai gratuit</a><span>Une semaine, sans engagement</span></p>
+<p class="card-cta"><a class="btn btn-p" href="/essai/">Essai gratuit</a><span>Une semaine, sans engagement</span></p>
 </article>
 <article class="card-p p-mounassiq">
 <div class="top-l"><span class="num">02 · SaaS</span><span class="tag launch">Lancement janvier 2027</span></div>
@@ -184,36 +184,46 @@
 <p class="kicker">Essai gratuit · ERP Komtara</p>
 <h2 id="c-t" style="margin-bottom:10px">Essai gratuit de l’ERP Komtara</h2>
 <p class="lead" style="margin-bottom:24px">Une semaine, sans engagement.</p>
-<form class="form" id="demande" novalidate data-subject="Essai gratuit" data-endpoint="https://formsubmit.co/ajax/f635a95653323b96ef00268f5a28ad23" aria-describedby="form-note">
-
+<form class="form" id="essai" novalidate data-endpoint="https://www.komtara.com/api/reservation" data-activites="https://www.komtara.com/api/reservation/activites" aria-describedby="essai-note">
 <div class="summary" id="summary" tabindex="-1" role="alert" hidden></div>
+<h3 class="form-t">Votre entreprise</h3>
 <div class="fields">
-<div class="f"><label for="nom">Nom et prénom</label><input id="nom" name="nom" autocomplete="name" required aria-describedby="err-nom"><p class="error" id="err-nom"></p></div>
-<div class="f"><label for="societe">Société</label><input id="societe" name="societe" autocomplete="organization" required aria-describedby="err-societe"><p class="error" id="err-societe"></p></div>
-<div class="f"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="hint-email err-email"><p class="hint" id="hint-email">Adresse professionnelle de préférence.</p><p class="error" id="err-email"></p></div>
-<div class="f"><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="err-tel"><p class="error" id="err-tel"></p></div>
-<input type="hidden" name="besoin" value="komtara">
-<div class="f full"><label for="message">Message <span class="opt">(facultatif)</span></label><textarea id="message" name="message" maxlength="2000" placeholder="Votre activité, votre besoin, vos délais…"></textarea></div>
+<div class="f full"><label for="raison">Raison sociale</label><input id="raison" name="raison" autocomplete="organization" maxlength="120" required aria-describedby="err-raison"><p class="error" id="err-raison"></p></div>
+<div class="f"><label for="forme">Forme juridique</label><select id="forme" name="forme" required aria-describedby="err-forme"><option value="">Choisir…</option><option>SARL</option><option>SARL AU</option><option>SA</option><option>SNC</option><option>Entreprise individuelle</option><option>Auto-entrepreneur</option><option>Profession libérale</option></select><p class="error" id="err-forme"></p></div>
+<div class="f"><label for="ice">ICE</label><input id="ice" name="ice" inputmode="numeric" maxlength="19" autocomplete="off" required aria-describedby="hint-ice err-ice"><p class="hint" id="hint-ice">15 chiffres, sur vos factures.</p><p class="error" id="err-ice"></p></div>
+<div class="f rc"><label for="rc">N° RC <span class="opt rc-opt">(facultatif)</span></label><input id="rc" name="rc" inputmode="numeric" maxlength="8" autocomplete="off" aria-describedby="err-rc"><p class="error" id="err-rc"></p></div>
+<div class="f rc"><label for="rc_ville">Tribunal du RC <span class="opt rc-opt">(facultatif)</span></label><input id="rc_ville" name="rc_ville" maxlength="60" placeholder="ex. Casablanca" aria-describedby="err-rc_ville"><p class="error" id="err-rc_ville"></p></div>
+<div class="f"><label for="ville">Ville</label><input id="ville" name="ville" autocomplete="address-level2" maxlength="60" required aria-describedby="err-ville"><p class="error" id="err-ville"></p></div>
+<div class="f"><label for="activite">Activité</label><select id="activite" name="activite" required aria-describedby="err-activite"><option value="">Choisir…</option></select><p class="error" id="err-activite"></p></div>
+</div>
+<h3 class="form-t">Vous</h3>
+<div class="fields">
+<div class="f"><label for="nom">Nom et prénom</label><input id="nom" name="nom" autocomplete="name" maxlength="80" required aria-describedby="err-nom"><p class="error" id="err-nom"></p></div>
+<div class="f"><label for="fonction">Fonction</label><input id="fonction" name="fonction" autocomplete="organization-title" maxlength="60" placeholder="ex. Gérant" required aria-describedby="err-fonction"><p class="error" id="err-fonction"></p></div>
+<div class="f full"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required aria-describedby="hint-email err-email"><p class="hint" id="hint-email">Vos accès arrivent à cette adresse.</p><p class="error" id="err-email"></p></div>
+<div class="f"><label for="mobile">Mobile</label><input id="mobile" name="mobile" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="err-mobile"><p class="error" id="err-mobile"></p></div>
+<div class="f"><label for="fixe">Téléphone fixe <span class="opt">(facultatif)</span></label><input id="fixe" name="fixe" type="tel" inputmode="tel" aria-describedby="err-fixe"><p class="error" id="err-fixe"></p></div>
 </div>
 <div class="hp" aria-hidden="true"><label for="site_web">Ne pas remplir</label><input id="site_web" name="site_web" tabindex="-1" autocomplete="off"></div>
-<div class="actions" style="margin-top:22px"><button class="btn btn-p" type="submit">Demander mon essai gratuit</button></div>
-<div class="send-error" id="send-error" role="alert" tabindex="-1" hidden>Votre demande n’a pas pu être envoyée. Rien n’est perdu : écrivez-nous directement à <a href="mailto:contact@kdactech.com">contact@kdactech.com</a>, nous vous répondrons sous 24 heures ouvrées.</div>
-<p class="small" id="form-note" style="margin-top:14px">Vos informations servent uniquement à répondre à votre demande (<a href="/confidentialite/">politique de confidentialité</a>). Traitement conforme à la loi n° 09-08 — déclaration CNDP en cours de finalisation.</p>
+<label class="consent"><input type="checkbox" id="accord" name="accord" value="oui" aria-describedby="err-accord"><span>J’accepte que KDAC TECH utilise ces informations pour ouvrir et suivre mon essai. <a href="/confidentialite/">En savoir plus</a></span></label>
+<p class="f"><span class="error" id="err-accord"></span></p>
+<div class="actions" style="margin-top:18px"><button class="btn btn-p" type="submit">Démarrer mon essai gratuit</button></div>
+<p class="small" id="essai-note" style="margin-top:14px">Traitement conforme à la loi n° 09-08 — déclaration CNDP en cours de finalisation.</p>
 </form>
 <div class="form done" id="confirmation" tabindex="-1" hidden>
 <div class="ok"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-<h2>Merci, votre demande d’essai est bien envoyée</h2>
-<p>Nous avons reçu votre demande concernant <b data-k="besoin"></b>. Vos accès vous seront envoyés à <b data-k="email"></b> sous 24 heures ouvrées.</p>
-<p class="small">Une question d’ici là ? <a href="mailto:contact@kdactech.com">contact@kdactech.com</a></p>
+<h2>Plus qu’une étape : confirmez votre e-mail</h2>
+<p>Nous venons d’envoyer un lien à <b data-k="email"></b>. Ouvrez-le dans les 48 heures (pensez aux courriers indésirables).</p>
+<p>Nous vérifions ensuite votre ICE et votre RC, puis vous recevez vos accès à l’ERP Komtara. Votre semaine d’essai commence à ce moment-là.</p>
 </div>
 </div>
 <aside class="contact-aside">
 <div class="card">
 <h3 style="font-size:20px;margin-bottom:12px">Comment ça marche</h3>
 <ol style="margin:0;padding-left:1.2em">
-<li style="margin-bottom:8px">Vous remplissez le formulaire.</li>
-<li style="margin-bottom:8px">L’équipe Komtara crée vos accès.</li>
-<li>Vous testez une semaine, sans engagement.</li>
+<li style="margin-bottom:8px">Vous remplissez le formulaire et confirmez votre e-mail.</li>
+<li style="margin-bottom:8px">Nous vérifions votre ICE et votre RC.</li>
+<li>Vous recevez vos accès et testez une semaine.</li>
 </ol>
 </div>
 <div class="card">
@@ -238,12 +248,13 @@
 <li><a href="/produits/komtara/">ERP Komtara</a></li><li><a href="/produits/mounassiq/">MounassiQ</a></li>
 <li><a href="/produits/mounaach-akari/">Mounaach Akari</a></li><li><a href="/produits/wassit/">Wassit</a></li></ul></nav>
 <nav aria-labelledby="f-s"><h2 id="f-s">Société</h2><ul>
-<li><a href="/services/">Services</a></li><li><a href="/securite-donnees/">Sécurité des données</a></li><li><a href="/annoncer/">Annoncer sur le site</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
+<li><a href="/services/">Services</a></li><li><a href="/securite-donnees/">Sécurité des données</a></li><li><a href="/annoncer/">Annoncer sur le site</a></li><li><a href="/essai/">Essai gratuit</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
 <nav aria-labelledby="f-l"><h2 id="f-l">Informations légales</h2><ul>
 <li><a href="/mentions-legales/">Mentions légales</a></li><li><a href="/confidentialite/">Confidentialité et cookies</a></li></ul></nav>
 </div>
 <div class="legal"><span>© 2026 KDAC TECH SARL AU · ICE 004094967000080 · RC en cours d’immatriculation</span><span>Traitement conforme à la loi n° 09-08 — déclaration CNDP en cours de finalisation</span></div>
 </div></footer>
 <script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/essai.js" defer></script>
 </body>
 </html>

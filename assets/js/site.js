@@ -43,7 +43,7 @@
   const form = document.getElementById('demande');
   if (form) {
     const EMAIL = 'contact@kdactech.com';
-    const LABELS = { mounassiq: 'MounassiQ', wassit: 'Wassit', 'mounaach-akari': 'Mounaach Akari', autre: 'Autre ou projet sur mesure', komtara: 'ERP Komtara', publicite: 'Espace publicitaire' };
+    const LABELS = { mounassiq: 'MounassiQ', wassit: 'Wassit', 'mounaach-akari': 'Mounaach Akari', autre: 'Autre ou projet sur mesure', komtara: 'ERP Komtara', contact: 'Message', publicite: 'Espace publicitaire' };
     const FREE = /@(gmail|hotmail|outlook|live|yahoo|icloud|aol|gmx|proton(mail)?|menara)\./i;
 
     const rules = {
