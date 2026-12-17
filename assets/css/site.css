@@ -476,3 +476,9 @@ html.still .scene *{animation:none!important}
 .soon-list{list-style:none;margin:0 0 4px;padding:0}
 .soon-list li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:15.5px}
 .soon-list span{font-family:var(--f-mono);font-size:12.5px;color:var(--muted)}
+.card-p.p-komtara{--pc:#14453D}
+.card-p .top-l .tag.live{background:#fff;color:#14453D;border-color:#fff}
+.card-p .top-l .tag.live::before{background:#14453D}
+.card-p .card-cta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 28px 26px}
+.card-p .card-cta .btn{min-height:46px;padding:10px 20px;font-size:17px}
+.card-p .card-cta span{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
