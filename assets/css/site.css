@@ -297,3 +297,10 @@ html.still .scene *{animation:none!important}
 .foot .legal{margin-top:40px;padding-top:20px;border-top:1px solid #2a2f4a;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:#9ea2b6}
 
 @media print{.top,.foot,.pause,.menu{display:none}}
+
+/* Essai gratuit de Komtara (formulaire relié à la console : /essai/) */
+.form-t{font-size:20px;margin:0 0 14px}
+.form-t:not(:first-of-type){margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.f select{appearance:auto}
+.f select:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--mint) 45%,transparent)}
+.form .err-envoi{border:1.5px solid var(--err);border-radius:10px;padding:12px 16px;margin-top:16px;color:var(--err);font-weight:500}
