@@ -456,3 +456,12 @@ html.still .scene *{animation:none!important}
 /* Section essai : encadré émeraude */
 #contact .contact-aside .card:first-child{background:#14453D;border-color:#14453D;color:#D7E8E2;--ink:#fff}
 #contact .contact-aside .card:first-child b{color:#fff}
+/* Menu : jamais de retour à la ligne ; menu mobile plus tôt */
+.nav a{white-space:nowrap}
+@media(max-width:1180px){
+  .menu{display:inline-flex;align-items:center}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:8px max(24px,4vw) 20px;background:var(--bg);border-bottom:1px solid var(--line)}
+  .nav.open{display:flex}
+  .nav a{padding:14px 8px;border-bottom:1px solid var(--line);border-radius:0}
+  .nav .btn{margin:14px 0 0;border-radius:10px}
+}
