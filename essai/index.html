@@ -33,20 +33,28 @@
 <nav class="nav" id="nav" aria-label="Navigation principale"><a href="/produits/komtara/">ERP Komtara</a><a href="/produits/mounassiq/">MounassiQ</a><a href="/produits/mounaach-akari/">Mounaach Akari</a><a href="/produits/wassit/">Wassit</a><a href="/services/">Services</a><a href="/securite-donnees/">Données</a><a class="btn btn-p" href="/essai/" aria-current="page">Essai gratuit</a></nav>
 </div></header>
 <main id="main">
-<section class="page-head">
-<div class="wrap">
+<section class="band essai-page">
+<div class="wrap essai">
+<div class="essai-pitch">
 <p class="crumbs"><a href="/">Accueil</a> / <a href="/produits/komtara/">ERP Komtara</a> / Essai gratuit</p>
 <h1>Essai gratuit de l’ERP Komtara</h1>
-<p class="lead">Une semaine, sans engagement. Tous les modules, sur vos propres données.</p>
+<p class="lead">Une semaine, sans engagement.</p>
+<ul class="checks essai-plus">
+<li><b>Tous les modules</b> : ventes, stock, achats, trésorerie, comptabilité et paie.</li>
+<li><b>Vos propres données</b>, hébergées au Maroc.</li>
+<li><b>Sans carte bancaire</b>, sans engagement.</li>
+</ul>
+<ol class="essai-etapes">
+<li>Vous remplissez le formulaire et confirmez votre e-mail.</li>
+<li>Nous vérifions votre ICE et votre RC, sous 24 heures ouvrées.</li>
+<li>Vous recevez vos accès et testez une semaine.</li>
+</ol>
+<p class="essai-aide">Une question ? <a href="tel:+212520071581">05 20 07 15 81</a> · <a href="mailto:contact@kdactech.com">contact@kdactech.com</a></p>
 </div>
-</section>
-
-<section class="band">
-<div class="wrap split contact">
-<div>
+<div class="essai-form">
 <form class="form" id="essai" novalidate data-endpoint="https://www.komtara.com/api/reservation" data-activites="https://www.komtara.com/api/reservation/activites" aria-describedby="essai-note">
 <div class="summary" id="summary" tabindex="-1" role="alert" hidden></div>
-<h3 class="form-t">Votre entreprise</h3>
+<p class="form-t">Votre entreprise</p>
 <div class="fields">
 <div class="f full"><label for="raison">Raison sociale</label><input id="raison" name="raison" autocomplete="organization" maxlength="120" required aria-describedby="err-raison"><p class="error" id="err-raison"></p></div>
 <div class="f"><label for="forme">Forme juridique</label><select id="forme" name="forme" required aria-describedby="err-forme"><option value="">Choisir…</option><option>SARL</option><option>SARL AU</option><option>SA</option><option>SNC</option><option>Entreprise individuelle</option><option>Auto-entrepreneur</option><option>Profession libérale</option></select><p class="error" id="err-forme"></p></div>
@@ -56,19 +64,19 @@
 <div class="f"><label for="ville">Ville</label><input id="ville" name="ville" autocomplete="address-level2" maxlength="60" required aria-describedby="err-ville"><p class="error" id="err-ville"></p></div>
 <div class="f"><label for="activite">Activité</label><select id="activite" name="activite" required aria-describedby="err-activite"><option value="">Choisir…</option></select><p class="error" id="err-activite"></p></div>
 </div>
-<h3 class="form-t">Vous</h3>
+<p class="form-t">Vous</p>
 <div class="fields">
 <div class="f"><label for="nom">Nom et prénom</label><input id="nom" name="nom" autocomplete="name" maxlength="80" required aria-describedby="err-nom"><p class="error" id="err-nom"></p></div>
 <div class="f"><label for="fonction">Fonction</label><input id="fonction" name="fonction" autocomplete="organization-title" maxlength="60" placeholder="ex. Gérant" required aria-describedby="err-fonction"><p class="error" id="err-fonction"></p></div>
-<div class="f full"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required aria-describedby="hint-email err-email"><p class="hint" id="hint-email">Vos accès arrivent à cette adresse.</p><p class="error" id="err-email"></p></div>
+<div class="f"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required aria-describedby="err-email"><p class="error" id="err-email"></p></div>
 <div class="f"><label for="mobile">Mobile</label><input id="mobile" name="mobile" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="err-mobile"><p class="error" id="err-mobile"></p></div>
-<div class="f"><label for="fixe">Téléphone fixe <span class="opt">(facultatif)</span></label><input id="fixe" name="fixe" type="tel" inputmode="tel" aria-describedby="err-fixe"><p class="error" id="err-fixe"></p></div>
+<input type="hidden" id="fixe" name="fixe" value="">
 </div>
 <div class="hp" aria-hidden="true"><label for="site_web">Ne pas remplir</label><input id="site_web" name="site_web" tabindex="-1" autocomplete="off"></div>
 <label class="consent"><input type="checkbox" id="accord" name="accord" value="oui" aria-describedby="err-accord"><span>J’accepte que KDAC TECH utilise ces informations pour ouvrir et suivre mon essai. <a href="/confidentialite/">En savoir plus</a></span></label>
 <p class="f"><span class="error" id="err-accord"></span></p>
-<div class="actions" style="margin-top:18px"><button class="btn btn-p" type="submit">Démarrer mon essai gratuit</button></div>
-<p class="small" id="essai-note" style="margin-top:14px">Traitement conforme à la loi n° 09-08 — déclaration CNDP en cours de finalisation.</p>
+<div class="actions"><button class="btn btn-p" type="submit">Démarrer mon essai gratuit</button></div>
+<p class="small" id="essai-note">Traitement conforme à la loi n° 09-08 — déclaration CNDP en cours de finalisation.</p>
 </form>
 <div class="form done" id="confirmation" tabindex="-1" hidden>
 <div class="ok"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
@@ -77,21 +85,6 @@
 <p>Nous vérifions ensuite votre ICE et votre RC, puis vous recevez vos accès à l’ERP Komtara. Votre semaine d’essai commence à ce moment-là.</p>
 </div>
 </div>
-<aside class="contact-aside">
-<div class="card">
-<h2 style="font-size:20px;margin-bottom:10px">Comment ça marche</h2>
-<ol style="margin:0;padding-left:1.2em">
-<li>Vous confirmez votre e-mail avec le lien reçu.</li>
-<li>Nous vérifions votre ICE et votre RC, sous 24 heures ouvrées.</li>
-<li>Vous recevez vos accès et testez une semaine.</li>
-<li>Ensuite, vous choisissez une formule : vos données sont conservées.</li>
-</ol>
-</div>
-<div class="card">
-<h2 style="font-size:20px;margin-bottom:10px">Une question ?</h2>
-<p style="margin:0"><a href="tel:+212520071581">05 20 07 15 81</a><br><a href="mailto:contact@kdactech.com">contact@kdactech.com</a></p>
-</div>
-</aside>
 </div>
 </section>
 </main>

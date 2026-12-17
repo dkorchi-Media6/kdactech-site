@@ -37,7 +37,7 @@
     };
     const show = (n, msg) => { const e = document.getElementById('err-' + n); if (e) e.textContent = msg; form.elements[n].setAttribute('aria-invalid', String(!!msg)); };
     const check = n => { const el = form.elements[n]; const m = rules[n](el.value || '', el); show(n, m); return m; };
-    const majRc = () => form.querySelectorAll('.rc-opt').forEach(s => { s.hidden = societe(); });
+    const majRc = () => { form.querySelectorAll('.rc-opt').forEach(s => { s.hidden = societe(); }); form.querySelectorAll('.f.rc').forEach(f => { f.hidden = !societe(); }); };   /* RC demandé seulement pour une société */
     form.elements.forme.addEventListener('change', () => { majRc(); if (form.elements.rc.getAttribute('aria-invalid') === 'true') { check('rc'); check('rc_ville'); } });
     majRc();
     Object.keys(rules).forEach(n => {
