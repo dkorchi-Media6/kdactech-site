@@ -108,7 +108,7 @@
       submit.disabled = true; submit.textContent = 'Envoi en cours…';
       let sent = false;
       try {
-        const payload = Object.assign({ _subject: `Demande ${data.besoin_libelle} — ${data.societe}`, _template: 'table', _captcha: 'false', _replyto: data.email }, data);
+        const payload = Object.assign({ _subject: `${form.dataset.subject || 'Demande'} — ${data.besoin_libelle} — ${data.societe}`, _template: 'table', _captcha: 'false', _replyto: data.email }, data);
         const res = await fetch(form.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) });
         const json = await res.json().catch(() => ({}));
         sent = res.ok && String(json.success) === 'true';
@@ -117,7 +117,7 @@
 
       if (!sent) {
         const body = [`Intérêt : ${data.besoin_libelle}`, `Nom : ${data.nom}`, `Société : ${data.societe}`, `E-mail : ${data.email}`, `Téléphone : ${data.tel}`, '', data.message || ''].join('\n');
-        sendError.querySelector('a').href = `mailto:${EMAIL}?subject=${encodeURIComponent('Demande ' + data.besoin_libelle + ' — ' + data.societe)}&body=${encodeURIComponent(body)}`;
+        sendError.querySelector('a').href = `mailto:${EMAIL}?subject=${encodeURIComponent((form.dataset.subject || 'Demande') + ' — ' + data.besoin_libelle + ' — ' + data.societe)}&body=${encodeURIComponent(body)}`;
         sendError.hidden = false;
         sendError.focus();
         return;

@@ -403,3 +403,56 @@ html.still .scene *{animation:none!important}
 .showcase .phone{width:224px}
 .showcase .note .link-erp{font-size:12.5px;color:var(--ink);align-items:center}
 .showcase .note .ar{color:var(--ink);font-size:19px}
+
+/* ===== Plus de couleur (17/12) : la palette utilisée franchement ===== */
+/* Héros en bleu nuit, sur toutes les pages qui en ont un */
+.hero{background:var(--night);color:#D9DEE4;border-bottom:0;--ink:#FFFFFF;--muted:#B7C2CD;--text:#D9DEE4;--accent:#9BD3C2;--mint:#9BD3C2;--mint-bg:#1B4A44;--line:#2A4560;--line2:#4A6680}
+.hero h1{color:#fff}
+.hero .lead strong{color:#fff}
+.hero .crumbs,.hero .crumbs a{color:#B7C2CD}
+.hero .btn-s{color:#fff;border-color:#6C8399}
+.hero .btn-s:hover{color:#fff;border-color:#fff}
+.hero .proof li::before{background-color:#1B4A44;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%239BD3C2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.hero .tag.soon{background:#1B4A44;color:#CFEDE4;border-color:transparent}
+.hero .tag.launch{background:#C85A28;color:#fff;border-color:#C85A28}
+/* L'encadré et les illustrations restent clairs : contraste fort sur le bleu nuit */
+.hero .showcase,.hero .scene{--ink:#0F2537;--muted:#525C68;--text:#14191F;--accent:#14453D;--mint:#14453D;--mint-bg:#E3ECE8;--line:#E3DFD7;--line2:#C9C4BA;color:var(--text);border-color:transparent;box-shadow:0 30px 70px -30px rgba(0,0,0,.6)}
+.hero .showcase{background:#F2F0EB}
+.hero .showcase .tag.launch{background:#0F2537;border-color:#0F2537}
+.top{border-bottom-color:transparent}
+
+/* Cartes produits : un bandeau de couleur par produit */
+.card-p{padding:0;overflow:hidden;border-width:0;box-shadow:0 1px 0 var(--line),0 20px 44px -30px rgba(15,37,55,.45)}
+.card-p .top-l{padding:16px 24px;background:var(--pc);color:#fff;margin:0}
+.card-p .top-l .num{color:rgba(255,255,255,.75)}
+.card-p .top-l .tag{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.28)}
+.card-p .top-l .tag.launch{background:#C85A28;border-color:#C85A28}
+.card-p > :not(.top-l){margin-left:28px;margin-right:28px}
+.card-p > h3{margin-top:10px}
+.card-p .links{padding-bottom:26px}
+.card-p li::before{background:var(--pc)}
+.card-p.p-mounassiq{--pc:#0F2537}
+.card-p.p-wassit{--pc:#14453D}
+.card-p.p-akari{--pc:#7A3E1D}
+
+/* Zoom MounassiQ x Komtara : fond émeraude clair */
+.band.mint{background:#E3ECE8}
+.band.mint .flow{border-color:#C9DAD3}
+.band.mint .flow > div+div{border-color:#C9DAD3}
+.band.mint .bridge{background:#14453D;border-color:#14453D;--ink:#fff;color:#CFE3DC}
+.band.mint .bridge span{color:#BFD8CF}
+.band.mint .bridge .wire{color:#F3B08E}
+.band.mint .bridge .wire::before,.band.mint .bridge .wire::after{background:#F3B08E}
+.flow .n{color:#9C4115}
+
+/* Services : numéros en terre cuite, filet émeraude */
+.svc article{border-top:3px solid var(--accent)}
+.svc .n{color:#C85A28}
+
+/* Conformité : piliers avec filet émeraude */
+.pillars div{border-top:3px solid #9BD3C2}
+.pillars .n{color:#F3B08E}
+
+/* Section essai : encadré émeraude */
+#contact .contact-aside .card:first-child{background:#14453D;border-color:#14453D;color:#D7E8E2;--ink:#fff}
+#contact .contact-aside .card:first-child b{color:#fff}
