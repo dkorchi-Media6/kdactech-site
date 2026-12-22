@@ -52,11 +52,12 @@
 <p class="essai-aide">Une question ? <a href="tel:+212520071581">05 20 07 15 81</a> · <a href="mailto:contact@kdactech.com">contact@kdactech.com</a></p>
 </div>
 <div class="essai-form">
-<form class="form" id="essai" novalidate data-court="1" data-endpoint="https://www.komtara.com/api/reservation" aria-describedby="essai-note">
+<form class="form" id="essai" novalidate data-court="1" data-endpoint="https://www.komtara.com/api/reservation" data-activites="https://www.komtara.com/api/reservation/activites" aria-describedby="essai-note">
 <div class="summary" id="summary" tabindex="-1" role="alert" hidden></div>
 <div class="fields">
 <div class="f full"><label for="nom">Nom et prénom</label><input id="nom" name="nom" autocomplete="name" maxlength="80" required aria-describedby="err-nom"><p class="error" id="err-nom"></p></div>
 <div class="f full"><label for="raison">Société</label><input id="raison" name="raison" autocomplete="organization" maxlength="120" required aria-describedby="err-raison"><p class="error" id="err-raison"></p></div>
+<div class="f full"><label for="activite">Activité</label><select id="activite" name="activite" required aria-describedby="hint-activite err-activite"><option value="">Choisir…</option></select><p class="hint" id="hint-activite">Elle sert à préparer votre espace Komtara.</p><p class="error" id="err-activite"></p></div>
 <div class="f full"><label for="email">E-mail professionnel</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required aria-describedby="err-email"><p class="error" id="err-email"></p></div>
 <div class="f full"><label for="mobile">Mobile</label><input id="mobile" name="mobile" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="err-mobile"><p class="error" id="err-mobile"></p></div>
 </div>
