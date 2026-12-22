@@ -501,17 +501,51 @@ html.still .scene *{animation:none!important}
 .essai-etapes li::before{counter-increment:e;content:counter(e);position:absolute;left:0;top:-1px;width:24px;height:24px;border-radius:50%;background:var(--night);color:#fff;font:500 13px/24px var(--f-mono);text-align:center}
 .essai-aide{font-size:15px;color:var(--muted);margin:0}
 .essai-page{padding-top:clamp(36px,5vw,64px)}
-#essai{padding:clamp(20px,2.6vw,28px);border-radius:14px;box-shadow:0 1px 2px rgba(15,37,55,.04),0 12px 32px -16px rgba(15,37,55,.18)}
-#essai .form-t{font:500 12px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;padding:0;border:0}
-#essai .form-t:not(:first-of-type){margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
-#essai .fields{gap:12px 14px}
-#essai .f label{font-size:14px;margin-bottom:5px}
-#essai .f input,#essai .f select{font-size:15px;min-height:44px;padding:9px 12px;border-width:1px;border-radius:8px;background-color:#fff}
-#essai .f select{padding-right:36px}
-#essai .f .hint,#essai .f .error{font-size:13px;margin-top:4px}
-#essai .consent{font-size:14px;margin:18px 0 4px}
-#essai .actions{margin-top:16px}
-#essai .actions .btn{width:100%;justify-content:center}
-#essai #essai-note{font-size:13px;margin:12px 0 0;text-align:center}
+.essai-form form{padding:clamp(20px,2.6vw,28px);border-radius:14px;box-shadow:0 1px 2px rgba(15,37,55,.04),0 12px 32px -16px rgba(15,37,55,.18)}
+.essai-form form .form-t{font:500 12px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;padding:0;border:0}
+.essai-form form .form-t:not(:first-of-type){margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.essai-form form .fields{gap:12px 14px}
+.essai-form form .f label{font-size:14px;margin-bottom:5px}
+.essai-form form .f input,.essai-form form .f select{font-size:15px;min-height:44px;padding:9px 12px;border-width:1px;border-radius:8px;background-color:#fff}
+.essai-form form .f select{padding-right:36px}
+.essai-form form .f .hint,.essai-form form .f .error{font-size:13px;margin-top:4px}
+.essai-form form .consent{font-size:14px;margin:18px 0 4px}
+.essai-form form .actions{margin-top:16px}
+.essai-form form .actions .btn{width:100%;justify-content:center}
+.essai-form form>.small{font-size:13px;margin:12px 0 0;text-align:center}
 .essai-form .done{border-radius:14px}
 @media(max-width:900px){.essai{grid-template-columns:minmax(0,1fr)}.essai-pitch{position:static}}
+
+.essai-form form .send-error{font-size:14.5px;margin-top:14px}
+
+/* Optimisation visuelle (22/12) : alignements, respiration, lisibilité. Aucun texte ni section modifié. */
+@media(min-width:1001px){.hero .wrap:has(.showcase){grid-template-columns:minmax(0,.92fr) minmax(0,1.18fr)}}
+.hero h1{text-wrap:balance}
+.head h2,.trust h2{text-wrap:balance}
+.proof{gap:10px 20px}
+.devices{flex-wrap:nowrap}
+.devices span{white-space:nowrap}
+.card-p .top-l{padding:16px 28px}
+.card-p li{font-size:16px;padding-block:11px}
+.card-p li::before{top:20px}
+.card-p .card-cta,.card-p .launch-note{min-height:88px;box-sizing:border-box}
+.card-p .card-cta{align-content:center}
+.card-p .launch-note{display:flex;flex-direction:column;justify-content:center}
+.pillars div{padding:22px 20px 24px}
+.pillars b{line-height:1.3;margin-bottom:8px}
+.pillars span{display:block;line-height:1.5}
+.bridge + p a,.svc + p a{font-weight:600}
+.svc{gap:32px}
+.svc p{line-height:1.6}
+@media(max-width:560px){
+.hero .actions .btn{width:100%}
+.devices{flex-wrap:wrap}
+.band{padding-block:48px}
+.card-p > :not(.top-l){margin-left:22px;margin-right:22px}
+.card-p .top-l{padding:14px 22px}
+.card-p .card-cta,.card-p .launch-note{margin-left:22px;margin-right:22px;min-height:0}
+.flow > div{padding:22px}
+.pillars{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pillars div{padding:16px}
+.pillars b{font-size:16.5px}
+}
