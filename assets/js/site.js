@@ -52,6 +52,8 @@
       email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Saisissez une adresse e-mail valide, par exemple nom@entreprise.ma.',
       tel: v => /^(\+212|00212|0)[5-7]\d{8}$/.test(v.replace(/[\s.\-()]/g, '')) ? '' : 'Saisissez un numéro marocain valide, par exemple 06 12 34 56 78.'
     };
+    /* Un formulaire peut n'avoir qu'une partie des champs (liste d'attente : e-mail seul) */
+    Object.keys(rules).forEach(n => { if (!form.elements[n]) delete rules[n]; });
     const check = name => {
       const el = form.elements[name];
       const msg = rules[name](el.value || '');
@@ -102,7 +104,7 @@
       submit.disabled = true; submit.textContent = 'Envoi en cours…';
       let sent = false;
       try {
-        const payload = Object.assign({ _subject: `${form.dataset.subject || 'Demande'} — ${data.besoin_libelle} — ${data.societe}`, _template: 'table', _captcha: 'false', _replyto: data.email }, data);
+        const payload = Object.assign({ _subject: [form.dataset.subject || 'Demande', data.besoin_libelle, data.societe || data.email].join(' — '), _template: 'table', _captcha: 'false', _replyto: data.email }, data);
         const res = await fetch(form.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) });
         const json = await res.json().catch(() => ({}));
         sent = res.ok && String(json.success) === 'true';
