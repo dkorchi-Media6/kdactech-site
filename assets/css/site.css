@@ -549,3 +549,9 @@ html.still .scene *{animation:none!important}
 .pillars div{padding:16px}
 .pillars b{font-size:16.5px}
 }
+
+/* Essai : anti-robot et renvoi du lien (22/12) */
+.form .cf-turnstile{margin-top:16px}
+.form .err-envoi .renvoi{margin-top:12px;min-height:44px;background:#fff;color:var(--ink);border-color:var(--ink)}
+.form .err-envoi .renvoi:hover{background:var(--ink);color:#fff}
+.form .err-envoi.info{border-color:var(--line2);background:#F2F0EB;color:var(--ink)}

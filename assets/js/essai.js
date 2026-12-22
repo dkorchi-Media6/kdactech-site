@@ -5,7 +5,7 @@
   const form = document.getElementById('essai');
   if (form) {
     const SOCIETES = ['SARL', 'SARL AU', 'SA', 'SNC'];
-    const ACTIVITES = ["BTP, sanitaires, cuisines et menuiserie", "Cafés, hôtels, restaurants (CHR)", "Alimentation générale / épicerie", "Garage automobile / pièces auto", "Parapharmacie", "Quincaillerie", "Électricité / plomberie", "Peinture / droguerie", "Prêt-à-porter", "Chaussures / maroquinerie", "Optique", "Informatique / téléphonie", "Électroménager", "Jardinage / motoculture", "Boulangerie / pâtisserie", "Boucherie / volailles", "Poissonnerie", "Papeterie / fournitures de bureau", "Sport / fitness", "Décoration / ameublement", "Animalerie", "Pressing / blanchisserie", "Coiffure / esthétique", "Services / maintenance", "Droguerie / produits d'entretien", "Pharmacie", "Immobilier / location", "Nettoyage industriel / 3D (hygiène)", "Verrerie / miroiterie / aluminium"];
+    const ACTIVITES = ["BTP, sanitaires, cuisines et menuiserie", "Cafés, hôtels, restaurants (CHR)", "Alimentation générale / épicerie", "Garage automobile / pièces auto", "Parapharmacie", "Quincaillerie", "Électricité / plomberie", "Peinture / droguerie", "Prêt-à-porter", "Chaussures / maroquinerie", "Optique", "Informatique / téléphonie", "Électroménager", "Jardinage / motoculture", "Boulangerie / pâtisserie", "Boucherie / volailles", "Poissonnerie", "Papeterie / fournitures de bureau", "Sport / fitness", "Décoration / ameublement", "Animalerie", "Pressing / blanchisserie", "Coiffure / esthétique", "Services / maintenance", "Droguerie / produits d'entretien", "Pharmacie", "Immobilier / location", "Nettoyage industriel / 3D (hygiène)", "Verrerie / miroiterie / aluminium", "Transit / commissionnaire en douane"];
     const COURT = !!form.dataset.court;                                  /* formulaire court : société, nom, e-mail, mobile */
     const sel = form.elements.activite;
     const remplir = L => { if (!sel) return; sel.length = 1; [...L, 'Autre'].forEach(a => sel.add(new Option(a, a))); };
@@ -67,16 +67,17 @@
       }
       summary.hidden = true;
       const f = form.elements;
-      const data = COURT ? { court: true, raison: f.raison.value.trim(), nom: f.nom.value.trim(), email: f.email.value.trim().toLowerCase(), mobile: f.mobile.value,
+      const data = COURT ? { court: true, raison: f.raison.value.trim(), nom: f.nom.value.trim(), email: f.email.value.trim().toLowerCase(), mobile: f.mobile.value, activite: f.activite ? f.activite.value : '',
         accord: true, site_web: f.site_web ? f.site_web.value : '', jeton_robot: (form.querySelector('[name="cf-turnstile-response"]') || {}).value || '', source: Object.assign({ page: location.pathname }, source) } : { raison: f.raison.value.trim(), forme: f.forme.value, ice: f.ice.value.replace(/\s/g, ''), rc: f.rc.value.replace(/\s/g, ''), rc_ville: f.rc_ville.value.trim(),
         ville: f.ville.value.trim(), activite: f.activite.value, nom: f.nom.value.trim(), fonction: f.fonction.value.trim(), email: f.email.value.trim().toLowerCase(),
         mobile: f.mobile.value, fixe: f.fixe.value, accord: f.accord.checked, site_web: '', source: Object.assign({ page: location.pathname }, source) };
       submit.disabled = true; submit.textContent = 'Envoi en cours…';
-      let msg = '';
+      let msg = '', renvoi = false;
       try {
         const r = await fetch(form.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
         const j = await r.json().catch(() => ({}));
         if (!r.ok) msg = j.erreur || 'Votre demande n’a pas pu être envoyée. Réessayez dans un instant.';
+        renvoi = !r.ok && j.renvoi === true;
       } catch (x) { msg = 'Connexion impossible. Vérifiez votre connexion Internet et réessayez, ou appelez-nous au 05 20 07 15 81.'; }
       submit.disabled = false; submit.textContent = 'Démarrer mon essai gratuit';
       if (msg) {
@@ -86,7 +87,23 @@
           try { if (window.turnstile) window.turnstile.reset(robot); } catch (x) {}
         }
         erreur = document.createElement('p'); erreur.className = 'err-envoi'; erreur.setAttribute('role', 'alert'); erreur.textContent = msg;
-        submit.closest('.actions').after(erreur); return;
+        submit.closest('.actions').after(erreur);
+        if (renvoi) {                                                     /* e-mail pas encore confirmé : nouveau lien, sans rien révéler de la demande */
+          const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-s renvoi'; b.textContent = 'Recevoir un nouveau lien';
+          erreur.append(document.createElement('br'), b);
+          b.addEventListener('click', async () => {
+            b.disabled = true; b.textContent = 'Envoi en cours…';
+            let m = 'Si une demande est en attente pour cette adresse, un nouveau lien vient de vous être envoyé. Il est valable 1 heure.';
+            try {
+              const r2 = await fetch(form.dataset.endpoint + '/renvoyer', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: data.email, jeton_robot: (form.querySelector('[name="cf-turnstile-response"]') || {}).value || '' }) });
+              if (!r2.ok) m = ((await r2.json().catch(() => ({}))).erreur) || 'Le lien n’a pas pu être envoyé. Réessayez dans un instant.';
+            } catch (x) { m = 'Connexion impossible. Vérifiez votre connexion Internet et réessayez.'; }
+            if (erreur) { erreur.textContent = m; erreur.classList.add('info'); }
+            try { if (window.turnstile && robot) window.turnstile.reset(robot); } catch (x) {}
+          });
+        }
+        return;
       }
       const box = document.getElementById('confirmation');
       box.querySelectorAll('[data-k=email]').forEach(el => { el.textContent = data.email; });
