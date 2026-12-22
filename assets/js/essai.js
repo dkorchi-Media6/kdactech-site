@@ -1,4 +1,4 @@
-/* KDAC TECH — essai gratuit de Komtara (7 jours) : formulaire relié directement à la console Komtara (réservation vérifiée).
+/* KDAC TECH — essai gratuit de Komtara (14 jours) : formulaire relié directement à la console Komtara (réservation vérifiée).
    Les mêmes contrôles que la console (ICE 15 chiffres, RC pour une société, mobile 06/07…) ; la source de la publicité
    (utm_source, utm_medium, utm_campaign) est gardée pour savoir quelle annonce amène les essais. */
 {
@@ -6,8 +6,9 @@
   if (form) {
     const SOCIETES = ['SARL', 'SARL AU', 'SA', 'SNC'];
     const ACTIVITES = ["BTP, sanitaires, cuisines et menuiserie", "Cafés, hôtels, restaurants (CHR)", "Alimentation générale / épicerie", "Garage automobile / pièces auto", "Parapharmacie", "Quincaillerie", "Électricité / plomberie", "Peinture / droguerie", "Prêt-à-porter", "Chaussures / maroquinerie", "Optique", "Informatique / téléphonie", "Électroménager", "Jardinage / motoculture", "Boulangerie / pâtisserie", "Boucherie / volailles", "Poissonnerie", "Papeterie / fournitures de bureau", "Sport / fitness", "Décoration / ameublement", "Animalerie", "Pressing / blanchisserie", "Coiffure / esthétique", "Services / maintenance", "Droguerie / produits d'entretien", "Pharmacie", "Immobilier / location", "Nettoyage industriel / 3D (hygiène)", "Verrerie / miroiterie / aluminium"];
+    const COURT = !!form.dataset.court;                                  /* formulaire court : société, nom, e-mail, mobile */
     const sel = form.elements.activite;
-    const remplir = L => { sel.length = 1; [...L, 'Autre'].forEach(a => sel.add(new Option(a, a))); };
+    const remplir = L => { if (!sel) return; sel.length = 1; [...L, 'Autre'].forEach(a => sel.add(new Option(a, a))); };
     remplir(ACTIVITES);
     if (form.dataset.activites) fetch(form.dataset.activites).then(r => r.ok ? r.json() : null).then(j => { if (j && Array.isArray(j.activites) && j.activites.length) { const v = sel.value; remplir(j.activites); sel.value = v; } }).catch(() => {});
 
@@ -19,9 +20,9 @@
     try { sessionStorage.setItem('kdac-source', JSON.stringify(source)); } catch (e) {}
 
     const tel = v => { let s = String(v || '').replace(/[\s.\-()]/g, ''); if (s.startsWith('+212')) s = '0' + s.slice(4); else if (s.startsWith('00212')) s = '0' + s.slice(5); return /^0\d{9}$/.test(s) ? s : ''; };
-    const societe = () => SOCIETES.includes(form.elements.forme.value);
+    const societe = () => !COURT && SOCIETES.includes(form.elements.forme.value);
     const rules = {
-      raison: v => v.trim().length >= 2 ? '' : 'Indiquez la raison sociale de votre entreprise.',
+      raison: v => v.trim().length >= 2 ? '' : (form.dataset.court ? 'Indiquez le nom de votre société.' : 'Indiquez la raison sociale de votre entreprise.'),
       forme: v => v ? '' : 'Choisissez la forme juridique.',
       ice: v => /^\d{15}$/.test(v.replace(/\s/g, '')) ? '' : 'L’ICE compte 15 chiffres.',
       rc: v => { const s = v.replace(/\s/g, ''); if (societe() && !s) return 'Le n° RC est obligatoire pour une société.'; return !s || /^\d{1,8}$/.test(s) ? '' : 'Le n° RC ne contient que des chiffres.'; },
@@ -35,10 +36,11 @@
       fixe: v => { if (!v.trim()) return ''; const m = tel(v); return m && m[1] === '5' ? '' : 'Le fixe commence par 05.'; },
       accord: (v, el) => el.checked ? '' : 'Votre accord est nécessaire pour ouvrir votre essai.'
     };
+    Object.keys(rules).forEach(n => { if (!form.elements[n]) delete rules[n]; });   /* seuls les champs présents sont contrôlés */
     const show = (n, msg) => { const e = document.getElementById('err-' + n); if (e) e.textContent = msg; form.elements[n].setAttribute('aria-invalid', String(!!msg)); };
     const check = n => { const el = form.elements[n]; const m = rules[n](el.value || '', el); show(n, m); return m; };
     const majRc = () => { form.querySelectorAll('.rc-opt').forEach(s => { s.hidden = societe(); }); form.querySelectorAll('.f.rc').forEach(f => { f.hidden = !societe(); }); };   /* RC demandé seulement pour une société */
-    form.elements.forme.addEventListener('change', () => { majRc(); if (form.elements.rc.getAttribute('aria-invalid') === 'true') { check('rc'); check('rc_ville'); } });
+    if (!COURT) form.elements.forme.addEventListener('change', () => { majRc(); if (form.elements.rc.getAttribute('aria-invalid') === 'true') { check('rc'); check('rc_ville'); } });
     majRc();
     Object.keys(rules).forEach(n => {
       const el = form.elements[n];
@@ -65,7 +67,8 @@
       }
       summary.hidden = true;
       const f = form.elements;
-      const data = { raison: f.raison.value.trim(), forme: f.forme.value, ice: f.ice.value.replace(/\s/g, ''), rc: f.rc.value.replace(/\s/g, ''), rc_ville: f.rc_ville.value.trim(),
+      const data = COURT ? { court: true, raison: f.raison.value.trim(), nom: f.nom.value.trim(), email: f.email.value.trim().toLowerCase(), mobile: f.mobile.value,
+        accord: true, site_web: f.site_web ? f.site_web.value : '', jeton_robot: (form.querySelector('[name="cf-turnstile-response"]') || {}).value || '', source: Object.assign({ page: location.pathname }, source) } : { raison: f.raison.value.trim(), forme: f.forme.value, ice: f.ice.value.replace(/\s/g, ''), rc: f.rc.value.replace(/\s/g, ''), rc_ville: f.rc_ville.value.trim(),
         ville: f.ville.value.trim(), activite: f.activite.value, nom: f.nom.value.trim(), fonction: f.fonction.value.trim(), email: f.email.value.trim().toLowerCase(),
         mobile: f.mobile.value, fixe: f.fixe.value, accord: f.accord.checked, site_web: '', source: Object.assign({ page: location.pathname }, source) };
       submit.disabled = true; submit.textContent = 'Envoi en cours…';
