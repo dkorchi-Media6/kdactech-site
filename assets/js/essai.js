@@ -80,6 +80,11 @@
       } catch (x) { msg = 'Connexion impossible. Vérifiez votre connexion Internet et réessayez, ou appelez-nous au 05 20 07 15 81.'; }
       submit.disabled = false; submit.textContent = 'Démarrer mon essai gratuit';
       if (msg) {
+        const robot = form.querySelector('.cf-turnstile');
+        if (robot) {
+          if (!data.jeton_robot && /anti-robot/i.test(msg)) msg = 'Le contrôle anti-robot ne s’est pas chargé. Désactivez votre bloqueur de publicité, rechargez la page et réessayez, ou appelez-nous au 05 20 07 15 81.';
+          try { if (window.turnstile) window.turnstile.reset(robot); } catch (x) {}
+        }
         erreur = document.createElement('p'); erreur.className = 'err-envoi'; erreur.setAttribute('role', 'alert'); erreur.textContent = msg;
         submit.closest('.actions').after(erreur); return;
       }
