@@ -28,8 +28,13 @@
     /* Choix du logiciel : Komtara passe par la console (espace créé après confirmation de l'e-mail) ; les autres logiciels arrivent par e-mail à l'équipe. */
     const prod = form.elements.produit;
     const komtara = () => !prod || prod.value === 'ERP Komtara';
+    /* MounassiQ : le demandeur dit s'il le veut avec Komtara ou s'il a un autre ERP (dont il donne le nom). */
+    const mounassiq = () => !!prod && prod.value === 'MounassiQ';
+    const autreErp = () => mounassiq() && form.elements.gestion && form.elements.gestion.value === 'Autre ERP';
     const majProduit = () => {
       const k = komtara(), o = prod ? prod.selectedOptions[0] : null;
+      document.querySelectorAll('.si-mounassiq').forEach(x => { x.hidden = !mounassiq(); });
+      document.querySelectorAll('.si-autre-erp').forEach(x => { x.hidden = !autreErp(); });
       document.querySelectorAll('.si-komtara').forEach(x => { x.hidden = !k; });
       document.querySelectorAll('.si-autre').forEach(x => { x.hidden = k; });
       if (o) document.querySelectorAll('[data-k=produit]').forEach(x => { x.textContent = o.dataset.art; });
@@ -38,6 +43,7 @@
       const h = location.hash.slice(1), o = [...prod.options].find(x => x.dataset.slug === h);
       if (o) prod.value = o.value;
       prod.addEventListener('change', majProduit); majProduit();
+      if (form.elements.gestion) form.elements.gestion.addEventListener('change', majProduit);
     }
     const societe = () => !COURT && SOCIETES.includes(form.elements.forme.value);
     const rules = {
@@ -48,6 +54,8 @@
       rc_ville: v => societe() && !v.trim() ? 'Indiquez la ville du tribunal du RC.' : '',
       ville: v => v.trim() ? '' : 'Indiquez votre ville.',
       activite: v => v || !komtara() ? '' : 'Choisissez votre activité.',
+      gestion: v => v || !mounassiq() ? '' : 'Indiquez si vous voulez MounassiQ avec Komtara ou si vous avez un autre ERP.',
+      erp_nom: v => !autreErp() || v.trim().length >= 2 ? '' : 'Indiquez le nom de votre ERP.',
       nom: v => v.trim().length >= 3 ? '' : 'Indiquez votre nom et prénom.',
       fonction: v => v.trim() ? '' : 'Indiquez votre fonction, par exemple Gérant.',
       email: v => /^[^\s@,;<>]+@([A-Za-z0-9][A-Za-z0-9-]*\.)+[A-Za-z]{2,}$/.test(v.trim()) ? '' : 'Saisissez une adresse e-mail valide, par exemple nom@entreprise.ma.',
@@ -96,7 +104,7 @@
         try {
           const r = await fetch(form.dataset.endpointAutres, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
             body: JSON.stringify({ _subject: 'Demande d’essai gratuit — ' + prod.value + ' — ' + data.raison, _template: 'table', _captcha: 'false', _replyto: data.email,
-              logiciel: prod.value, nom: data.nom, societe: data.raison, email: data.email, mobile: data.mobile }) });
+              logiciel: prod.value, ...(mounassiq() ? { logiciel_de_gestion: f.gestion.value + (autreErp() ? ' : ' + f.erp_nom.value.trim() : '') } : {}), nom: data.nom, societe: data.raison, email: data.email, mobile: data.mobile }) });
           const j = await r.json().catch(() => ({}));
           if (!r.ok || String(j.success) !== 'true') msg = 'Votre demande n’a pas pu être envoyée. Réessayez dans un instant, ou appelez-nous au 05 20 07 15 81.';
         } catch (x) { msg = 'Connexion impossible. Vérifiez votre connexion Internet et réessayez, ou appelez-nous au 05 20 07 15 81.'; }
