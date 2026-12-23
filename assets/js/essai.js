@@ -25,6 +25,20 @@
     try { sessionStorage.setItem('kdac-source', JSON.stringify(source)); } catch (e) {}
 
     const tel = v => { let s = String(v || '').replace(/[\s.\-()]/g, ''); if (s.startsWith('+212')) s = '0' + s.slice(4); else if (s.startsWith('00212')) s = '0' + s.slice(5); return /^0\d{9}$/.test(s) ? s : ''; };
+    /* Choix du logiciel : Komtara passe par la console (espace créé après confirmation de l'e-mail) ; les autres logiciels arrivent par e-mail à l'équipe. */
+    const prod = form.elements.produit;
+    const komtara = () => !prod || prod.value === 'ERP Komtara';
+    const majProduit = () => {
+      const k = komtara(), o = prod ? prod.selectedOptions[0] : null;
+      document.querySelectorAll('.si-komtara').forEach(x => { x.hidden = !k; });
+      document.querySelectorAll('.si-autre').forEach(x => { x.hidden = k; });
+      if (o) document.querySelectorAll('[data-k=produit]').forEach(x => { x.textContent = o.dataset.art; });
+    };
+    if (prod) {
+      const h = location.hash.slice(1), o = [...prod.options].find(x => x.dataset.slug === h);
+      if (o) prod.value = o.value;
+      prod.addEventListener('change', majProduit); majProduit();
+    }
     const societe = () => !COURT && SOCIETES.includes(form.elements.forme.value);
     const rules = {
       raison: v => v.trim().length >= 2 ? '' : (form.dataset.court ? 'Indiquez le nom de votre société.' : 'Indiquez la raison sociale de votre entreprise.'),
@@ -33,7 +47,7 @@
       rc: v => { const s = v.replace(/\s/g, ''); if (societe() && !s) return 'Le n° RC est obligatoire pour une société.'; return !s || /^\d{1,8}$/.test(s) ? '' : 'Le n° RC ne contient que des chiffres.'; },
       rc_ville: v => societe() && !v.trim() ? 'Indiquez la ville du tribunal du RC.' : '',
       ville: v => v.trim() ? '' : 'Indiquez votre ville.',
-      activite: v => v ? '' : 'Choisissez votre activité.',
+      activite: v => v || !komtara() ? '' : 'Choisissez votre activité.',
       nom: v => v.trim().length >= 3 ? '' : 'Indiquez votre nom et prénom.',
       fonction: v => v.trim() ? '' : 'Indiquez votre fonction, par exemple Gérant.',
       email: v => /^[^\s@,;<>]+@([A-Za-z0-9][A-Za-z0-9-]*\.)+[A-Za-z]{2,}$/.test(v.trim()) ? '' : 'Saisissez une adresse e-mail valide, par exemple nom@entreprise.ma.',
@@ -78,6 +92,15 @@
         mobile: f.mobile.value, fixe: f.fixe.value, accord: f.accord.checked, site_web: '', source: Object.assign({ page: location.pathname }, source) };
       submit.disabled = true; submit.textContent = 'Envoi en cours…';
       let msg = '', renvoi = false;
+      if (!komtara()) {
+        try {
+          const r = await fetch(form.dataset.endpointAutres, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ _subject: 'Demande d’essai gratuit — ' + prod.value + ' — ' + data.raison, _template: 'table', _captcha: 'false', _replyto: data.email,
+              logiciel: prod.value, nom: data.nom, societe: data.raison, email: data.email, mobile: data.mobile }) });
+          const j = await r.json().catch(() => ({}));
+          if (!r.ok || String(j.success) !== 'true') msg = 'Votre demande n’a pas pu être envoyée. Réessayez dans un instant, ou appelez-nous au 05 20 07 15 81.';
+        } catch (x) { msg = 'Connexion impossible. Vérifiez votre connexion Internet et réessayez, ou appelez-nous au 05 20 07 15 81.'; }
+      } else
       try {
         const r = await fetch(form.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
         const j = await r.json().catch(() => ({}));

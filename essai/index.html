@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Essai gratuit de l’ERP Komtara | KDAC TECH</title>
-<meta name="description" content="Essayez l’ERP Komtara gratuitement pendant 14 jours, sans engagement : factures, stock, trésorerie, comptabilité et paie. Vos données seront hébergées au Maroc.">
+<title>Essai gratuit : Komtara, MounassiQ, Mounaach Akari, Wassit | KDAC TECH</title>
+<meta name="description" content="Demandez un essai gratuit de 14 jours, sans engagement, des logiciels KDAC TECH : ERP Komtara, MounassiQ, Mounaach Akari et Wassit.">
 <link rel="canonical" href="https://www.kdactech.com/essai/">
 <link rel="alternate" hreflang="fr-MA" href="https://www.kdactech.com/essai/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KDAC TECH">
 <meta property="og:locale" content="fr_MA">
-<meta property="og:title" content="Essai gratuit de l’ERP Komtara | KDAC TECH">
-<meta property="og:description" content="Essayez l’ERP Komtara gratuitement pendant 14 jours, sans engagement : factures, stock, trésorerie, comptabilité et paie. Vos données seront hébergées au Maroc.">
+<meta property="og:title" content="Essai gratuit : Komtara, MounassiQ, Mounaach Akari, Wassit | KDAC TECH">
+<meta property="og:description" content="Demandez un essai gratuit de 14 jours, sans engagement, des logiciels KDAC TECH : ERP Komtara, MounassiQ, Mounaach Akari et Wassit.">
 <meta property="og:url" content="https://www.kdactech.com/essai/">
 <meta property="og:image" content="https://www.kdactech.com/assets/img/og-kdactech.png">
 <meta property="og:image:width" content="1200">
@@ -36,15 +36,21 @@
 <section class="band essai-page">
 <div class="wrap essai">
 <div class="essai-pitch">
-<p class="crumbs"><a href="/">Accueil</a> / <a href="/produits/komtara/">ERP Komtara</a> / Essai gratuit</p>
-<h1>Essai gratuit de l’ERP Komtara</h1>
+<p class="crumbs"><a href="/">Accueil</a> / Essai gratuit</p>
+<h1>Essai gratuit de <span data-k="produit">l’ERP Komtara</span></h1>
 <p class="lead">14 jours, sans engagement.</p>
-<ul class="checks essai-plus">
+<ul class="checks essai-plus si-komtara">
 <li><b>Tous les modules</b> : ventes, stock, achats, trésorerie, comptabilité et paie.</li>
 <li><b>Vos propres données</b>, pas un jeu de démonstration.</li>
 <li><b>Sans carte bancaire</b>, sans engagement.</li>
 </ul>
-<ol class="essai-etapes">
+<ol class="essai-etapes si-autre" hidden>
+<li>Vous envoyez votre demande.</li>
+<li>Nous vous écrivons pour ouvrir votre accès.</li>
+<li>Vous testez 14 jours.</li>
+<!-- À CONFIRMER par DJAMAL : mode d’accès du client à MounassiQ, Mounaach Akari et Wassit -->
+</ol>
+<ol class="essai-etapes si-komtara">
 <li>Vous envoyez votre demande et confirmez votre e-mail.</li>
 <li>Nous créons votre espace, sous 24 heures ouvrées.</li>
 <li>Vous recevez vos accès et testez 14 jours.</li>
@@ -52,12 +58,13 @@
 <p class="essai-aide">Une question ? <a href="tel:+212520071581">05 20 07 15 81</a> · <a href="mailto:contact@kdactech.com">contact@kdactech.com</a></p>
 </div>
 <div class="essai-form">
-<form class="form" id="essai" novalidate data-court="1" data-endpoint="https://www.komtara.com/api/reservation" data-activites="https://www.komtara.com/api/reservation/activites" aria-describedby="essai-note">
+<form class="form" id="essai" novalidate data-court="1" data-endpoint="https://www.komtara.com/api/reservation" data-activites="https://www.komtara.com/api/reservation/activites" data-endpoint-autres="https://formsubmit.co/ajax/f635a95653323b96ef00268f5a28ad23" aria-describedby="essai-note">
 <div class="summary" id="summary" tabindex="-1" role="alert" hidden></div>
 <div class="fields">
+<div class="f full"><label for="produit">Logiciel à essayer</label><select id="produit" name="produit"><option value="ERP Komtara" data-slug="komtara" data-art="l’ERP Komtara">ERP Komtara</option><option value="MounassiQ" data-slug="mounassiq" data-art="MounassiQ">MounassiQ</option><option value="Mounaach Akari" data-slug="mounaach-akari" data-art="Mounaach Akari">Mounaach Akari</option><option value="Wassit" data-slug="wassit" data-art="Wassit">Wassit</option></select></div>
 <div class="f full"><label for="nom">Nom et prénom</label><input id="nom" name="nom" autocomplete="name" maxlength="80" required aria-describedby="err-nom"><p class="error" id="err-nom"></p></div>
 <div class="f full"><label for="raison">Société</label><input id="raison" name="raison" autocomplete="organization" maxlength="120" required aria-describedby="err-raison"><p class="error" id="err-raison"></p></div>
-<div class="f full"><label for="activite">Activité</label><select id="activite" name="activite" required aria-describedby="hint-activite err-activite"><option value="">Choisir…</option></select><p class="hint" id="hint-activite">Elle sert à préparer votre espace Komtara.</p><p class="error" id="err-activite"></p></div>
+<div class="f full si-komtara"><label for="activite">Activité</label><select id="activite" name="activite" required aria-describedby="hint-activite err-activite"><option value="">Choisir…</option></select><p class="hint" id="hint-activite">Elle sert à préparer votre espace Komtara.</p><p class="error" id="err-activite"></p></div>
 <div class="f full"><label for="email">E-mail professionnel</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required aria-describedby="err-email"><p class="error" id="err-email"></p></div>
 <div class="f full"><label for="mobile">Mobile</label><input id="mobile" name="mobile" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="err-mobile"><p class="error" id="err-mobile"></p></div>
 </div>
@@ -65,13 +72,19 @@
 <div class="cf-turnstile" data-sitekey="0x4AAAAAAG8SIIv23pDGSPrD" data-language="fr" data-size="flexible"></div>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <div class="actions"><button class="btn btn-p" type="submit">Démarrer mon essai gratuit</button></div>
-<p class="small" id="essai-note">Réservé aux entreprises : votre ICE et votre RC sont demandés à la première connexion. En envoyant, vous acceptez que KDAC TECH utilise ces informations pour ouvrir et suivre votre essai (<a href="/confidentialite/">en savoir plus</a>).</p>
+<p class="small" id="essai-note"><span class="si-komtara">Réservé aux entreprises : votre ICE et votre RC sont demandés à la première connexion. </span>En envoyant, vous acceptez que KDAC TECH utilise ces informations pour ouvrir et suivre votre essai (<a href="/confidentialite/">en savoir plus</a>).</p>
 </form>
 <div class="form done" id="confirmation" tabindex="-1" hidden>
 <div class="ok"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+<div class="si-komtara">
 <h2>Plus qu’une étape : confirmez votre e-mail</h2>
 <p>Nous venons d’envoyer un lien à <b data-k="email"></b>. Ouvrez-le dans l’heure (pensez aux courriers indésirables).</p>
 <p>Nous créons ensuite votre espace et vous recevez vos accès à l’ERP Komtara. Vos 14 jours d’essai commencent à ce moment-là.</p>
+</div>
+<div class="si-autre" hidden>
+<h2>Votre demande d’essai est bien reçue</h2>
+<p>Nous vous écrivons à <b data-k="email"></b> pour ouvrir votre accès à <span data-k="produit"></span>. Vos 14 jours d’essai commencent à ce moment-là.</p>
+</div>
 </div>
 </div>
 </div>

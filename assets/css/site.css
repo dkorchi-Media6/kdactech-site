@@ -656,3 +656,6 @@ html.still .scene *{animation:none!important}
 .card-p > .card-scene{margin:20px 28px 0}
 .card-p .card-scene svg{display:block;width:100%;height:auto}
 @media(max-width:600px){.card-p > .card-scene{margin:16px 22px 0}}
+/* Essai gratuit des 4 logiciels */
+.soon-list a{font-weight:600}
+[hidden]{display:none!important}
