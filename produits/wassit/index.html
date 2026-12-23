@@ -30,7 +30,7 @@
 <header class="top"><div class="wrap">
 <a class="brand" href="/" aria-label="KDAC TECH, accueil"><img src="/assets/img/kdactech-marque.png" width="34" height="34" alt="">KDAC TECH</a>
 <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-<nav class="nav" id="nav" aria-label="Navigation principale"><a href="/produits/komtara/">ERP Komtara</a><a href="/produits/mounassiq/">MounassiQ</a><a href="/produits/mounaach-akari/">Mounaach Akari</a><a href="/produits/wassit/" aria-current="page">Wassit</a><a href="/services/">Services</a><a href="/securite-donnees/">Données</a><a class="btn btn-p" href="/essai/">Essai gratuit</a></nav>
+<nav class="nav" id="nav" aria-label="Navigation principale"><a href="/produits/komtara/">ERP Komtara</a><a href="/produits/mounassiq/">MounassiQ</a><a href="/produits/mounaach-akari/">Mounaach Akari</a><a href="/produits/wassit/" aria-current="page">Wassit</a><a href="/services/">Services</a><a href="/securite-donnees/">Sécurité</a><a href="/a-propos/">À propos</a><a class="btn btn-p" href="/essai/">Essai gratuit</a></nav>
 </div></header>
 <main id="main">
 <section class="hero">
@@ -38,11 +38,20 @@
 <div>
 <p class="crumbs"><a href="/">Accueil</a> / Produits / Wassit</p>
 <p class="kicker">Cession et reprise d’entreprises</p>
-<p style="margin:0 0 14px"><span class="tag soon">Bientôt disponible</span></p>
+<p class="mb-14"><span class="tag soon">Bientôt disponible</span></p>
 <h1>Wassit : céder ou reprendre une entreprise, sans perdre de temps ni de confidentialité</h1>
 <p class="ar" lang="ar" dir="rtl">الوسيط</p>
 <p class="lead">Une plateforme dédiée à la cession d’entreprises et de fonds de commerce au Maroc. Des fiches complètes d’un côté, des repreneurs qualifiés de l’autre, et une mise en relation seulement quand les deux correspondent.</p>
 <p class="launch-note"><b>Bientôt disponible.</b> Wassit n’est pas encore ouvert. <a href="mailto:contact@kdactech.com?subject=Pr%C3%A9venez-moi%20du%20lancement%20de%20Wassit">Être prévenu du lancement</a></p>
+<form class="prevenir" data-produit="Wassit" data-endpoint="" data-sitekey="0x4AAAAAAG8SIIv23pDGSPrD" novalidate hidden>
+<!-- À COMPLÉTER : data-endpoint = adresse d’envoi (console Komtara). Tant qu’il est vide, le lien e-mail ci-dessus reste affiché. -->
+<label for="pv-email">Être prévenu du lancement de Wassit</label>
+<div class="pv-row"><input id="pv-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="votre@email.ma" required aria-describedby="pv-msg"><button class="btn btn-p" type="submit">Me prévenir</button></div>
+<input type="hidden" name="produit" value="Wassit">
+<div class="hp" aria-hidden="true"><label for="pv-site">Ne pas remplir</label><input id="pv-site" name="site_web" tabindex="-1" autocomplete="off"></div>
+<div class="pv-ts"></div>
+<p class="small" id="pv-msg" role="status" aria-live="polite">Un seul e-mail, le jour du lancement. <a href="/confidentialite/">Confidentialité</a></p>
+</form>
 <div class="actions"><a class="btn btn-s" href="#fonctionnement">Comment ça marche</a></div>
 </div>
 <figure class="scene"><button class="pause" type="button" aria-pressed="false">Mettre en pause</button><svg viewBox="0 0 640 430" role="img" aria-labelledby="ws-t ws-d" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
@@ -133,14 +142,14 @@
 </div>
 </section>
 
-<section class="band faq" aria-labelledby="q-t"><div class="wrap prose" style="max-width:860px"><h2 id="q-t" style="font-size:clamp(27px,3.2vw,38px)">Questions fréquentes</h2><details><summary>Mon identité de cédant est-elle visible ?</summary><p>Non. La fiche de cession ne montre ni votre nom ni celui de votre entreprise. Ils ne sont communiqués qu’au repreneur retenu, après signature d’un accord de confidentialité.</p></details><details><summary>Quelles informations faut-il pour publier une fiche ?</summary><p>Activité, ville, fourchette de chiffre d’affaires, effectif, motif et type de cession (fonds de commerce ou parts sociales). La même grille pour toutes les fiches les rend comparables.</p></details><details><summary>Comment les repreneurs sont-ils qualifiés ?</summary><p>Chaque repreneur décrit son projet (secteur, zone, budget, expérience) et son profil est vérifié avant de recevoir des propositions.</p></details><details><summary>Quand Wassit ouvrira-t-il ?</summary><p>Bientôt. Laissez vos coordonnées pour être recontacté dès l’ouverture.</p></details></div></section>
+<section class="band faq" aria-labelledby="q-t"><div class="wrap prose w-860"><h2 class="t-h2" id="q-t">Questions fréquentes</h2><details><summary>Mon identité de cédant est-elle visible ?</summary><p>Non. La fiche de cession ne montre ni votre nom ni celui de votre entreprise. Ils ne sont communiqués qu’au repreneur retenu, après signature d’un accord de confidentialité.</p></details><details><summary>Quelles informations faut-il pour publier une fiche ?</summary><p>Activité, ville, fourchette de chiffre d’affaires, effectif, motif et type de cession (fonds de commerce ou parts sociales). La même grille pour toutes les fiches les rend comparables.</p></details><details><summary>Comment les repreneurs sont-ils qualifiés ?</summary><p>Chaque repreneur décrit son projet (secteur, zone, budget, expérience) et son profil est vérifié avant de recevoir des propositions.</p></details><details><summary>Quand Wassit ouvrira-t-il ?</summary><p>Bientôt. Laissez vos coordonnées pour être recontacté dès l’ouverture.</p></details></div></section>
 
 <div class="band-pub"><div class="wrap"><aside class="pub pub-banniere" data-slot="wassit-bas" aria-label="Espace publicitaire"><span class="pub-lab">Espace publicitaire · 728 × 90 sur ordinateur, 320 × 100 sur mobile</span><a class="pub-in" href="mailto:contact@kdactech.com?subject=Espace%20publicitaire"><b>Votre publicité ici</b><span>Touchez les décideurs des entreprises et les promoteurs au Maroc</span><span class="pub-cta">Réserver cet espace</span></a></aside></div></div>
 
 <section class="band alt" aria-labelledby="cta-t"><div class="wrap cta">
 <div><h2 id="cta-t">Essai gratuit de l’ERP Komtara</h2>
 <p>14 jours, sans engagement.</p></div>
-<div class="actions" style="margin:0"><a class="btn btn-p" href="/essai/">Essai gratuit</a>
+<div class="actions m-0"><a class="btn btn-p" href="/essai/">Essai gratuit</a>
 <a class="btn btn-s" href="mailto:contact@kdactech.com">contact@kdactech.com</a></div>
 </div></section>
 </main>
@@ -154,7 +163,7 @@
 <li><a href="/produits/komtara/">ERP Komtara</a></li><li><a href="/produits/mounassiq/">MounassiQ</a></li>
 <li><a href="/produits/mounaach-akari/">Mounaach Akari</a></li><li><a href="/produits/wassit/">Wassit</a></li></ul></nav>
 <nav aria-labelledby="f-s"><h2 id="f-s">Société</h2><ul>
-<li><a href="/services/">Services</a></li><li><a href="/securite-donnees/">Sécurité des données</a></li><li><a href="/annoncer/">Annoncer sur le site</a></li><li><a href="/essai/">Essai gratuit</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
+<li><a href="/a-propos/">À propos</a></li><li><a href="/services/">Services</a></li><li><a href="/securite-donnees/">Sécurité des données</a></li><li><a href="/annoncer/">Devenir partenaire / annonceur</a></li><li><a href="/essai/">Essai gratuit</a></li><li><a href="/contact/">Contact</a></li></ul></nav>
 <nav aria-labelledby="f-l"><h2 id="f-l">Informations légales</h2><ul>
 <li><a href="/mentions-legales/">Mentions légales</a></li><li><a href="/confidentialite/">Confidentialité et cookies</a></li></ul></nav>
 </div>

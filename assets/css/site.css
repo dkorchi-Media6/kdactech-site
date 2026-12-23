@@ -615,3 +615,40 @@ html.still .scene *{animation:none!important}
 /* Bandeaux de même hauteur sur les trois dalles */
 @supports(grid-template-rows:subgrid){.gov{grid-template-rows:auto 1fr;row-gap:0}.gov section{grid-row:span 2;grid-template-rows:subgrid}}
 @media(max-width:900px){.gov{row-gap:16px}.gov section{grid-row:auto;grid-template-rows:auto 1fr}}
+
+/* ===== Corrections du rapport du 23/12 ===== */
+/* Classes remplaçant les anciens attributs style="…" */
+.mt-14{margin-top:14px!important}.mt-20{margin-top:20px!important}.mt-22{margin-top:22px!important}.mt-28{margin-top:28px!important}
+.m-0{margin:0!important}.mb-14{margin:0 0 14px!important}.ar-serre{margin:-6px 0 0!important}.liste-serree{margin:0!important;padding-left:1.2em!important}
+.w-860{max-width:860px!important}.minh-52{min-height:52vh!important}
+.t-20{font-size:20px!important;margin-bottom:10px!important}.t-20b{font-size:20px!important;margin-bottom:14px!important}.t-22{font-size:22px!important;margin-bottom:10px!important}.t-h2{font-size:clamp(27px,3.2vw,38px)!important}
+/* Héros société : les quatre produits */
+.suite{display:grid;gap:10px;background:#F2F0EB;border-radius:var(--r-lg,16px);padding:clamp(14px,2vw,22px);box-shadow:0 0 0 1px rgba(255,255,255,.10),0 24px 48px -28px rgba(0,0,0,.55)}
+.suite a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:14px 16px;border-radius:var(--r,12px);background:#fff;color:#14191F;text-decoration:none;box-shadow:0 0 0 1px #E3DFD7;transition:box-shadow .18s ease-out}
+.suite a:hover,.suite a:focus-visible{box-shadow:0 0 0 2px #14453D}
+.suite .s-n{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.suite .s-n b{font-family:var(--f-title);font-size:19px;color:#0F2537}
+.suite .s-n .ar{margin:0;font-size:17px;color:#525C68}
+.suite .s-w{grid-column:1;font-size:14.5px;color:#525C68}
+.suite .tag{grid-column:2;grid-row:1/span 2;white-space:nowrap}
+.suite .tag.live{background:#E3ECE8;color:#14453D}.suite .tag.live::before{background:#14453D}
+.suite .tag.launch{background:#C85A28;border-color:#C85A28;color:#fff}
+.suite .tag.soon{background:#F2F0EB;color:#0F2537;border-color:#C9C4BA}
+/* Quatre cartes produits en 2 × 2 */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+/* Zoom MounassiQ : la maquette quitte le haut de page */
+.band .showcase{max-width:720px;margin:0 0 clamp(28px,4vw,44px)}
+.showcase .note h3{font-size:22px;margin:0}
+/* Partenaires et annonceurs, contact court */
+.grid3.paves{display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
+.grid3.paves .pub-pave{flex:0 1 300px;max-width:300px}
+.contact-court{font-style:normal;margin-top:12px;color:var(--muted);line-height:1.6}
+.h-eq{margin:0}
+/* Mini-formulaire « Être prévenu du lancement » */
+.prevenir{margin-top:16px;max-width:460px}
+.prevenir label{display:block;font-weight:600;margin-bottom:8px}
+.prevenir .pv-row{display:flex;gap:8px;flex-wrap:wrap}
+.prevenir input[type=email]{flex:1 1 200px;min-height:46px;padding:10px 12px;border:1px solid var(--line2);border-radius:var(--r-sm,8px);font:inherit;background:#fff;color:#14191F}
+.prevenir .small{margin:8px 0 0}
+@media(max-width:900px){.suite{margin-top:8px}}
