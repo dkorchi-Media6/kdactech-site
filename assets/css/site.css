@@ -555,3 +555,63 @@ html.still .scene *{animation:none!important}
 .form .err-envoi .renvoi{margin-top:12px;min-height:44px;background:#fff;color:var(--ink);border-color:var(--ink)}
 .form .err-envoi .renvoi:hover{background:var(--ink);color:#fff}
 .form .err-envoi.info{border-color:var(--line2);background:#F2F0EB;color:var(--ink)}
+
+/* ===== Contours des dalles affinés (23/12) =====
+   Un filet fin et net à la place du trait beige, trois rayons seulement
+   (8, 12, 16 px) et une ombre courte et douce. Aucune couleur, aucun texte,
+   aucune mise en page ne change. */
+:root{
+  --r-sm:8px;--r:12px;--r-lg:16px;
+  --edge:rgba(15,37,55,.10);          /* filet fin, bleu nuit à 10 % */
+  --edge-2:rgba(15,37,55,.20);        /* filet au survol */
+  --lift:0 1px 2px rgba(15,37,55,.05),0 10px 24px -18px rgba(15,37,55,.22);
+  --lift-2:0 2px 4px rgba(15,37,55,.06),0 18px 36px -20px rgba(15,37,55,.30);
+}
+/* Dalles claires : même filet, même rayon, même ombre */
+.card,.prod,.gov,.flow,.form,.shots figure,.bridge{border-color:var(--edge);border-radius:var(--r-lg);box-shadow:var(--lift);background-clip:padding-box}
+.card{border-radius:var(--r)}
+.showcase,.scene{border-radius:var(--r-lg)}
+.scene{border-color:var(--edge);box-shadow:var(--lift)}
+.prod .scene{border-radius:0;box-shadow:none}
+.prod{transition:border-color .18s ease-out,box-shadow .18s ease-out}
+.prod:hover{border-color:var(--edge-2);box-shadow:var(--lift-2)}
+.gov section+section,.flow > div+div{border-color:var(--edge)}
+.band.mint .flow{border-color:rgba(20,69,61,.16)}
+.band.mint .bridge{box-shadow:none}
+.shot-card img,.shots img{border-color:var(--edge)}
+/* Cartes produits : le contour est un anneau d'un pixel, le bandeau de couleur reste entier */
+.card-p{border-radius:var(--r-lg);box-shadow:0 0 0 1px var(--edge),var(--lift);transition:box-shadow .18s ease-out}
+.card-p:hover{box-shadow:0 0 0 1px var(--edge-2),var(--lift-2)}
+.card-p .launch-note{border-radius:var(--r-sm)}
+/* Formulaire d'essai : même contour que les autres dalles */
+.essai-form form,.essai-form .done{border-radius:var(--r-lg);box-shadow:var(--lift)}
+/* Héros : encadré clair sur bleu nuit, bord net sans halo lourd */
+.hero .showcase,.hero .scene{box-shadow:0 0 0 1px rgba(255,255,255,.10),0 24px 48px -28px rgba(0,0,0,.55)}
+/* Dalles sur bleu nuit : filet clair translucide, liseré du haut plus fin */
+.night .pillars div{border-color:rgba(255,255,255,.12);border-top:2px solid #9BD3C2;border-radius:var(--r);background-clip:padding-box}
+@media(prefers-reduced-motion:reduce){.prod,.card-p{transition:none}}
+
+/* ===== Page Données : trois dalles en relief (23/12) =====
+   Même langage que les cartes produits de l'accueil : une dalle par
+   engagement, bandeau de couleur, contour fin, ombre douce. */
+.gov-t{margin:0 0 clamp(24px,3vw,36px);max-width:22ch}
+.gov{gap:24px;border:0;border-radius:0;overflow:visible;background:none;box-shadow:none;align-items:stretch}
+.gov section{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;align-items:center;padding:0;background:var(--card);border-radius:var(--r-lg);overflow:hidden;box-shadow:0 0 0 1px var(--edge),var(--lift);transition:box-shadow .18s ease-out}
+.gov section:hover{box-shadow:0 0 0 1px var(--edge-2),var(--lift-2)}
+.gov section+section{border:0}
+.gov section::before{content:"";grid-area:1/1/2/3;align-self:stretch;background:var(--pc)}
+.gov .ico{grid-area:1/1;margin:20px 0 20px 24px;background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.gov h3{grid-area:1/2;margin:0;padding:20px 24px 20px 14px;color:#fff;font-size:21px;line-height:1.25}
+.gov ul{grid-area:2/1/3/3;align-self:start;padding:10px 24px 18px}
+.gov li{position:relative;padding:13px 0 13px 30px;font-size:16px;line-height:1.5;border-top:1px solid var(--edge)}
+.gov li:first-child{border-top:0}
+.gov li::before{content:"";position:absolute;left:0;top:17px;width:18px;height:18px;border-radius:50%;background:color-mix(in srgb,var(--pc) 12%,#fff);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pc) 22%,transparent)}
+.gov li::after{content:"";position:absolute;left:5px;top:22.5px;width:7px;height:4px;border-left:2px solid var(--pc);border-bottom:2px solid var(--pc);transform:rotate(-45deg)}
+.gov section:nth-child(1){--pc:#0F2537}
+.gov section:nth-child(2){--pc:#14453D}
+.gov section:nth-child(3){--pc:#7A3E1D}
+@media(max-width:900px){.gov{gap:16px}.gov section+section{border:0}}
+@media(prefers-reduced-motion:reduce){.gov section{transition:none}}
+/* Bandeaux de même hauteur sur les trois dalles */
+@supports(grid-template-rows:subgrid){.gov{grid-template-rows:auto 1fr;row-gap:0}.gov section{grid-row:span 2;grid-template-rows:subgrid}}
+@media(max-width:900px){.gov{row-gap:16px}.gov section{grid-row:auto;grid-template-rows:auto 1fr}}
