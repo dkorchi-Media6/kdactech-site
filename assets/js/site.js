@@ -154,3 +154,15 @@ document.querySelectorAll('form.prevenir').forEach(form => {
     else { msg.textContent = 'L’envoi n’a pas abouti. '; if (lien) { const a = lien.cloneNode(true); a.hidden = false; a.textContent = 'Écrivez-nous par e-mail'; msg.appendChild(a); } }
   });
 });
+
+/* Menu « Produits » : bouton qui ouvre la liste des logiciels (clic, clavier, Échap, clic ailleurs) */
+{
+  const b = document.querySelector('.nav-btn'), sub = document.getElementById('nav-produits');
+  if (b && sub) {
+    const ouvrir = o => { sub.hidden = !o; b.setAttribute('aria-expanded', String(o)); };
+    b.addEventListener('click', () => ouvrir(sub.hidden));
+    document.addEventListener('click', e => { if (!sub.hidden && !e.target.closest('.nav-prod')) ouvrir(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !sub.hidden) { ouvrir(false); b.focus(); } });
+    b.parentElement.addEventListener('focusout', e => { if (!b.parentElement.contains(e.relatedTarget)) ouvrir(false); });
+  }
+}
