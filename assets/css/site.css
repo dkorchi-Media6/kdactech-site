@@ -555,3 +555,104 @@ html.still .scene *{animation:none!important}
 .form .err-envoi .renvoi{margin-top:12px;min-height:44px;background:#fff;color:var(--ink);border-color:var(--ink)}
 .form .err-envoi .renvoi:hover{background:var(--ink);color:#fff}
 .form .err-envoi.info{border-color:var(--line2);background:#F2F0EB;color:var(--ink)}
+
+/* ===== Contours des dalles affinés (23/12) =====
+   Un filet fin et net à la place du trait beige, trois rayons seulement
+   (8, 12, 16 px) et une ombre courte et douce. Aucune couleur, aucun texte,
+   aucune mise en page ne change. */
+:root{
+  --r-sm:8px;--r:12px;--r-lg:16px;
+  --edge:rgba(15,37,55,.10);          /* filet fin, bleu nuit à 10 % */
+  --edge-2:rgba(15,37,55,.20);        /* filet au survol */
+  --lift:0 1px 2px rgba(15,37,55,.05),0 10px 24px -18px rgba(15,37,55,.22);
+  --lift-2:0 2px 4px rgba(15,37,55,.06),0 18px 36px -20px rgba(15,37,55,.30);
+}
+/* Dalles claires : même filet, même rayon, même ombre */
+.card,.prod,.gov,.flow,.form,.shots figure,.bridge{border-color:var(--edge);border-radius:var(--r-lg);box-shadow:var(--lift);background-clip:padding-box}
+.card{border-radius:var(--r)}
+.showcase,.scene{border-radius:var(--r-lg)}
+.scene{border-color:var(--edge);box-shadow:var(--lift)}
+.prod .scene{border-radius:0;box-shadow:none}
+.prod{transition:border-color .18s ease-out,box-shadow .18s ease-out}
+.prod:hover{border-color:var(--edge-2);box-shadow:var(--lift-2)}
+.gov section+section,.flow > div+div{border-color:var(--edge)}
+.band.mint .flow{border-color:rgba(20,69,61,.16)}
+.band.mint .bridge{box-shadow:none}
+.shot-card img,.shots img{border-color:var(--edge)}
+/* Cartes produits : le contour est un anneau d'un pixel, le bandeau de couleur reste entier */
+.card-p{border-radius:var(--r-lg);box-shadow:0 0 0 1px var(--edge),var(--lift);transition:box-shadow .18s ease-out}
+.card-p:hover{box-shadow:0 0 0 1px var(--edge-2),var(--lift-2)}
+.card-p .launch-note{border-radius:var(--r-sm)}
+/* Formulaire d'essai : même contour que les autres dalles */
+.essai-form form,.essai-form .done{border-radius:var(--r-lg);box-shadow:var(--lift)}
+/* Héros : encadré clair sur bleu nuit, bord net sans halo lourd */
+.hero .showcase,.hero .scene{box-shadow:0 0 0 1px rgba(255,255,255,.10),0 24px 48px -28px rgba(0,0,0,.55)}
+/* Dalles sur bleu nuit : filet clair translucide, liseré du haut plus fin */
+.night .pillars div{border-color:rgba(255,255,255,.12);border-top:2px solid #9BD3C2;border-radius:var(--r);background-clip:padding-box}
+@media(prefers-reduced-motion:reduce){.prod,.card-p{transition:none}}
+
+/* ===== Page Données : trois dalles en relief (23/12) =====
+   Même langage que les cartes produits de l'accueil : une dalle par
+   engagement, bandeau de couleur, contour fin, ombre douce. */
+.gov-t{margin:0 0 clamp(24px,3vw,36px);max-width:22ch}
+.gov{gap:24px;border:0;border-radius:0;overflow:visible;background:none;box-shadow:none;align-items:stretch}
+.gov section{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;align-items:center;padding:0;background:var(--card);border-radius:var(--r-lg);overflow:hidden;box-shadow:0 0 0 1px var(--edge),var(--lift);transition:box-shadow .18s ease-out}
+.gov section:hover{box-shadow:0 0 0 1px var(--edge-2),var(--lift-2)}
+.gov section+section{border:0}
+.gov section::before{content:"";grid-area:1/1/2/3;align-self:stretch;background:var(--pc)}
+.gov .ico{grid-area:1/1;margin:20px 0 20px 24px;background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.gov h3{grid-area:1/2;margin:0;padding:20px 24px 20px 14px;color:#fff;font-size:21px;line-height:1.25}
+.gov ul{grid-area:2/1/3/3;align-self:start;padding:10px 24px 18px}
+.gov li{position:relative;padding:13px 0 13px 30px;font-size:16px;line-height:1.5;border-top:1px solid var(--edge)}
+.gov li:first-child{border-top:0}
+.gov li::before{content:"";position:absolute;left:0;top:17px;width:18px;height:18px;border-radius:50%;background:color-mix(in srgb,var(--pc) 12%,#fff);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pc) 22%,transparent)}
+.gov li::after{content:"";position:absolute;left:5px;top:22.5px;width:7px;height:4px;border-left:2px solid var(--pc);border-bottom:2px solid var(--pc);transform:rotate(-45deg)}
+.gov section:nth-child(1){--pc:#0F2537}
+.gov section:nth-child(2){--pc:#14453D}
+.gov section:nth-child(3){--pc:#7A3E1D}
+@media(max-width:900px){.gov{gap:16px}.gov section+section{border:0}}
+@media(prefers-reduced-motion:reduce){.gov section{transition:none}}
+/* Bandeaux de même hauteur sur les trois dalles */
+@supports(grid-template-rows:subgrid){.gov{grid-template-rows:auto 1fr;row-gap:0}.gov section{grid-row:span 2;grid-template-rows:subgrid}}
+@media(max-width:900px){.gov{row-gap:16px}.gov section{grid-row:auto;grid-template-rows:auto 1fr}}
+
+/* ===== Corrections du rapport du 23/12 ===== */
+/* Classes remplaçant les anciens attributs style="…" */
+.mt-14{margin-top:14px!important}.mt-20{margin-top:20px!important}.mt-22{margin-top:22px!important}.mt-28{margin-top:28px!important}
+.m-0{margin:0!important}.mb-14{margin:0 0 14px!important}.ar-serre{margin:-6px 0 0!important}.liste-serree{margin:0!important;padding-left:1.2em!important}
+.w-860{max-width:860px!important}.minh-52{min-height:52vh!important}
+.t-20{font-size:20px!important;margin-bottom:10px!important}.t-20b{font-size:20px!important;margin-bottom:14px!important}.t-22{font-size:22px!important;margin-bottom:10px!important}.t-h2{font-size:clamp(27px,3.2vw,38px)!important}
+/* Héros société : les quatre produits */
+.suite{display:grid;gap:10px;background:#F2F0EB;border-radius:var(--r-lg,16px);padding:clamp(14px,2vw,22px);box-shadow:0 0 0 1px rgba(255,255,255,.10),0 24px 48px -28px rgba(0,0,0,.55)}
+.suite a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:14px 16px;border-radius:var(--r,12px);background:#fff;color:#14191F;text-decoration:none;box-shadow:0 0 0 1px #E3DFD7;transition:box-shadow .18s ease-out}
+.suite a:hover,.suite a:focus-visible{box-shadow:0 0 0 2px #14453D}
+.suite .s-n{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.suite .s-n b{font-family:var(--f-title);font-size:19px;color:#0F2537}
+.suite .s-n .ar{margin:0;font-size:17px;color:#525C68}
+.suite .s-w{grid-column:1;font-size:14.5px;color:#525C68}
+.suite .tag{grid-column:2;grid-row:1/span 2;white-space:nowrap}
+.suite .tag.live{background:#E3ECE8;color:#14453D}.suite .tag.live::before{background:#14453D}
+.suite .tag.launch{background:#C85A28;border-color:#C85A28;color:#fff}
+.suite .tag.soon{background:#F2F0EB;color:#0F2537;border-color:#C9C4BA}
+/* Quatre cartes produits en 2 × 2 */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+/* Zoom MounassiQ : la maquette quitte le haut de page */
+.band .showcase{max-width:720px;margin:0 0 clamp(28px,4vw,44px)}
+.showcase .note h3{font-size:22px;margin:0}
+/* Partenaires et annonceurs, contact court */
+.grid3.paves{display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
+.grid3.paves .pub-pave{flex:0 1 300px;max-width:300px}
+.contact-court{font-style:normal;margin-top:12px;color:var(--muted);line-height:1.6}
+.h-eq{margin:0}
+/* Mini-formulaire « Être prévenu du lancement » */
+.prevenir{margin-top:16px;max-width:460px}
+.prevenir label{display:block;font-weight:600;margin-bottom:8px}
+.prevenir .pv-row{display:flex;gap:8px;flex-wrap:wrap}
+.prevenir input[type=email]{flex:1 1 200px;min-height:46px;padding:10px 12px;border:1px solid var(--line2);border-radius:var(--r-sm,8px);font:inherit;background:#fff;color:#14191F}
+.prevenir .small{margin:8px 0 0}
+@media(max-width:900px){.suite{margin-top:8px}}
+/* Accueil : chaque logiciel présenté à l'écran, dans sa carte */
+.card-p > .card-scene{margin:20px 28px 0}
+.card-p .card-scene svg{display:block;width:100%;height:auto}
+@media(max-width:600px){.card-p > .card-scene{margin:16px 22px 0}}

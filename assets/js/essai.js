@@ -8,7 +8,12 @@
     const ACTIVITES = ["BTP, sanitaires, cuisines et menuiserie", "Cafés, hôtels, restaurants (CHR)", "Alimentation générale / épicerie", "Garage automobile / pièces auto", "Parapharmacie", "Quincaillerie", "Électricité / plomberie", "Peinture / droguerie", "Prêt-à-porter", "Chaussures / maroquinerie", "Optique", "Informatique / téléphonie", "Électroménager", "Jardinage / motoculture", "Boulangerie / pâtisserie", "Boucherie / volailles", "Poissonnerie", "Papeterie / fournitures de bureau", "Sport / fitness", "Décoration / ameublement", "Animalerie", "Pressing / blanchisserie", "Coiffure / esthétique", "Services / maintenance", "Droguerie / produits d'entretien", "Pharmacie", "Immobilier / location", "Nettoyage industriel / 3D (hygiène)", "Verrerie / miroiterie / aluminium", "Transit / commissionnaire en douane"];
     const COURT = !!form.dataset.court;                                  /* formulaire court : société, nom, e-mail, mobile */
     const sel = form.elements.activite;
-    const remplir = L => { if (!sel) return; sel.length = 1; [...L, 'Autre'].forEach(a => sel.add(new Option(a, a))); };
+    const GROUPES = [['Commerce', /alimentation|quincaillerie|droguerie|prêt-à-porter|chaussures|informatique|électroménager|jardinage|papeterie|sport|décoration|animalerie|garage/i], ['BTP et artisanat', /btp|électricité|verrerie/i], ['Restauration et alimentation', /cafés|boulangerie|boucherie|poissonnerie/i], ['Santé', /pharmacie|optique/i], ['Services', /pressing|coiffure|services|nettoyage|transit/i], ['Immobilier', /immobilier/i]];
+    /* Les valeurs envoyées (value) restent les libellés d'origine ; seuls des groupes sont ajoutés. */
+    const remplir = L => { if (!sel) return; sel.length = 1; sel.querySelectorAll('optgroup').forEach(g => g.remove());
+      const rangs = new Map(); L.forEach(a => { const g = GROUPES.find(x => x[1].test(a)); const k = g ? g[0] : 'Autres activités'; if (!rangs.has(k)) rangs.set(k, []); rangs.get(k).push(a); });
+      [...GROUPES.map(g => g[0]), 'Autres activités'].forEach(k => { if (!rangs.has(k)) return; const og = document.createElement('optgroup'); og.label = k; rangs.get(k).forEach(a => og.appendChild(new Option(a, a))); sel.appendChild(og); });
+      sel.add(new Option('Autre', 'Autre')); };
     remplir(ACTIVITES);
     if (form.dataset.activites) fetch(form.dataset.activites).then(r => r.ok ? r.json() : null).then(j => { if (j && Array.isArray(j.activites) && j.activites.length) { const v = sel.value; remplir(j.activites); sel.value = v; } }).catch(() => {});
 

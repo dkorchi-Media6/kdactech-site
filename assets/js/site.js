@@ -127,3 +127,30 @@
     });
   }
 }
+
+/* « Être prévenu du lancement » : le mini-formulaire ne s'affiche que si data-endpoint est renseigné ; sinon le lien e-mail reste. */
+document.querySelectorAll('form.prevenir').forEach(form => {
+  const url = form.dataset.endpoint; if (!url) return;
+  const note = form.previousElementSibling, lien = note && note.querySelector('a[href^="mailto:"]');
+  const msg = form.querySelector('[role=status]'), btn = form.querySelector('button'), ts = form.querySelector('.pv-ts');
+  form.hidden = false; if (lien) lien.hidden = true;
+  if (ts && form.dataset.sitekey) {
+    ts.className = 'pv-ts cf-turnstile'; ts.dataset.sitekey = form.dataset.sitekey; ts.dataset.language = 'fr'; ts.dataset.size = 'flexible';
+    const sc = document.createElement('script'); sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js'; sc.async = true; document.head.appendChild(sc);
+  }
+  form.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const f = form.elements, email = f.email.value.trim().toLowerCase();
+    if (f.site_web.value) return;
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = 'Indiquez une adresse e-mail valide.'; f.email.focus(); return; }
+    const jeton = form.querySelector('[name="cf-turnstile-response"]');
+    btn.disabled = true; let ok = false;
+    try {
+      const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ email, produit: f.produit.value, 'cf-turnstile-response': jeton ? jeton.value : '' }) });
+      ok = r.ok;
+    } catch (e) { ok = false; }
+    btn.disabled = false;
+    if (ok) { form.querySelector('.pv-row').hidden = true; msg.textContent = 'C’est noté : nous vous écrirons le jour du lancement de ' + f.produit.value + '.'; }
+    else { msg.textContent = 'L’envoi n’a pas abouti. '; if (lien) { const a = lien.cloneNode(true); a.hidden = false; a.textContent = 'Écrivez-nous par e-mail'; msg.appendChild(a); } }
+  });
+});
