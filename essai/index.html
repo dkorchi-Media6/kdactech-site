@@ -62,6 +62,8 @@
 <div class="summary" id="summary" tabindex="-1" role="alert" hidden></div>
 <div class="fields">
 <div class="f full"><label for="produit">Logiciel à essayer</label><select id="produit" name="produit"><option value="ERP Komtara" data-slug="komtara" data-art="l’ERP Komtara">ERP Komtara</option><option value="MounassiQ" data-slug="mounassiq" data-art="MounassiQ">MounassiQ</option><option value="Mounaach Akari" data-slug="mounaach-akari" data-art="Mounaach Akari">Mounaach Akari</option><option value="Wassit" data-slug="wassit" data-art="Wassit">Wassit</option></select></div>
+<div class="f full si-mounassiq" hidden><label for="gestion">Votre logiciel de gestion</label><select id="gestion" name="gestion" required aria-describedby="err-gestion"><option value="">Choisir…</option><option value="MounassiQ avec Komtara">MounassiQ avec Komtara</option><option value="Autre ERP">J’ai un autre ERP</option></select><p class="error" id="err-gestion"></p></div>
+<div class="f full si-autre-erp" hidden><label for="erp_nom">Nom de votre ERP</label><input id="erp_nom" name="erp_nom" maxlength="60" required aria-describedby="err-erp_nom"><p class="error" id="err-erp_nom"></p></div>
 <div class="f full"><label for="nom">Nom et prénom</label><input id="nom" name="nom" autocomplete="name" maxlength="80" required aria-describedby="err-nom"><p class="error" id="err-nom"></p></div>
 <div class="f full"><label for="raison">Société</label><input id="raison" name="raison" autocomplete="organization" maxlength="120" required aria-describedby="err-raison"><p class="error" id="err-raison"></p></div>
 <div class="f full si-komtara"><label for="activite">Activité</label><select id="activite" name="activite" required aria-describedby="hint-activite err-activite"><option value="">Choisir…</option></select><p class="hint" id="hint-activite">Elle sert à préparer votre espace Komtara.</p><p class="error" id="err-activite"></p></div>
@@ -107,6 +109,6 @@
 <div class="legal"><span>© 2026 KDAC TECH SARL AU · ICE 004094967000080 · RC en cours d’immatriculation</span><span>Loi n° 09-08 : déclaration CNDP à venir</span><span class="version">Version 2.2 · 2026</span></div>
 </div></footer>
 <script src="/assets/js/site.js?v=20261223d" defer></script>
-<script src="/assets/js/essai.js?v=20261223d" defer></script>
+<script src="/assets/js/essai.js?v=20261223e" defer></script>
 </body>
 </html>
