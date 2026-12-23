@@ -652,3 +652,7 @@ html.still .scene *{animation:none!important}
 .prevenir input[type=email]{flex:1 1 200px;min-height:46px;padding:10px 12px;border:1px solid var(--line2);border-radius:var(--r-sm,8px);font:inherit;background:#fff;color:#14191F}
 .prevenir .small{margin:8px 0 0}
 @media(max-width:900px){.suite{margin-top:8px}}
+/* Accueil : chaque logiciel présenté à l'écran, dans sa carte */
+.card-p > .card-scene{margin:20px 28px 0}
+.card-p .card-scene svg{display:block;width:100%;height:auto}
+@media(max-width:600px){.card-p > .card-scene{margin:16px 22px 0}}

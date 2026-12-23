@@ -65,6 +65,88 @@
 <div class="grid2">
 <article class="card-p p-komtara">
 <div class="top-l"><span class="num">01 · SaaS</span><span class="tag live">Disponible</span></div>
+<figure class="scene card-scene"><button class="pause" type="button" aria-pressed="false">Mettre en pause</button><svg viewBox="0 0 640 430" role="img" aria-labelledby="kt-t kt-d" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+<title id="kt-t">Komtara : de la livraison à l'écriture comptable</title>
+<desc id="kt-d">Un document avance du devis au bon de livraison, à la facture puis à l'écriture comptable. Le stock réel et le stock virtuel diminuent, la facture se remplit et l'écriture CGNC est contrôlée équilibrée.</desc>
+<style>
+.kt-c{fill:var(--card);stroke:var(--line)}
+.kt-s{fill:var(--bg2)}
+.kt-i{fill:var(--ink)}.kt-m{fill:var(--muted)}.kt-a{fill:var(--accent)}
+.kt-l{stroke:var(--line2);stroke-width:2;fill:none}
+.kt-t{font-size:13px}.kt-b{font-weight:600}.kt-h{font-size:15px;font-weight:600}
+.kt-n{font-variant-numeric:tabular-nums}
+.kt-dot{animation:kt-move 10s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes kt-move{0%,12%{transform:translateX(0)}22%,40%{transform:translateX(150px)}50%,62%{transform:translateX(300px)}72%,100%{transform:translateX(450px)}}
+.kt-st{animation:kt-step 10s infinite}
+.kt-st2{animation-delay:1.9s}.kt-st3{animation-delay:4.4s}.kt-st4{animation-delay:6.6s}
+@keyframes kt-step{0%{fill:var(--card)}6%,92%{fill:var(--mint-bg)}100%{fill:var(--card)}}
+.kt-row{animation:kt-in 10s infinite}
+.kt-r2{animation-delay:.25s}.kt-r3{animation-delay:.5s}.kt-r4{animation-delay:.75s}
+@keyframes kt-in{0%,40%{opacity:0;transform:translateY(6px)}48%,94%{opacity:1;transform:none}100%{opacity:0}}
+.kt-bar{transform-box:fill-box;transform-origin:left center}
+.kt-real{animation:kt-real 10s infinite}
+@keyframes kt-real{0%,28%{transform:scaleX(1)}38%,92%{transform:scaleX(.78)}100%{transform:scaleX(1)}}
+.kt-virt{animation:kt-virt 10s infinite}
+@keyframes kt-virt{0%,6%{transform:scaleX(1)}16%,92%{transform:scaleX(.78)}100%{transform:scaleX(1)}}
+.kt-ok{animation:kt-ok 10s infinite}
+.kt-o2{animation-delay:.3s}.kt-o3{animation-delay:.6s}
+@keyframes kt-ok{0%,72%{opacity:0}76%,96%{opacity:1}100%{opacity:0}}
+.kt-bal{animation:kt-bal 10s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes kt-bal{0%,82%{opacity:0;transform:scale(.9)}86%,96%{opacity:1;transform:none}100%{opacity:0}}
+</style>
+<rect class="kt-s" x="0" y="0" width="640" height="430" rx="14"/>
+<!-- Chaîne documentaire -->
+<line class="kt-l" x1="85" y1="44" x2="535" y2="44"/>
+<g class="kt-t kt-b">
+ <rect class="kt-c kt-st" x="20" y="26" width="130" height="36" rx="18"/><text class="kt-i" x="85" y="49" text-anchor="middle">Devis</text>
+ <rect class="kt-c kt-st kt-st2" x="170" y="26" width="130" height="36" rx="18"/><text class="kt-i" x="235" y="49" text-anchor="middle">Bon de livraison</text>
+ <rect class="kt-c kt-st kt-st3" x="320" y="26" width="130" height="36" rx="18"/><text class="kt-i" x="385" y="49" text-anchor="middle">Facture</text>
+ <rect class="kt-c kt-st kt-st4" x="470" y="26" width="150" height="36" rx="18"/><text class="kt-i" x="545" y="49" text-anchor="middle">Écriture CGNC</text>
+</g>
+<g class="kt-dot"><circle cx="85" cy="76" r="6" fill="var(--mint)"/></g>
+
+<!-- Facture -->
+<rect class="kt-c" x="20" y="96" width="340" height="208" rx="12"/>
+<text class="kt-h kt-i" x="40" y="126">Facture F-2027-0142</text>
+<text class="kt-t kt-m" x="40" y="146">Client : ICE et IF contrôlés · TVA 20 %</text>
+<line x1="40" y1="160" x2="340" y2="160" stroke="var(--line)"/>
+<g class="kt-t kt-n">
+ <g class="kt-row"><text class="kt-i" x="40" y="186">Ciment CPJ 45 · 40 sacs</text><text class="kt-i" x="340" y="186" text-anchor="end">3 120,00</text></g>
+ <g class="kt-row kt-r2"><text class="kt-i" x="40" y="212">Fer à béton Ø 12 · 1,2 t</text><text class="kt-i" x="340" y="212" text-anchor="end">12 413,33</text></g>
+ <g class="kt-row kt-r3"><text class="kt-m" x="40" y="242">Total HT</text><text class="kt-m" x="340" y="242" text-anchor="end">15 533,33</text><text class="kt-m" x="40" y="262">TVA 20 %</text><text class="kt-m" x="340" y="262" text-anchor="end">3 106,67</text></g>
+ <g class="kt-row kt-r4"><rect x="30" y="272" width="320" height="24" rx="6" fill="var(--mint-bg)"/><text class="kt-a kt-b" x="40" y="289">Total TTC (DH)</text><text class="kt-a kt-b" x="340" y="289" text-anchor="end">18 640,00</text></g>
+</g>
+
+<!-- Stock -->
+<rect class="kt-c" x="380" y="96" width="240" height="208" rx="12"/>
+<text class="kt-h kt-i" x="400" y="126">Stock · Ciment CPJ 45</text>
+<text class="kt-t kt-m" x="400" y="146">Dépôt Casablanca</text>
+<text class="kt-t kt-i" x="400" y="180">Stock réel</text>
+<rect x="400" y="188" width="200" height="14" rx="7" fill="var(--bg2)"/>
+<rect class="kt-bar kt-real" x="400" y="188" width="180" height="14" rx="7" fill="var(--ink)"/>
+<text class="kt-t kt-i" x="400" y="232">Stock virtuel</text>
+<text class="kt-t kt-m" x="400" y="250">réel − réservé + commandé</text>
+<rect x="400" y="258" width="200" height="14" rx="7" fill="var(--bg2)"/>
+<rect class="kt-bar kt-virt" x="400" y="258" width="150" height="14" rx="7" fill="var(--mint)"/>
+<text class="kt-t kt-m" x="400" y="292">Mis à jour à chaque mouvement</text>
+
+<!-- Écriture CGNC -->
+<rect class="kt-c" x="20" y="320" width="600" height="96" rx="12"/>
+<text class="kt-h kt-i" x="40" y="347">Journal des ventes</text>
+<g class="kt-t kt-n">
+ <text class="kt-m" x="40" y="372">3421 Clients</text><text class="kt-i" x="300" y="372" text-anchor="end">D 18 640,00</text>
+ <text class="kt-m" x="40" y="392">7111 Ventes de marchandises</text><text class="kt-i" x="300" y="392" text-anchor="end">C 15 533,33</text>
+ <text class="kt-m" x="40" y="410">4455 État, TVA facturée</text><text class="kt-i" x="300" y="410" text-anchor="end">C 3 106,67</text>
+ <g fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+  <path class="kt-ok" d="M314 367l4 4 8-8"/><path class="kt-ok kt-o2" d="M314 387l4 4 8-8"/><path class="kt-ok kt-o3" d="M314 405l4 4 8-8"/>
+ </g>
+</g>
+<g class="kt-bal">
+ <rect x="410" y="352" width="190" height="40" rx="20" fill="var(--mint-bg)"/>
+ <path d="M430 372l6 6 12-12" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+ <text class="kt-a kt-b kt-t" x="458" y="377">Débit = crédit</text>
+</g>
+</svg><figcaption>Illustration animée : flux de facturation, stock réel et virtuel, contrôle CGNC.</figcaption></figure>
 <h3>ERP Komtara</h3>
 <p class="ar" lang="ar" dir="rtl">قم ترى</p>
 <p class="what">L’ERP cloud pour gérer toute l’entreprise.</p>
@@ -74,6 +156,78 @@
 </article>
 <article class="card-p p-mounassiq">
 <div class="top-l"><span class="num">02 · SaaS</span><span class="tag launch">Lancement janvier 2027</span></div>
+<figure class="scene card-scene"><button class="pause" type="button" aria-pressed="false">Mettre en pause</button><svg viewBox="0 0 640 430" role="img" aria-labelledby="md-t md-d" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+<title id="md-t">MounassiQ : messages WhatsApp, e-mails et tâches traités en continu</title>
+<desc id="md-d">Un client écrit sur WhatsApp la nuit et reçoit une réponse. Des e-mails arrivent et sont classés vers le bon service. Des tâches administratives sont cochées l'une après l'autre, avec une validation humaine.</desc>
+<style>
+.md-c{fill:var(--card);stroke:var(--line)}
+.md-i{fill:var(--ink)}.md-m{fill:var(--muted)}.md-a{fill:var(--accent)}
+.md-t{font-size:13px}.md-b{font-weight:600}.md-h{font-size:15px;font-weight:600}
+.md-in{animation:md-in 9s infinite}
+@keyframes md-in{0%,3%{opacity:0;transform:translateY(8px)}9%,94%{opacity:1;transform:none}100%{opacity:0}}
+.md-typing{animation:md-typ 9s infinite}
+@keyframes md-typ{0%,10%{opacity:0}13%,24%{opacity:1}27%,100%{opacity:0}}
+.md-dot{animation:md-dot .9s infinite}
+.md-d2{animation-delay:.15s}.md-d3{animation-delay:.3s}
+@keyframes md-dot{0%,100%{opacity:.3}50%{opacity:1}}
+.md-out{animation:md-out 9s infinite}
+@keyframes md-out{0%,26%{opacity:0;transform:translateY(8px)}32%,94%{opacity:1;transform:none}100%{opacity:0}}
+.md-mail{animation:md-mail 9s cubic-bezier(.5,0,.3,1) infinite}
+.md-m2{animation-delay:.5s}.md-m3{animation-delay:1s}
+@keyframes md-mail{0%,30%{opacity:0;transform:translateX(-24px)}38%,94%{opacity:1;transform:none}100%{opacity:0}}
+.md-lab{animation:md-lab 9s infinite}
+.md-l2{animation-delay:.5s}.md-l3{animation-delay:1s}
+@keyframes md-lab{0%,42%{opacity:0}48%,94%{opacity:1}100%{opacity:0}}
+.md-tick{stroke-dasharray:24;animation:md-tick 9s infinite}
+.md-k2{animation-delay:.5s}.md-k3{animation-delay:1s}
+@keyframes md-tick{0%,58%{stroke-dashoffset:24}64%,94%{stroke-dashoffset:0}100%{stroke-dashoffset:24}}
+.md-hum{animation:md-hum 9s infinite}
+@keyframes md-hum{0%,78%{opacity:0}84%,94%{opacity:1}100%{opacity:0}}
+</style>
+<rect fill="var(--bg2)" width="640" height="430" rx="14"/>
+<!-- WhatsApp -->
+<rect class="md-c" x="20" y="20" width="290" height="250" rx="12"/>
+<circle cx="44" cy="46" r="10" fill="var(--mint)"/><path d="M39 46l3.5 3.5 7-7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="md-h md-i" x="62" y="51">WhatsApp</text><text class="md-t md-m" x="290" y="51" text-anchor="end">02:14</text>
+<g class="md-in"><rect x="36" y="74" width="214" height="56" rx="12" fill="var(--bg2)"/>
+ <text class="md-t md-i" x="50" y="98">Bonjour, vous livrez à Agadir ?</text><text class="md-t md-m" x="50" y="118">Client · 02:14</text></g>
+<g class="md-typing"><rect x="200" y="146" width="64" height="30" rx="15" fill="var(--mint-bg)"/>
+ <circle class="md-dot" cx="218" cy="161" r="4" fill="var(--accent)"/><circle class="md-dot md-d2" cx="232" cy="161" r="4" fill="var(--accent)"/><circle class="md-dot md-d3" cx="246" cy="161" r="4" fill="var(--accent)"/></g>
+<g class="md-out"><rect x="64" y="146" width="230" height="74" rx="12" fill="var(--mint-bg)"/>
+ <text class="md-t md-i" x="78" y="170">Oui, sous 48 h. Voulez-vous</text><text class="md-t md-i" x="78" y="188">le tarif et les délais par écrit ?</text><text class="md-t md-a md-b" x="78" y="208">MounassiQ · 02:14</text></g>
+<text class="md-t md-m" x="36" y="254">Réponses 24 h/24, selon vos règles</text>
+
+<!-- E-mails -->
+<rect class="md-c" x="330" y="20" width="290" height="250" rx="12"/>
+<text class="md-h md-i" x="350" y="51">Boîte de réception</text>
+<g class="md-t">
+ <g class="md-mail"><rect x="346" y="72" width="258" height="50" rx="8" fill="var(--bg2)"/><text class="md-i md-b" x="360" y="93">Demande de devis</text><text class="md-m" x="360" y="111">Société cliente</text></g>
+ <g class="md-lab"><rect x="508" y="83" width="86" height="26" rx="13" fill="var(--mint-bg)"/><text class="md-a md-b" x="551" y="100" text-anchor="middle">Commercial</text></g>
+ <g class="md-mail md-m2"><rect x="346" y="134" width="258" height="50" rx="8" fill="var(--bg2)"/><text class="md-i md-b" x="360" y="155">Facture fournisseur</text><text class="md-m" x="360" y="173">PDF joint</text></g>
+ <g class="md-lab md-l2"><rect x="502" y="145" width="92" height="26" rx="13" fill="var(--mint-bg)"/><text class="md-a md-b" x="548" y="162" text-anchor="middle">Comptabilité</text></g>
+ <g class="md-mail md-m3"><rect x="346" y="196" width="258" height="50" rx="8" fill="var(--bg2)"/><text class="md-i md-b" x="360" y="217">Réclamation livraison</text><text class="md-m" x="360" y="235">Client existant</text></g>
+ <g class="md-lab md-l3"><rect x="510" y="207" width="84" height="26" rx="13" fill="var(--amber-bg)"/><text x="552" y="224" text-anchor="middle" font-weight="600" fill="var(--amber)">Prioritaire</text></g>
+</g>
+
+<!-- Tâches -->
+<rect class="md-c" x="20" y="286" width="600" height="124" rx="12"/>
+<text class="md-h md-i" x="40" y="314">Tâches administratives</text>
+<g class="md-t" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <rect x="40" y="330" width="18" height="18" rx="4" stroke="var(--line2)" stroke-width="1.5"/><path class="md-tick" d="M44 339l4 4 7-8" stroke="var(--accent)" stroke-width="2.4"/>
+ <rect x="40" y="362" width="18" height="18" rx="4" stroke="var(--line2)" stroke-width="1.5"/><path class="md-tick md-k2" d="M44 371l4 4 7-8" stroke="var(--accent)" stroke-width="2.4"/>
+</g>
+<g class="md-t">
+ <text class="md-i" x="70" y="344">Relancer les factures échues</text>
+ <text class="md-i" x="70" y="376">Mettre à jour les fiches clients</text>
+</g>
+<g class="md-t" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <rect x="330" y="330" width="18" height="18" rx="4" stroke="var(--line2)" stroke-width="1.5"/><path class="md-tick md-k3" d="M334 339l4 4 7-8" stroke="var(--accent)" stroke-width="2.4"/>
+</g>
+<text class="md-t md-i" x="360" y="344">Préparer le compte rendu du jour</text>
+<g class="md-hum"><rect x="330" y="358" width="272" height="34" rx="17" fill="var(--mint-bg)"/>
+ <circle cx="352" cy="375" r="8" fill="none" stroke="var(--accent)" stroke-width="2"/><path d="M340 389a12 8 0 0 1 24 0" fill="none" stroke="var(--accent)" stroke-width="2"/>
+ <text class="md-t md-a md-b" x="372" y="380">Validé par votre équipe</text></g>
+</svg><figcaption>Illustration animée : WhatsApp, e-mails et tâches traités en continu. Messages d’exemple.</figcaption></figure>
 <h3>MounassiQ</h3>
 <p class="ar" lang="ar" dir="rtl">المنسّق</p>
 <p class="what">Les agents IA de Komtara, pensés pour le mobile.</p>
@@ -83,6 +237,69 @@
 </article>
 <article class="card-p p-akari">
 <div class="top-l"><span class="num">03 · SaaS</span><span class="tag soon">Bientôt disponible</span></div>
+<figure class="scene card-scene"><button class="pause" type="button" aria-pressed="false">Mettre en pause</button><svg viewBox="0 0 640 430" role="img" aria-labelledby="ak-t ak-d" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+<title id="ak-t">Mounaach Akari : de la parcelle au bilan promoteur</title>
+<desc id="ak-d">Une parcelle est tracée, les reculs réglementaires apparaissent, l'emprise constructible se dessine, puis trois scénarios financiers sont comparés et le meilleur est mis en avant.</desc>
+<style>
+.ak-c{fill:var(--card);stroke:var(--line)}
+.ak-i{fill:var(--ink)}.ak-m{fill:var(--muted)}.ak-am{fill:var(--amber)}
+.ak-t{font-size:13px}.ak-b{font-weight:600}.ak-h{font-size:15px;font-weight:600}.ak-n{font-variant-numeric:tabular-nums}
+.ak-grid{stroke:var(--line);stroke-width:1}
+.ak-parcel{fill:var(--amber-bg);stroke:var(--amber);stroke-width:2.5;stroke-dasharray:820;animation:ak-draw 11s infinite}
+@keyframes ak-draw{0%{stroke-dashoffset:820}14%,94%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+.ak-recul{fill:none;stroke:var(--amber);stroke-width:1.5;stroke-dasharray:6 5;animation:ak-fade 11s infinite}
+@keyframes ak-fade{0%,16%{opacity:0}22%,94%{opacity:1}100%{opacity:0}}
+.ak-bat{transform-box:fill-box;transform-origin:center bottom;animation:ak-rise 11s cubic-bezier(.3,.7,.3,1) infinite}
+@keyframes ak-rise{0%,24%{transform:scaleY(0);opacity:0}34%,94%{transform:none;opacity:1}100%{opacity:0}}
+.ak-row{animation:ak-row 11s infinite}
+.ak-r2{animation-delay:.35s}.ak-r3{animation-delay:.7s}.ak-r4{animation-delay:1.05s}
+@keyframes ak-row{0%,30%{opacity:0;transform:translateX(8px)}38%,94%{opacity:1;transform:none}100%{opacity:0}}
+.ak-bar{transform-box:fill-box;transform-origin:center bottom;animation:ak-bar 11s cubic-bezier(.3,.7,.3,1) infinite}
+.ak-b2{animation-delay:.3s}.ak-b3{animation-delay:.6s}
+@keyframes ak-bar{0%,52%{transform:scaleY(0)}62%,94%{transform:none}100%{transform:scaleY(0)}}
+.ak-best{animation:ak-best 11s infinite}
+@keyframes ak-best{0%,70%{opacity:0}76%,94%{opacity:1}100%{opacity:0}}
+</style>
+<rect fill="var(--bg2)" width="640" height="430" rx="14"/>
+<!-- Plan -->
+<rect class="ak-c" x="20" y="20" width="300" height="390" rx="12"/>
+<text class="ak-h ak-i" x="40" y="50">Parcelle · Titre foncier</text>
+<text class="ak-t ak-m ak-n" x="40" y="70">Superficie 2 450 m²</text>
+<g class="ak-grid">
+ <path d="M40 90H300M40 130H300M40 170H300M40 210H300M40 250H300M40 290H300M40 330H300M40 370H300M80 82V385M120 82V385M160 82V385M200 82V385M240 82V385M280 82V385"/>
+</g>
+<path class="ak-parcel" d="M62 112 L286 96 L296 352 L54 372 Z"/>
+<path class="ak-recul" d="M88 134 L262 122 L270 330 L82 346 Z"/>
+<rect class="ak-bat" x="104" y="150" width="148" height="174" rx="4" fill="var(--amber)" opacity=".85"/>
+<g class="ak-bat"><path d="M104 208H252M104 266H252M154 150V324M204 150V324" stroke="var(--card)" stroke-width="2" opacity=".7"/></g>
+<text class="ak-t ak-am ak-b" x="270" y="118" text-anchor="end">Recul 5 m</text>
+<text class="ak-t ak-m" x="40" y="400">Voie publique</text>
+<line x1="132" y1="396" x2="300" y2="396" stroke="var(--line2)" stroke-width="2"/>
+
+<!-- Faisabilité -->
+<rect class="ak-c" x="340" y="20" width="280" height="186" rx="12"/>
+<text class="ak-h ak-i" x="360" y="50">Faisabilité urbanistique</text>
+<g class="ak-t ak-n">
+ <g class="ak-row"><text class="ak-m" x="360" y="82">Emprise au sol max.</text><text class="ak-i ak-b" x="600" y="82" text-anchor="end">60 %</text></g>
+ <g class="ak-row ak-r2"><text class="ak-m" x="360" y="110">Hauteur autorisée</text><text class="ak-i ak-b" x="600" y="110" text-anchor="end">R+4</text></g>
+ <g class="ak-row ak-r3"><text class="ak-m" x="360" y="138">Surface de plancher</text><text class="ak-i ak-b" x="600" y="138" text-anchor="end">7 350 m²</text></g>
+ <g class="ak-row ak-r4"><rect x="352" y="154" width="256" height="34" rx="8" fill="var(--amber-bg)"/><text class="ak-am ak-b" x="362" y="176">Logements estimés</text><text class="ak-am ak-b" x="598" y="176" text-anchor="end">84</text></g>
+</g>
+
+<!-- Scénarios -->
+<rect class="ak-c" x="340" y="220" width="280" height="190" rx="12"/>
+<text class="ak-h ak-i" x="360" y="250">Marge nette par scénario</text>
+<line x1="360" y1="370" x2="600" y2="370" stroke="var(--line2)"/>
+<rect class="ak-bar" x="380" y="318" width="44" height="52" rx="4" fill="var(--line2)"/>
+<rect class="ak-bar ak-b2" x="458" y="296" width="44" height="74" rx="4" fill="var(--amber)"/>
+<rect class="ak-bar ak-b3" x="536" y="330" width="44" height="40" rx="4" fill="var(--line2)"/>
+<g class="ak-t ak-n" text-anchor="middle">
+ <text class="ak-m" x="402" y="392">A · R+3</text><text class="ak-i ak-b" x="402" y="310">14 %</text>
+ <text class="ak-am ak-b" x="480" y="392">B · R+4</text><text class="ak-i ak-b" x="480" y="288">19 %</text>
+ <text class="ak-m" x="558" y="392">C · bureaux</text><text class="ak-i ak-b" x="558" y="322">11 %</text>
+</g>
+<g class="ak-best"><text class="ak-t ak-b" x="480" y="350" text-anchor="middle" fill="#fff">Retenu</text></g>
+</svg><figcaption>Illustration animée : parcelle, faisabilité urbanistique et scénarios financiers. Valeurs d’exemple.</figcaption></figure>
 <h3>Mounaach Akari</h3>
 <p class="ar" lang="ar" dir="rtl">المنعش العقاري</p>
 <p class="what">L’ERP de gestion de la promotion immobilière.</p>
@@ -92,6 +309,68 @@
 </article>
 <article class="card-p p-wassit">
 <div class="top-l"><span class="num">04 · Plateforme</span><span class="tag soon">Bientôt disponible</span></div>
+<figure class="scene card-scene"><button class="pause" type="button" aria-pressed="false">Mettre en pause</button><svg viewBox="0 0 640 430" role="img" aria-labelledby="ws-t ws-d" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+<title id="ws-t">Wassit : mise en relation entre cédant et repreneurs</title>
+<desc id="ws-d">Une fiche de cession structurée se remplit, puis elle est rapprochée de trois profils de repreneurs. Un seul correspond aux critères : l'accord de confidentialité est signé et la mise en relation est faite.</desc>
+<style>
+.ws-c{fill:var(--card);stroke:var(--line)}
+.ws-i{fill:var(--ink)}.ws-m{fill:var(--muted)}.ws-a{fill:var(--accent)}
+.ws-t{font-size:13px}.ws-b{font-weight:600}.ws-h{font-size:15px;font-weight:600}
+.ws-row{animation:ws-row 10s infinite}
+.ws-r2{animation-delay:.3s}.ws-r3{animation-delay:.6s}.ws-r4{animation-delay:.9s}.ws-r5{animation-delay:1.2s}
+@keyframes ws-row{0%,4%{opacity:0;transform:translateY(6px)}12%,94%{opacity:1;transform:none}100%{opacity:0}}
+.ws-link{fill:none;stroke:var(--line2);stroke-width:2;stroke-dasharray:240;animation:ws-link 10s infinite}
+@keyframes ws-link{0%,26%{stroke-dashoffset:240}36%,94%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+.ws-no{animation:ws-no 10s infinite}
+@keyframes ws-no{0%,44%{opacity:1}52%,94%{opacity:.35}100%{opacity:1}}
+.ws-yes{fill:none;stroke:var(--accent);stroke-width:3;stroke-dasharray:240;animation:ws-yes 10s infinite}
+@keyframes ws-yes{0%,46%{stroke-dashoffset:240}56%,94%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+.ws-sel{animation:ws-sel 10s infinite}
+@keyframes ws-sel{0%,50%{stroke:var(--line);stroke-width:1}56%,94%{stroke:var(--accent);stroke-width:2.5}100%{stroke:var(--line)}}
+.ws-pop{transform-box:fill-box;transform-origin:center;animation:ws-pop 10s infinite}
+.ws-p2{animation-delay:1.3s}
+@keyframes ws-pop{0%,60%{opacity:0;transform:scale(.92)}66%,94%{opacity:1;transform:none}100%{opacity:0}}
+</style>
+<rect fill="var(--bg2)" width="640" height="430" rx="14"/>
+<!-- Fiche cédant -->
+<rect class="ws-c" x="20" y="20" width="270" height="300" rx="12"/>
+<text class="ws-t ws-a ws-b" x="40" y="48">Fiche de cession · W-0217</text>
+<text class="ws-h ws-i" x="40" y="72">Distributeur alimentaire</text>
+<line x1="40" y1="88" x2="270" y2="88" stroke="var(--line)"/>
+<g class="ws-t">
+ <g class="ws-row"><text class="ws-m" x="40" y="116">Ville</text><text class="ws-i" x="270" y="116" text-anchor="end">Casablanca</text></g>
+ <g class="ws-row ws-r2"><text class="ws-m" x="40" y="146">Chiffre d'affaires</text><text class="ws-i" x="270" y="146" text-anchor="end">4 à 6 M DH</text></g>
+ <g class="ws-row ws-r3"><text class="ws-m" x="40" y="176">Effectif</text><text class="ws-i" x="270" y="176" text-anchor="end">12 salariés</text></g>
+ <g class="ws-row ws-r4"><text class="ws-m" x="40" y="206">Motif</text><text class="ws-i" x="270" y="206" text-anchor="end">Départ en retraite</text></g>
+ <g class="ws-row ws-r5"><text class="ws-m" x="40" y="236">Type</text><text class="ws-i" x="270" y="236" text-anchor="end">Cession de parts</text></g>
+</g>
+<rect x="32" y="256" width="246" height="48" rx="8" fill="var(--bg2)"/>
+<path d="M50 274v-4a6 6 0 0 1 12 0v4" fill="none" stroke="var(--muted)" stroke-width="2"/><rect x="46" y="274" width="20" height="15" rx="3" fill="var(--muted)"/>
+<text class="ws-t ws-m" x="78" y="277">Identité du cédant masquée</text>
+<text class="ws-t ws-m" x="78" y="295">jusqu'à l'accord de confidentialité</text>
+
+<!-- Liens -->
+<path class="ws-link" d="M290 120 C 340 120, 340 70, 380 70"/>
+<path class="ws-link" d="M290 170 C 340 170, 340 170, 380 170"/>
+<path class="ws-link" d="M290 220 C 340 220, 340 270, 380 270"/>
+<path class="ws-yes" d="M290 170 C 340 170, 340 170, 380 170"/>
+
+<!-- Repreneurs -->
+<g class="ws-no"><rect class="ws-c" x="380" y="36" width="240" height="68" rx="12"/>
+ <text class="ws-t ws-b ws-i" x="398" y="64">Repreneur A · Rabat</text><text class="ws-t ws-m" x="398" y="86">Cherche : industrie, 10 à 20 M DH</text></g>
+<rect class="ws-c ws-sel" x="380" y="136" width="240" height="68" rx="12"/>
+<text class="ws-t ws-b ws-i" x="398" y="164">Repreneur B · Casablanca</text><text class="ws-t ws-m" x="398" y="186">Cherche : distribution, 3 à 8 M DH</text>
+<g class="ws-no"><rect class="ws-c" x="380" y="236" width="240" height="68" rx="12"/>
+ <text class="ws-t ws-b ws-i" x="398" y="264">Repreneur C · Tanger</text><text class="ws-t ws-m" x="398" y="286">Cherche : services, moins de 2 M DH</text></g>
+
+<!-- Étapes de mise en relation -->
+<g class="ws-pop"><rect x="20" y="338" width="290" height="72" rx="12" fill="var(--mint-bg)"/>
+ <path d="M42 374l7 7 14-14" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+ <text class="ws-t ws-a ws-b" x="74" y="368">Profil qualifié</text><text class="ws-t ws-i" x="74" y="388">Secteur, budget et zone concordent</text></g>
+<g class="ws-pop ws-p2"><rect x="330" y="338" width="290" height="72" rx="12" fill="var(--card)" stroke="var(--accent)" stroke-width="2"/>
+ <path d="M350 378v-5a7 7 0 0 1 14 0v5" fill="none" stroke="var(--accent)" stroke-width="2"/><rect x="346" y="377" width="22" height="16" rx="3" fill="var(--accent)"/>
+ <text class="ws-t ws-a ws-b" x="384" y="368">Confidentialité signée</text><text class="ws-t ws-i" x="384" y="388">Mise en relation avec le cédant</text></g>
+</svg><figcaption>Illustration animée : fiche de cession et mise en relation qualifiée. Profils d’exemple.</figcaption></figure>
 <h3>Wassit</h3>
 <p class="ar" lang="ar" dir="rtl">الوسيط</p>
 <p class="what">La plateforme de cession et de reprise d’entreprises.</p>
