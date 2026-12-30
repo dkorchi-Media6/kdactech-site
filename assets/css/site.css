@@ -299,6 +299,10 @@ html.still .scene *{animation:none!important}
 .foot a:hover{color:#9BD3C2;text-decoration:underline}
 .foot .brand{color:#fff;margin-bottom:14px}
 .foot address{font-style:normal;line-height:1.7}
+.foot .social{display:flex;gap:10px;margin-top:16px}
+.foot .social li{margin:0}
+.foot .social a{display:grid;place-items:center;width:44px;height:44px;border:1px solid #284057;border-radius:10px}
+.foot .social a:hover{border-color:#9BD3C2}
 .foot .legal{margin-top:40px;padding-top:20px;border-top:1px solid #284057;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:#A9B4C0;font-family:var(--f-mono);font-size:12.5px}
 
 @media print{.top,.foot,.pause,.menu{display:none}}
