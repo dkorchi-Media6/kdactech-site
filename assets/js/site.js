@@ -37,7 +37,7 @@
     document.querySelectorAll('.scene').forEach(s => io.observe(s));
   }
 
-  /* Fil d'infos de l'accueil : titres du jour, défilement de gauche à droite.
+  /* Fil d'infos de l'accueil : titres du jour, défilement de droite à gauche.
      Sans fichier récent (4 jours), le message de bienvenue reste affiché. */
   const fil = document.querySelector('.fil');
   if (fil) {
