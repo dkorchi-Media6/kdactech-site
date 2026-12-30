@@ -1,0 +1,53 @@
+{
+ "maj": "2026-12-30T13:51Z",
+ "infos": [
+  {
+   "titre": "Google lance Gemini Helium, un modèle d’IA pensé pour les gros volumes",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "source": "Google",
+   "date": "2026-12-18"
+  },
+  {
+   "titre": "OpenAI présente GPT-Live-1.2, une voix IA qui écoute, parle et voit en même temps",
+   "url": "https://openai.com/index/introducing-gpt-live-1-2",
+   "source": "OpenAI",
+   "date": "2026-12-18"
+  },
+  {
+   "titre": "Meta publie Muse Glimmer 1.5, un modèle ouvert qui tourne sur un simple ordinateur",
+   "url": "https://research.meta.ai/blog/muse-glimmer-1-5",
+   "source": "Meta",
+   "date": "2026-12-18"
+  },
+  {
+   "titre": "Mistral AI dévoile Mistral 5 Nano et Flash en préversion, avec NVIDIA",
+   "url": "https://mistral.ai/news/mistral-5/",
+   "source": "Mistral AI",
+   "date": "2026-12-17"
+  },
+  {
+   "titre": "Meta ouvre Muse Realtime Voice, son modèle de conversation vocale, aux développeurs",
+   "url": "https://research.meta.ai/blog/muse-realtime-voice",
+   "source": "Meta",
+   "date": "2026-12-17"
+  },
+  {
+   "titre": "Google réserve Gemini Titanium, son IA de cyberdéfense, à des partenaires agréés",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "source": "Google",
+   "date": "2026-12-16"
+  },
+  {
+   "titre": "Gemini Live Duplex 1 : Google annonce une IA qui voit, écoute et parle à la fois",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+   "source": "Google",
+   "date": "2026-12-16"
+  },
+  {
+   "titre": "NVIDIA propose Nemotron 3.5 Decision, un modèle ouvert pour les agents IA",
+   "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+   "source": "NVIDIA",
+   "date": "2026-12-15"
+  }
+ ]
+}
