@@ -37,6 +37,76 @@
     document.querySelectorAll('.scene').forEach(s => io.observe(s));
   }
 
+  /* Fil d'infos de l'accueil : titres du jour, défilement de gauche à droite.
+     Sans fichier récent (4 jours), le message de bienvenue reste affiché. */
+  const fil = document.querySelector('.fil');
+  if (fil) {
+    const vue = fil.querySelector('.fil-v');
+    const piste = fil.querySelector('.fil-p');
+    const liste = piste.querySelector('ul');
+    const bouton = fil.querySelector('.fil-b');
+    const calme = matchMedia('(prefers-reduced-motion: reduce)');
+    const VITESSE = 45; /* pixels par seconde */
+    let origine = [];
+
+    const copie = li => {
+      const c = li.cloneNode(true);
+      c.setAttribute('aria-hidden', 'true');
+      c.querySelectorAll('a').forEach(a => { a.tabIndex = -1; });
+      return c;
+    };
+    const lancer = () => {
+      piste.querySelectorAll('ul + ul').forEach(u => u.remove());
+      liste.replaceChildren(...origine);
+      fil.classList.toggle('run', !calme.matches);
+      bouton.hidden = calme.matches;
+      vue.scrollLeft = 0;
+      if (calme.matches) return;
+      /* Assez de titres pour couvrir l'écran, puis une seconde liste identique pour la boucle */
+      for (let n = 0; n < 12 && liste.offsetWidth < vue.offsetWidth; n++) liste.append(...origine.map(copie));
+      const double = document.createElement('ul');
+      double.setAttribute('aria-hidden', 'true');
+      double.append(...[...liste.children].map(copie));
+      piste.append(double);
+      fil.style.setProperty('--fil-d', `${Math.round(liste.offsetWidth / VITESSE)}s`);
+    };
+    const info = i => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      const s = document.createElement('small');
+      a.href = i.url; a.target = '_blank'; a.rel = 'noopener';
+      s.textContent = i.source;
+      a.append(i.titre, s);
+      li.append(a);
+      return li;
+    };
+    const demarrer = () => {
+      origine = [...liste.children];
+      lancer();
+      calme.addEventListener('change', lancer);
+      let largeur = innerWidth, t;
+      addEventListener('resize', () => {
+        if (innerWidth === largeur) return;
+        largeur = innerWidth; clearTimeout(t); t = setTimeout(lancer, 200);
+      });
+    };
+    bouton.addEventListener('click', () => {
+      const stop = fil.classList.toggle('stop');
+      bouton.setAttribute('aria-pressed', String(stop));
+    });
+    fetch('/assets/data/infos.json', { cache: 'no-cache' })
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(d => {
+        const infos = d.infos.filter(i => i.titre && i.source && /^https:\/\//.test(i.url));
+        if (!infos.length || Date.now() - Date.parse(d.maj) > 4 * 864e5) return;
+        liste.replaceChildren(liste.firstElementChild, ...infos.map(info));
+        fil.querySelector('.fil-t').hidden = false;
+      })
+      .catch(() => {})
+      .then(() => document.fonts ? document.fonts.ready : null)
+      .then(demarrer);
+  }
+
   /* Formulaire de demande de démo / contact
      La confirmation ne s'affiche qu'après un envoi réussi ; sinon un message d'erreur
      invite à écrire directement à contact@kdactech.com. */
