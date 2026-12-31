@@ -1,4 +1,5 @@
-/* KDAC TECH — script unique du site (aucune dépendance) */
+/* KDAC TECH — script unique du site. Mouvement : GSAP + ScrollTrigger et Lenis (assets/js/vendor), facultatifs :
+   sans eux, le site s'affiche et fonctionne à l'identique, sans animation d'entrée. */
 {
   const root = document.documentElement;
 
@@ -61,6 +62,8 @@
     const calme = matchMedia('(prefers-reduced-motion: reduce)');
     const VITESSE = 45; /* pixels par seconde */
     let origine = [];
+    let defile = null; /* défilement piloté par GSAP quand il est chargé, sinon par le CSS */
+    const frein = v => { if (defile) window.gsap.to(defile, { timeScale: v, duration: .35, overwrite: true }); };
 
     const copie = li => {
       const c = li.cloneNode(true);
@@ -69,6 +72,7 @@
       return c;
     };
     const lancer = () => {
+      if (defile) { defile.kill(); defile = null; window.gsap.set(piste, { clearProps: 'transform' }); }
       piste.querySelectorAll('ul + ul').forEach(u => u.remove());
       liste.replaceChildren(...origine);
       fil.classList.toggle('run', !calme.matches);
@@ -81,6 +85,11 @@
       double.append(...[...liste.children].map(copie));
       piste.append(double);
       fil.style.setProperty('--fil-d', `${Math.round(liste.offsetWidth / VITESSE)}s`);
+      if (window.gsap) {
+        const l = liste.getBoundingClientRect().width;
+        fil.classList.add('gs');
+        defile = window.gsap.to(piste, { x: -l, duration: l / VITESSE, ease: 'none', repeat: -1 });
+      }
     };
     const info = i => {
       const li = document.createElement('li');
@@ -95,6 +104,13 @@
     const demarrer = () => {
       origine = [...liste.children];
       lancer();
+      /* Survol ou clavier : le bandeau ralentit jusqu'à l'arrêt, le lien reste cliquable */
+      if (matchMedia('(hover:hover)').matches) {
+        vue.addEventListener('pointerenter', () => frein(0));
+        vue.addEventListener('pointerleave', () => { if (!vue.matches(':focus-within')) frein(1); });
+      }
+      vue.addEventListener('focusin', () => frein(0));
+      vue.addEventListener('focusout', () => { if (!vue.matches(':hover')) frein(1); });
       calme.addEventListener('change', lancer);
       let largeur = innerWidth, t;
       addEventListener('resize', () => {
@@ -242,5 +258,87 @@ document.querySelectorAll('form.prevenir').forEach(form => {
     document.addEventListener('click', e => { if (!sub.hidden && !e.target.closest('.nav-prod')) ouvrir(false); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !sub.hidden) { ouvrir(false); b.focus(); } });
     b.parentElement.addEventListener('focusout', e => { if (!b.parentElement.contains(e.relatedTarget)) ouvrir(false); });
+  }
+}
+
+/* Mouvement (GSAP, ScrollTrigger, Lenis) : entrée du haut de page, apparition des blocs au défilement,
+   défilement fluide à la molette. Rien de tout cela si le visiteur a demandé moins d'animations. */
+{
+  const g = window.gsap, ST = window.ScrollTrigger;
+  if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    if (g && ST) g.registerPlugin(ST);
+
+    /* Défilement fluide (souris et pavé tactile ; le doigt garde le défilement du téléphone) */
+    if (window.Lenis) {
+      const lenis = new window.Lenis({ autoRaf: !g, anchors: true });
+      if (g) {
+        if (ST) lenis.on('scroll', ST.update);
+        g.ticker.add(t => lenis.raf(t * 1000));
+        g.ticker.lagSmoothing(0);
+      }
+    }
+
+    if (g) {
+      const FIN = 'opacity,visibility,transform';
+      const haut = innerHeight;
+
+      /* Haut de page : seulement si la page vient de s'ouvrir, pour ne jamais faire clignoter un texte déjà lu */
+      const tete = document.querySelector('.hero, .page-head');
+      if (tete && performance.now() < 2500 && scrollY < 40) {
+        const wrap = tete.querySelector('.wrap') || tete;
+        const col = wrap.querySelector(':scope > div') || wrap;
+        const tl = g.timeline({ defaults: { duration: .65, ease: 'power3.out', clearProps: FIN } });
+        /* Grand titre : les mots montent l'un après l'autre (effet « Split Text », esprit React Bits) */
+        const h1 = col.querySelector('h1');
+        const ST2 = window.SplitText;
+        let reste = [...col.children].filter(e => !e.hidden);
+        if (h1 && ST2) {
+          g.registerPlugin(ST2);
+          const mots = ST2.create(h1, { type: 'words', aria: 'auto' });
+          reste = reste.filter(e => e !== h1);
+          tl.from(mots.words, { autoAlpha: 0, y: 22, duration: .7, stagger: .045, clearProps: 'none', onComplete: () => mots.revert() });
+          tl.from(reste, { autoAlpha: 0, y: 18, stagger: .07 }, .12);
+        } else tl.from(reste, { autoAlpha: 0, y: 18, stagger: .07 });
+        const dalles = wrap.querySelectorAll('.suite a');
+        const cote = wrap.querySelector(':scope > .suite, :scope > .scene, :scope > .showcase, :scope > figure');
+        if (cote) tl.from(cote, { autoAlpha: 0, y: 24 }, .15);
+        if (dalles.length) tl.from(dalles, { autoAlpha: 0, x: 22, stagger: .08 }, .3);
+      }
+
+      /* Halo qui suit la souris sur les dalles (effet « Spotlight Card », esprit React Bits) */
+      if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+        document.querySelectorAll('.card-p, .gov section').forEach(c => {
+          c.classList.add('halo');
+          c.addEventListener('pointermove', e => {
+            const r = c.getBoundingClientRect();
+            c.style.setProperty('--mx', `${e.clientX - r.left}px`);
+            c.style.setProperty('--my', `${e.clientY - r.top}px`);
+          });
+        });
+      }
+
+      /* Blocs sous la ligne de flottaison : ils montent en fondu à l'arrivée dans l'écran, une seule fois */
+      if (ST) {
+        const blocs = [];
+        document.querySelectorAll('main section:not(.fil):not(.hero):not(.page-head), footer.foot > .wrap').forEach(sec => {
+          const boite = sec.matches('section') ? (sec.querySelector(':scope > .wrap') || sec) : sec;
+          [...boite.children].forEach(b => {
+            const d = getComputedStyle(b).display;
+            const n = b.children.length;
+            const grille = (d === 'grid' || d === 'flex') && n > 1 && n <= 12 && !b.matches('form, .actions, .scene, figure, ul.social, .legal');
+            (grille ? [...b.children] : [b]).forEach(e => { if (!e.hidden && e.getBoundingClientRect().top > haut) blocs.push(e); });
+          });
+        });
+        if (blocs.length) {
+          blocs.forEach(e => e.classList.add('rv'));
+          g.set(blocs, { autoAlpha: 0, y: 26 });
+          ST.batch(blocs, {
+            start: 'top 90%', once: true, interval: .1,
+            onEnter: lot => g.to(lot, { autoAlpha: 1, y: 0, duration: .7, ease: 'power3.out', stagger: .08, overwrite: true, clearProps: FIN })
+          });
+          addEventListener('load', () => ST.refresh());
+        }
+      }
+    }
   }
 }

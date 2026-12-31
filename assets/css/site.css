@@ -721,3 +721,15 @@ html.a-fil-bas body{padding-bottom:calc(52px + env(safe-area-inset-bottom,0px))}
 .suite a:nth-child(3){--pc:#2D6B5F}
 .suite a:nth-child(4){--pc:#3A7E70}
 .suite a:hover,.suite a:focus-visible{box-shadow:0 0 0 2px #F2F0EB,0 0 0 4px var(--pc)}
+
+/* ── Mouvement : GSAP et Lenis (version 3.3) ── */
+.fil.gs .fil-p{animation:none;will-change:transform} /* bandeau piloté par GSAP */
+html.lenis,html.lenis body{height:auto}
+html.lenis{scroll-behavior:auto} /* Lenis gère la douceur, y compris vers les ancres */
+.lenis.lenis-stopped{overflow:clip}
+.lenis [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-smooth iframe{pointer-events:none}
+@media print{.rv{opacity:1!important;visibility:visible!important;transform:none!important}}
+.halo{position:relative}
+.halo::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s ease-out;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(155,211,194,.20),transparent 70%)}
+.halo:hover::after{opacity:1}
