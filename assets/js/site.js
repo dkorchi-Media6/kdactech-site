@@ -44,7 +44,6 @@
     const vue = fil.querySelector('.fil-v');
     const piste = fil.querySelector('.fil-p');
     const liste = piste.querySelector('ul');
-    const bouton = fil.querySelector('.fil-b');
     const calme = matchMedia('(prefers-reduced-motion: reduce)');
     const VITESSE = 45; /* pixels par seconde */
     let origine = [];
@@ -59,7 +58,6 @@
       piste.querySelectorAll('ul + ul').forEach(u => u.remove());
       liste.replaceChildren(...origine);
       fil.classList.toggle('run', !calme.matches);
-      bouton.hidden = calme.matches;
       vue.scrollLeft = 0;
       if (calme.matches) return;
       /* Assez de titres pour couvrir l'écran, puis une seconde liste identique pour la boucle */
@@ -90,10 +88,6 @@
         largeur = innerWidth; clearTimeout(t); t = setTimeout(lancer, 200);
       });
     };
-    bouton.addEventListener('click', () => {
-      const stop = fil.classList.toggle('stop');
-      bouton.setAttribute('aria-pressed', String(stop));
-    });
     fetch('/assets/data/infos.json', { cache: 'no-cache' })
       .then(r => r.ok ? r.json() : Promise.reject())
       .then(d => {

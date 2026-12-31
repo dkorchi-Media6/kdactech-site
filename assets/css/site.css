@@ -700,13 +700,8 @@ html.still .scene *{animation:none!important}
 .fil a:focus-visible{outline-color:#fff;outline-offset:-4px}
 .fil small{font-size:14px;font-weight:400;color:#fff}
 .fil.run .fil-p{animation:fil var(--fil-d,60s) linear infinite}
-.fil.run .fil-v:hover .fil-p,.fil.run .fil-v:focus-within .fil-p,.fil.stop .fil-p{animation-play-state:paused}
+.fil.run .fil-v:focus-within .fil-p{animation-play-state:paused}
+@media(hover:hover){.fil.run .fil-v:hover .fil-p{animation-play-state:paused}} /* le lien reste cliquable */
 @keyframes fil{from{transform:none}to{transform:translateX(-50%)}}
-.fil-b{flex:none;width:48px;display:grid;place-items:center;border:0;background:#933F18;color:inherit;cursor:pointer}
-.fil-b:hover{background:#7A3212}
-.fil-b:focus-visible{outline-color:#fff;outline-offset:-4px}
-.fil-b path{fill:currentColor}
-.fil .i-l,.fil.stop .i-p{display:none}
-.fil.stop .i-l{display:inline}
 .fil:not(.run) .fil-v{overflow-x:auto;scrollbar-width:none}
 @media(max-width:600px){.fil-t{padding:0 12px 0 16px}.fil-t span{display:none}.fil li>*{padding:0 16px}}
