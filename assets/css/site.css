@@ -715,7 +715,7 @@ html.a-fil-bas body{padding-bottom:calc(52px + env(safe-area-inset-bottom,0px))}
 /* ── Panneau des 4 logiciels (accueil) : une seule couleur, émeraude, en 4 tons ── */
 .suite a{grid-template-columns:minmax(0,1fr);background:var(--pc,#14453D);color:#fff;box-shadow:none}
 .suite a .s-n b{color:#fff}
-.suite a .s-n .ar,.suite a .s-w{color:rgba(255,255,255,.88)}
+.suite a .s-n .ar,.suite a .s-w{color:#fff}
 .suite a:nth-child(1){--pc:#14453D}
 .suite a:nth-child(2){--pc:#20584E}
 .suite a:nth-child(3){--pc:#2D6B5F}
