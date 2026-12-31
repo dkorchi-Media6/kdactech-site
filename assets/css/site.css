@@ -705,6 +705,12 @@ html.still .scene *{animation:none!important}
 @keyframes fil{from{transform:none}to{transform:translateX(-50%)}}
 .fil:not(.run) .fil-v{overflow-x:auto;scrollbar-width:none}
 @media(max-width:600px){.fil-t{padding:0 12px 0 16px}.fil-t span{display:none}.fil li>*{padding:0 16px}}
+/* Autres pages : bandeau fixé en bas de l'écran ; la page garde la place pour ne rien cacher */
+.fil-bas{position:fixed;left:0;right:0;bottom:0;z-index:40;box-sizing:content-box;padding-bottom:env(safe-area-inset-bottom,0px)}
+html.a-fil-bas{scroll-padding-bottom:72px}
+html.a-fil-bas body{padding-bottom:calc(52px + env(safe-area-inset-bottom,0px))}
+@media(max-width:900px){body:has(input:focus,textarea:focus,select:focus) .fil-bas{display:none}} /* saisie au téléphone : place au clavier */
+@media print{.fil{display:none}html.a-fil-bas body{padding-bottom:0}}
 
 /* ── Panneau des 4 logiciels (accueil) : une seule couleur, émeraude, en 4 tons ── */
 .suite a{grid-template-columns:minmax(0,1fr);background:var(--pc,#14453D);color:#fff;box-shadow:none}

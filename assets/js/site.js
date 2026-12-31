@@ -37,9 +37,23 @@
     document.querySelectorAll('.scene').forEach(s => io.observe(s));
   }
 
-  /* Fil d'infos de l'accueil : titres du jour, défilement de droite à gauche.
+  /* Fil d'infos (en haut de l'accueil, en bas des autres pages) : titres du jour, défilement de droite à gauche.
      Sans fichier récent (4 jours), le message de bienvenue reste affiché. */
-  const fil = document.querySelector('.fil');
+  let fil = document.querySelector('.fil');
+  if (!fil) {
+    /* Autres pages : le même bandeau, fixé en bas de l'écran */
+    fil = document.createElement('section');
+    fil.className = 'fil fil-bas';
+    fil.setAttribute('aria-label', 'Fil d’infos IA et tech');
+    fil.innerHTML = '<p class="fil-t" hidden>Infos IA <span>et tech</span></p><div class="fil-v"><div class="fil-p"><ul>'
+      + '<li><span>Bienvenue chez KDAC TECH</span></li>'
+      + '<li><a href="/produits/komtara/">ERP Komtara, la gestion de l’entreprise</a></li>'
+      + '<li><a href="/produits/mounassiq/">MounassiQ, les agents IA sur mobile</a></li>'
+      + '<li><a href="/produits/mounaach-akari/">Mounaach Akari, la promotion immobilière</a></li>'
+      + '<li><a href="/produits/wassit/">Wassit, la reprise d’entreprises</a></li></ul></div></div>';
+    document.body.append(fil);
+    root.classList.add('a-fil-bas');
+  }
   if (fil) {
     const vue = fil.querySelector('.fil-v');
     const piste = fil.querySelector('.fil-p');
