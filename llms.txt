@@ -1,0 +1,19 @@
+# KDAC TECH
+
+> KDAC TECH SARL AU est un éditeur de logiciels créé en 2026 à Casablanca (Maroc). Il conçoit des logiciels de gestion et des agents IA pour les entreprises marocaines.
+
+## Produits
+
+- [ERP Komtara](https://www.kdactech.com/produits/komtara/) : logiciel de gestion en ligne pour les entreprises marocaines. Ventes et facturation, stock, achats et importations, trésorerie, comptabilité selon le plan comptable marocain (CGNC) et paie. Essai gratuit de 14 jours.
+- [MounassiQ](https://www.kdactech.com/produits/mounassiq/) : suite d'agents IA connectée à l'ERP Komtara, pensée d'abord pour le mobile, utilisable aussi sur tablette et PC.
+- [Mounaach Akari](https://www.kdactech.com/produits/mounaach-akari/) : ERP de gestion de la promotion immobilière au Maroc, avec analyse et simulation de terrains.
+- [Wassit](https://www.kdactech.com/produits/wassit/) : plateforme de sourçage et d'analyse pour les repreneurs d'entreprises et les investisseurs.
+
+## Société
+
+- [À propos](https://www.kdactech.com/a-propos/)
+- [Services](https://www.kdactech.com/services/) : reprise des données, paramétrage, formation, connecteurs, études.
+- [Sécurité et hébergement des données](https://www.kdactech.com/securite-donnees/)
+- [Essai gratuit de l'ERP Komtara](https://www.kdactech.com/essai/)
+- [Contact](https://www.kdactech.com/contact/) : contact@kdactech.com, 05 20 07 15 81, 294 Espace Anfa, bd Yacoub El Mansour, bureau 16, 20230 Casablanca.
+- [Mentions légales](https://www.kdactech.com/mentions-legales/)
