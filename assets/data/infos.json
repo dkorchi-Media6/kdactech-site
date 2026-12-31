@@ -1,6 +1,24 @@
 {
- "maj": "2026-12-30T13:51Z",
+ "maj": "2026-12-31T07:47Z",
  "infos": [
+  {
+   "titre": "Xiaomi présente Xiaomi-Robotics-2, un modèle d’IA destiné aux robots polyvalents",
+   "url": "https://robotics.xiaomi.com/xiaomi-robotics-2.html",
+   "source": "Xiaomi",
+   "date": "2026-12-30"
+  },
+  {
+   "titre": "NVIDIA publie Dory2.0 4B, un modèle de langage ouvert issu de sa recherche",
+   "url": "https://research.nvidia.com/labs/nemotron/dory2.0/",
+   "source": "NVIDIA",
+   "date": "2026-12-22"
+  },
+  {
+   "titre": "Zyphra ouvre ZONOS3-Small, une IA audio pour la synthèse et la reconnaissance vocale",
+   "url": "https://zyphra.com/our-work/zonos3-small",
+   "source": "Zyphra",
+   "date": "2026-12-22"
+  },
   {
    "titre": "Google lance Gemini Helium, un modèle d’IA pensé pour les gros volumes",
    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
@@ -42,12 +60,6 @@
    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
    "source": "Google",
    "date": "2026-12-16"
-  },
-  {
-   "titre": "NVIDIA propose Nemotron 3.5 Decision, un modèle ouvert pour les agents IA",
-   "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
-   "source": "NVIDIA",
-   "date": "2026-12-15"
   }
  ]
 }
