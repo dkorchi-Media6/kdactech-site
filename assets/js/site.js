@@ -124,7 +124,21 @@
     const LABELS = { mounassiq: 'MounassiQ', wassit: 'Wassit', 'mounaach-akari': 'Mounaach Akari', autre: 'Autre ou projet sur mesure', komtara: 'ERP Komtara', contact: 'Message', publicite: 'Espace publicitaire' };
     const FREE = /@(gmail|hotmail|outlook|live|yahoo|icloud|aol|gmx|proton(mail)?|menara)\./i;
 
+    /* MounassiQ : le demandeur dit s'il le veut avec Komtara ou s'il a un autre ERP (dont il donne le nom).
+       /contact/?produit=mounassiq présélectionne le logiciel. */
+    const besoin = form.elements.besoin, gestion = form.elements.gestion;
+    const mounassiq = () => !!gestion && besoin.value === 'mounassiq';
+    const autreErp = () => mounassiq() && gestion.value === 'Autre ERP';
+    const majGestion = () => { document.getElementById('f-gestion').hidden = !mounassiq(); document.getElementById('f-erp_nom').hidden = !autreErp(); };
+    if (gestion) {
+      const p = new URLSearchParams(location.search).get('produit');
+      if (p && [...besoin.options].some(o => o.value === p)) besoin.value = p;
+      besoin.addEventListener('change', majGestion); gestion.addEventListener('change', majGestion); majGestion();
+    }
+
     const rules = {
+      gestion: v => !mounassiq() || v ? '' : 'Indiquez si vous voulez MounassiQ avec Komtara ou si vous avez un autre ERP.',
+      erp_nom: v => !autreErp() || v.trim().length >= 2 ? '' : 'Indiquez le nom de votre ERP.',
       nom: v => v.trim().length >= 3 ? '' : 'Indiquez votre nom et prénom.',
       societe: v => v.trim().length >= 2 ? '' : 'Indiquez le nom de votre société.',
       email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Saisissez une adresse e-mail valide, par exemple nom@entreprise.ma.',
@@ -177,6 +191,8 @@
 
       const data = Object.fromEntries(new FormData(form));
       delete data.site_web;
+      if (!mounassiq()) delete data.gestion; else data.gestion += autreErp() ? ' : ' + data.erp_nom.trim() : '';
+      delete data.erp_nom;
       data.besoin_libelle = LABELS[data.besoin] || data.besoin;
 
       submit.disabled = true; submit.textContent = 'Envoi en cours…';
@@ -190,7 +206,7 @@
       submit.disabled = false; submit.textContent = label;
 
       if (!sent) {
-        const body = [`Intérêt : ${data.besoin_libelle}`, `Nom : ${data.nom}`, `Société : ${data.societe}`, `E-mail : ${data.email}`, `Téléphone : ${data.tel}`, '', data.message || ''].join('\n');
+        const body = [`Intérêt : ${data.besoin_libelle}`, `Nom : ${data.nom}`, `Société : ${data.societe}`, `E-mail : ${data.email}`, `Téléphone : ${data.tel}`, ...(data.gestion ? [`Logiciel de gestion : ${data.gestion}`] : []), '', data.message || ''].join('\n');
         sendError.querySelector('a').href = `mailto:${EMAIL}?subject=${encodeURIComponent((form.dataset.subject || 'Demande') + ' — ' + data.besoin_libelle + ' — ' + data.societe)}&body=${encodeURIComponent(body)}`;
         sendError.hidden = false;
         sendError.focus();
