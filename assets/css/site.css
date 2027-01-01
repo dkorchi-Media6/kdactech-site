@@ -741,3 +741,76 @@ html.lenis{scroll-behavior:auto} /* Lenis gère la douceur, y compris vers les a
 .hero .launch-note{border-left-color:#96632B}
 .flow .n,.svc .n{color:#835523}
 .pillars .n,.band.mint .bridge .wire{color:#E6C08F}.band.mint .bridge .wire::before,.band.mint .bridge .wire::after{background:#E6C08F}
+
+/* ── Dalles des logiciels en 3D (accueil) : manège de 4 dalles, chacune avec un écran du logiciel.
+   Actif seulement avec les scripts et sans « moins d'animations » ; sinon le panneau reste la liste d'origine. ── */
+.suite.t3d{display:block;position:relative;background:none;box-shadow:none;padding:0;overflow-x:clip;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.t3d-scene{position:relative;height:var(--t3d-h,392px);cursor:grab}
+.t3d-scene.glisse{cursor:grabbing}
+.t3d-ring{position:absolute;inset:0}
+.suite.t3d a{position:absolute;left:50%;top:10px;bottom:34px;width:var(--t3d-w,276px);margin-left:calc(var(--t3d-w,276px)/-2);display:flex;flex-direction:column;gap:0;align-items:stretch;text-align:center;padding:12px 12px 18px;border-radius:20px;background:linear-gradient(165deg,color-mix(in srgb,var(--pc) 78%,#fff) 0%,var(--pc) 58%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 30px 44px -24px rgba(0,0,0,.75);transition:none;will-change:transform,opacity;-webkit-backface-visibility:hidden;backface-visibility:hidden;-webkit-user-drag:none}
+.suite.t3d a::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#050D16;opacity:var(--t3d-dim,0);pointer-events:none}
+.suite.t3d a:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 30px 44px -24px rgba(0,0,0,.75)}
+.suite.t3d a:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 30px 44px -24px rgba(0,0,0,.75)}
+.suite.t3d a .s-n{margin-top:14px;padding:0 6px;justify-content:center}
+.suite.t3d a .s-n b{font-size:21px}
+.suite.t3d a .s-w{padding:2px 6px 0;font-size:14.5px}
+.suite.t3d a .s-w::after{content:" →";opacity:0;transition:opacity .3s}
+.suite.t3d a.on .s-w::after{opacity:1}
+/* Écran du logiciel dessiné en CSS (décor, ignoré des lecteurs d'écran) */
+.ecr{position:relative;display:flex;flex-direction:column;flex:1;min-height:0;border-radius:12px;background:#FAF9F6;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.10),0 10px 18px -12px rgba(0,0,0,.5)}
+.ecr i{display:block;font-style:normal}
+.ecr .e-bar{display:flex;gap:5px;align-items:center;height:22px;padding:0 10px;background:#F2F0EB;box-shadow:0 1px 0 #E3DFD7}
+.ecr .e-bar i{width:7px;height:7px;border-radius:50%;background:#C9C4BA}
+.ecr .e-body{flex:1;min-height:0;display:grid;gap:10px;padding:12px}
+.ecr .e-body i{border-radius:5px;background:#E3DFD7;transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .5s ease-out,background-color .5s ease-out}
+/* Komtara : menu, 3 indicateurs, graphique, lignes */
+.e-erp .e-body{grid-template-columns:34px minmax(0,1fr)}
+.e-erp .e-side{display:grid;gap:7px;align-content:start}
+.e-erp .e-side i{height:9px}.e-erp .e-side i:first-child{background:var(--pc)}
+.e-erp .e-main{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:9px;min-height:0}
+.e-erp .e-kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.e-erp .e-kpi i{height:26px;background:#fff;box-shadow:0 0 0 1px #E3DFD7}
+.e-erp .e-kpi i:first-child{background:var(--pc);box-shadow:none}
+.e-erp .e-chart{display:flex;align-items:flex-end;gap:6px;min-height:0}
+.e-erp .e-chart i{flex:1;height:calc(var(--v)*100%);background:var(--pc);border-radius:4px 4px 0 0;transform-origin:50% 100%;transform:scaleY(.25);opacity:.45}
+.e-erp .e-chart i:nth-child(6){background:var(--btn,#96632B)}
+.on .e-erp .e-chart i{transform:none;opacity:1}
+.e-erp .e-rows{display:grid;gap:6px}.e-erp .e-rows i{height:7px}.e-erp .e-rows i:last-child{width:68%}
+/* MounassiQ : conversation avec un agent */
+.e-chat .e-body{align-content:center;gap:9px}
+.e-chat .e-body i{height:24px;width:var(--w,60%);border-radius:12px 12px 12px 4px;transform:translateY(8px);opacity:0}
+.e-chat .e-body i.r{justify-self:end;background:var(--pc);border-radius:12px 12px 4px 12px}
+.e-chat .e-body i.v{height:30px;background:#fff;box-shadow:0 0 0 1px #E3DFD7;background-image:repeating-linear-gradient(90deg,var(--pc) 0 3px,transparent 3px 8px);background-size:70% 12px;background-position:50% 50%;background-repeat:no-repeat}
+.on .e-chat .e-body i{transform:none;opacity:1}
+/* Mounaach Akari : plan de lots et avancement */
+.e-plan .e-body{grid-template-rows:minmax(0,1fr) auto}
+.e-plan .e-lots{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:1fr;gap:5px;min-height:0}
+.e-plan .e-lots i{background:#fff;box-shadow:0 0 0 1px #C9C4BA;border-radius:3px}
+.on .e-plan .e-lots i.v{background:var(--pc);box-shadow:none}
+.on .e-plan .e-lots i.o{background:var(--btn,#96632B);box-shadow:none}
+.e-plan .e-prog{display:grid;gap:7px}
+.e-plan .e-prog i{height:8px;background:linear-gradient(90deg,var(--pc) var(--v),#E3DFD7 0);transform-origin:0 50%;transform:scaleX(.4)}
+.on .e-plan .e-prog i{transform:none}
+/* Wassit : recherche et fiches d'entreprises */
+.e-list .e-body{align-content:center;gap:9px}
+.e-list .e-q{height:24px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px #C9C4BA}
+.e-list .e-f{display:grid;grid-template-columns:26px minmax(0,1fr) 34px;gap:9px;align-items:center;padding:8px;border-radius:8px;background:#fff;box-shadow:0 0 0 1px #E3DFD7;transform:translateX(14px);opacity:0;transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .5s ease-out}
+.e-list .e-f i{height:7px}.e-list .e-f i:first-child{height:26px;background:var(--pc);opacity:.85}
+.e-list .e-f span{display:grid;gap:5px}.e-list .e-f span i:last-child{width:60%}
+.e-list .e-f > i:last-child{height:14px;border-radius:7px;background:var(--btn,#96632B)}
+.on .e-list .e-f{transform:none;opacity:1}
+.on .ecr i:nth-child(2),.on .e-list .e-f:nth-child(3){transition-delay:.12s}
+.on .ecr i:nth-child(3),.on .e-list .e-f:nth-child(4){transition-delay:.24s}
+.on .ecr i:nth-child(4){transition-delay:.36s}.on .ecr i:nth-child(5){transition-delay:.48s}.on .ecr i:nth-child(6){transition-delay:.6s}.on .ecr i:nth-child(7){transition-delay:.72s}
+/* Commandes : précédent, repères, pause, suivant */
+.t3d-cmd{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:2px}
+.t3d-cmd button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer;transition:background-color .18s ease-out,border-color .18s ease-out}
+.t3d-cmd button:hover{background:rgba(255,255,255,.12);border-color:#fff}
+.t3d-cmd button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.t3d-cmd svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.t3d-pts{display:flex;gap:7px;padding:0 6px}
+.t3d-pts i{width:8px;height:8px;border-radius:4px;background:rgba(255,255,255,.35);transition:width .4s cubic-bezier(.2,.7,.2,1),background-color .3s}
+.t3d-pts i.on{width:24px;background:#fff}
+@media(max-width:900px){.suite.t3d{--t3d-h:368px;--t3d-w:min(256px,66vw);margin-top:20px}}
+@media print{.t3d-cmd{display:none}}
