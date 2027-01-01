@@ -53,7 +53,9 @@
 <div class="f"><label for="societe">Société</label><input id="societe" name="societe" autocomplete="organization" required aria-describedby="err-societe"><p class="error" id="err-societe"></p></div>
 <div class="f"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="hint-email err-email"><p class="hint" id="hint-email">Adresse professionnelle de préférence.</p><p class="error" id="err-email"></p></div>
 <div class="f"><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="err-tel"><p class="error" id="err-tel"></p></div>
-<input type="hidden" name="besoin" value="contact">
+<div class="f full"><label for="besoin">Votre demande concerne</label><select id="besoin" name="besoin"><option value="contact">Une question générale</option><option value="komtara">ERP Komtara</option><option value="mounassiq">MounassiQ</option><option value="mounaach-akari">Mounaach Akari</option><option value="wassit">Wassit</option><option value="autre">Autre ou projet sur mesure</option></select></div>
+<div class="f full" id="f-gestion" hidden><label for="gestion">Votre logiciel de gestion</label><select id="gestion" name="gestion" aria-describedby="err-gestion"><option value="">Choisir…</option><option value="MounassiQ avec Komtara">MounassiQ avec Komtara</option><option value="Autre ERP">J’ai un autre ERP</option></select><p class="error" id="err-gestion"></p></div>
+<div class="f full" id="f-erp_nom" hidden><label for="erp_nom">Nom de votre ERP</label><input id="erp_nom" name="erp_nom" maxlength="60" aria-describedby="err-erp_nom"><p class="error" id="err-erp_nom"></p></div>
 <div class="f full"><label for="message">Message <span class="opt">(facultatif)</span></label><textarea id="message" name="message" maxlength="2000" placeholder="Votre question, votre besoin…"></textarea></div>
 </div>
 <div class="hp" aria-hidden="true"><label for="site_web">Ne pas remplir</label><input id="site_web" name="site_web" tabindex="-1" autocomplete="off"></div>
@@ -117,7 +119,7 @@
 <script src="/assets/js/vendor/ScrollTrigger.min.js?v=3.15.1" defer></script>
 <script src="/assets/js/vendor/SplitText.min.js?v=3.15.1" defer></script>
 <script src="/assets/js/vendor/lenis.min.js?v=1.3.32" defer></script>
-<script src="/assets/js/site.js?v=20270101a" defer></script>
+<script src="/assets/js/site.js?v=20270101b" defer></script>
 <script src="/assets/js/essai.js?v=20270101a" defer></script>
 </body>
 </html>
