@@ -30,7 +30,7 @@
   --amber-bg:#E3ECE8;
   --night:#0F2537;
   --on-night:#F4F2EE;
-  --btn:#C85A28;         /* accent unique : boutons d'action */
+  --btn:#BF5528;         /* accent unique : boutons d'action */
   --btn-hover:#B04E21;
   --on-btn:#FFFFFF;
   --ok:#14453D;
@@ -83,7 +83,7 @@ ul{padding-left:1.2em}
 .nav .btn{margin-left:10px;padding:10px 18px;min-height:46px;color:var(--on-btn)}
 .nav .btn:hover{background:var(--btn-hover);color:var(--on-btn)}
 .menu{display:none;margin-left:auto;min-height:44px;padding:8px 14px;border:1.5px solid var(--line2);border-radius:10px;background:none;color:var(--ink);font-weight:600;font-size:15px;font-family:inherit;cursor:pointer}
-@media(max-width:1020px){
+@media(max-width:860px){
   .menu{display:inline-flex;align-items:center}
   .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:8px max(24px,4vw) 20px;background:var(--bg);border-bottom:1px solid var(--line)}
   .nav.open{display:flex}
@@ -462,7 +462,7 @@ html.still .scene *{animation:none!important}
 #contact .contact-aside .card:first-child b{color:#fff}
 /* Menu : jamais de retour à la ligne ; menu mobile plus tôt */
 .nav a{white-space:nowrap}
-@media(max-width:1180px){
+@media(max-width:860px){
   .menu{display:inline-flex;align-items:center}
   .nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:8px max(24px,4vw) 20px;background:var(--bg);border-bottom:1px solid var(--line)}
   .nav.open{display:flex}
@@ -672,7 +672,7 @@ html.still .scene *{animation:none!important}
 .nav-btn.actif{box-shadow:inset 0 -2px 0 var(--mint)}
 .nav-sub{position:absolute;top:calc(100% + 8px);left:0;z-index:60;min-width:230px;display:grid;gap:2px;padding:8px;background:var(--card);border-radius:var(--r,12px);box-shadow:0 0 0 1px var(--line),0 18px 40px -20px rgba(15,37,55,.35)}
 .nav-sub a{display:block}
-@media(max-width:1180px){
+@media(max-width:860px){
   .nav-btn{width:100%;justify-content:space-between;padding:14px 8px;border-bottom:1px solid var(--line);border-radius:0}
   .nav-sub{position:static;min-width:0;box-shadow:none;padding:0 0 0 14px;background:none;border-radius:0}
 }
@@ -715,9 +715,21 @@ html.a-fil-bas body{padding-bottom:calc(52px + env(safe-area-inset-bottom,0px))}
 /* ── Panneau des 4 logiciels (accueil) : une seule couleur, émeraude, en 4 tons ── */
 .suite a{grid-template-columns:minmax(0,1fr);background:var(--pc,#14453D);color:#fff;box-shadow:none}
 .suite a .s-n b{color:#fff}
-.suite a .s-n .ar,.suite a .s-w{color:rgba(255,255,255,.88)}
+.suite a .s-n .ar,.suite a .s-w{color:#fff}
 .suite a:nth-child(1){--pc:#14453D}
 .suite a:nth-child(2){--pc:#20584E}
 .suite a:nth-child(3){--pc:#2D6B5F}
 .suite a:nth-child(4){--pc:#3A7E70}
 .suite a:hover,.suite a:focus-visible{box-shadow:0 0 0 2px #F2F0EB,0 0 0 4px var(--pc)}
+
+/* ── Mouvement : GSAP et Lenis (version 3.3) ── */
+.fil.gs .fil-p{animation:none;will-change:transform} /* bandeau piloté par GSAP */
+html.lenis,html.lenis body{height:auto}
+html.lenis{scroll-behavior:auto} /* Lenis gère la douceur, y compris vers les ancres */
+.lenis.lenis-stopped{overflow:clip}
+.lenis [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-smooth iframe{pointer-events:none}
+@media print{.rv{opacity:1!important;visibility:visible!important;transform:none!important}}
+.halo{position:relative}
+.halo::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s ease-out;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(155,211,194,.20),transparent 70%)}
+.halo:hover::after{opacity:1}

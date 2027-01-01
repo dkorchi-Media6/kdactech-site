@@ -1,6 +1,18 @@
 {
- "maj": "2026-12-31T07:47Z",
+ "maj": "2027-01-01T07:47Z",
  "infos": [
+  {
+   "titre": "SpaceX lance Grok 5 en bêta, son nouveau modèle d’IA pour le code et l’ingénierie",
+   "url": "https://spacexsi.com/news/grok-5",
+   "source": "SpaceX Super Intelligence",
+   "date": "2026-12-31"
+  },
+  {
+   "titre": "River AI publie River-1-Base, un très grand modèle d’IA aux poids ouverts",
+   "url": "https://river.ai/river-1-base",
+   "source": "River AI",
+   "date": "2026-12-31"
+  },
   {
    "titre": "Xiaomi présente Xiaomi-Robotics-2, un modèle d’IA destiné aux robots polyvalents",
    "url": "https://robotics.xiaomi.com/xiaomi-robotics-2.html",
@@ -48,18 +60,6 @@
    "url": "https://research.meta.ai/blog/muse-realtime-voice",
    "source": "Meta",
    "date": "2026-12-17"
-  },
-  {
-   "titre": "Google réserve Gemini Titanium, son IA de cyberdéfense, à des partenaires agréés",
-   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
-   "source": "Google",
-   "date": "2026-12-16"
-  },
-  {
-   "titre": "Gemini Live Duplex 1 : Google annonce une IA qui voit, écoute et parle à la fois",
-   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
-   "source": "Google",
-   "date": "2026-12-16"
   }
  ]
 }
