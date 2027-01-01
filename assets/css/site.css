@@ -40,7 +40,7 @@
 }
 
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:clip}
 img,svg,video{max-width:100%;height:auto}
 a{color:var(--accent);text-underline-offset:3px}
@@ -818,3 +818,23 @@ html.lenis{scroll-behavior:auto} /* Lenis gère la douceur, y compris vers les a
 .titre .t-trait{position:absolute;left:-2%;bottom:0;width:106%;height:.22em;overflow:visible}
 .titre .t-trait path{fill:none;stroke:var(--sable);stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .hero-societe .lead{max-width:34ch}
+
+/* ── Retouches de finition (contrôle du 01/01/2027) ── */
+/* Sur-titres : même police que le texte, sans capitales espacées */
+.kicker{font-family:var(--f-body);font-size:15px;font-weight:600;letter-spacing:0;text-transform:none}
+.essai-form form .form-t{letter-spacing:0;text-transform:none;font-size:14px}
+/* Zoom MounassiQ : la maquette et les trois points côte à côte, sur toute la largeur */
+.zoom-duo{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,3vw,32px)}
+.zoom-duo .showcase{max-width:none;margin:0}
+@media(min-width:1020px){
+  .zoom-duo{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:stretch}
+  .zoom-duo .flow{grid-template-columns:minmax(0,1fr);align-content:stretch}
+  .zoom-duo .flow > div{display:flex;flex-direction:column;justify-content:center;padding:24px 28px}
+  .zoom-duo .flow > div+div{border-left:0;border-top:1px solid #C6D8F0}
+}
+/* Contour de navigation au clavier : immédiat, sans fondu */
+.suite a:focus-visible{transition:none}
+/* Boutons : retour visuel à l'appui */
+.btn:active{transform:translateY(1px)}
+.btn-p:active{background:var(--btn-hover)}
+@media(prefers-reduced-motion:reduce){.btn:active{transform:none}}
