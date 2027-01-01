@@ -144,7 +144,7 @@
       nom: v => v.trim().length >= 3 ? '' : 'Indiquez votre nom et prénom.',
       societe: v => v.trim().length >= 2 ? '' : 'Indiquez le nom de votre société.',
       email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Saisissez une adresse e-mail valide, par exemple nom@entreprise.ma.',
-      tel: v => /^(\+212|00212|0)[5-7]\d{8}$/.test(v.replace(/[\s.\-()]/g, '')) ? '' : 'Saisissez un numéro marocain valide, par exemple 06 12 34 56 78.'
+      tel: v => /^(\+212|00212|0)[5-7]\d{8}$/.test(v.replace(/[\s.\-()]/g, '')) ? '' : 'Saisissez un numéro valide, par exemple 06 12 34 56 78.'
     };
     /* Un formulaire peut n'avoir qu'une partie des champs (liste d'attente : e-mail seul) */
     Object.keys(rules).forEach(n => { if (!form.elements[n]) delete rules[n]; });

@@ -51,7 +51,7 @@
       nom: v => v.trim().length >= 3 ? '' : 'Indiquez votre nom et prénom.',
       fonction: v => v.trim() ? '' : 'Indiquez votre fonction, par exemple Gérant.',
       email: v => /^[^\s@,;<>]+@([A-Za-z0-9][A-Za-z0-9-]*\.)+[A-Za-z]{2,}$/.test(v.trim()) ? '' : 'Saisissez une adresse e-mail valide, par exemple nom@entreprise.ma.',
-      mobile: v => { const m = tel(v); return m && '67'.includes(m[1]) ? '' : 'Saisissez un mobile marocain commençant par 06 ou 07.'; },
+      mobile: v => { const m = tel(v); return m && '67'.includes(m[1]) ? '' : 'Saisissez un numéro de mobile commençant par 06 ou 07.'; },
       fixe: v => { if (!v.trim()) return ''; const m = tel(v); return m && m[1] === '5' ? '' : 'Le fixe commence par 05.'; },
       accord: (v, el) => el.checked ? '' : 'Votre accord est nécessaire pour ouvrir votre essai.'
     };
