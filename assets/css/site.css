@@ -807,3 +807,14 @@ html.lenis{scroll-behavior:auto} /* Lenis gère la douceur, y compris vers les a
 .t3d-pts i.on{width:24px;background:#fff}
 @media(max-width:900px){.suite.t3d{--t3d-h:446px;--t3d-w:min(296px,78vw);margin-top:20px}}
 @media print{.t3d-cmd{display:none}}
+
+/* ── Grand titre de l'accueil : « KDAC TECH, pour un art de gérer repensé. »
+   Trois lignes ; le dernier mot en italique couleur sable, souligné d'un trait (tracé par site.js, fixe sans scripts). ── */
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:500;font-display:swap;src:url(../fonts/playfair-display-latin-500-italic.woff2) format("woff2")}
+.hero h1.titre{--sable:#E8BD86;font-size:clamp(36px,4.5vw,56px);line-height:1.06;letter-spacing:-.025em;margin:0 0 22px;text-wrap:initial}
+.titre .t-l{display:block}
+.titre .t-l+.t-l{font-weight:600;color:#D5DEEA}
+.titre .t-accent{position:relative;display:inline-block;color:var(--sable);font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500;font-size:1.22em;letter-spacing:-.01em;line-height:1.05;padding-bottom:.14em}
+.titre .t-trait{position:absolute;left:-2%;bottom:0;width:106%;height:.22em;overflow:visible}
+.titre .t-trait path{fill:none;stroke:var(--sable);stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.hero-societe .lead{max-width:34ch}

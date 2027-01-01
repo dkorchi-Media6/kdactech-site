@@ -309,7 +309,16 @@ document.querySelectorAll('form.prevenir').forEach(form => {
         const h1 = col.querySelector('h1');
         const ST2 = window.SplitText;
         let reste = [...col.children].filter(e => !e.hidden);
-        if (h1 && ST2) {
+        if (h1 && h1.classList.contains('titre')) {
+          /* Accueil : les trois lignes montent, le mot en italique se précise, puis son trait se trace */
+          const trait = h1.querySelector('.t-trait path');
+          reste = reste.filter(e => e !== h1);
+          if (trait) g.set(trait, { strokeDasharray: 1, strokeDashoffset: 1 });
+          tl.from(h1.querySelectorAll('.t-l'), { autoAlpha: 0, y: 26, duration: .8, stagger: .14 });
+          tl.from(h1.querySelector('.t-accent'), { filter: 'blur(8px)', duration: .9, clearProps: 'filter' }, '<+.1');
+          if (trait) tl.to(trait, { strokeDashoffset: 0, duration: .9, ease: 'power2.inOut', clearProps: 'none' }, '-=.35');
+          tl.from(reste, { autoAlpha: 0, y: 18, stagger: .07 }, .5);
+        } else if (h1 && ST2) {
           g.registerPlugin(ST2);
           const mots = ST2.create(h1, { type: 'words', aria: 'auto' });
           reste = reste.filter(e => e !== h1);
