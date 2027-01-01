@@ -369,20 +369,25 @@ function dalles3D(g) {
   const liens = nav ? [...nav.querySelectorAll(':scope > a')] : [];
   const n = liens.length;
   if (n < 3) return;
-  const I = h => `<i${h ? ' ' + h : ''}></i>`;
-  const fiche = `<span class="e-f">${I()}<span>${I()}${I()}</span>${I()}</span>`;
-  const lots = 'v,v,,v,o,v,v,,v,v,,,v,o,v,,v,'.split(',').map(c => I(c && `class="${c}"`)).join('');
+  /* Écrans d'exemple : mêmes libellés et mêmes chiffres que les illustrations des cartes produits plus bas */
+  const L = (t, v) => `<span class="e-l"><span>${t}</span><b>${v}</b></span>`;
+  const SC = (t, v, r) => `<span class="e-sc${r ? ' ret' : ''}"><span>${t}</span><i style="--v:${v * 5}%"></i><b>${v} %</b></span>`;
+  const AF = (t, d, r) => `<span class="e-aff${r ? ' ret' : ''}"><span><b>${t}</b><span>${d}</span></span>${r ? '<em>Retenue</em>' : ''}</span>`;
   const ECRANS = [
-    ['e-erp', `<span class="e-side">${I().repeat(5)}</span><span class="e-main"><span class="e-kpi">${I().repeat(3)}</span><span class="e-chart">${[.42, .6, .5, .74, .66, .95, .8].map(v => I(`style="--v:${v}"`)).join('')}</span><span class="e-rows">${I().repeat(2)}</span></span>`],
-    ['e-chat', I('style="--w:58%"') + I('class="r" style="--w:44%"') + I('style="--w:72%"') + I('class="r v" style="--w:52%"')],
-    ['e-plan', `<span class="e-lots">${lots}</span><span class="e-prog">${I('style="--v:72%"')}${I('style="--v:46%"')}</span>`],
-    ['e-list', `<span class="e-q"></span>${fiche.repeat(3)}`]
+    ['Facture F-2027-0142', L('Ciment CPJ 45 · 40 sacs', '3 120,00') + L('Fer à béton Ø 12 · 1,2 t', '12 413,33') + L('Total HT', '15 533,33') + L('TVA 20 %', '3 106,67')
+      + '<span class="e-tot"><span>Total TTC (DH)</span><span>18 640,00</span></span><span class="e-ok">Écriture CGNC : débit = crédit</span>'],
+    ['Assistant commercial', '<span class="e-q">Quels sont mes impayés ?</span><span class="e-r"><b>3 factures en retard,</b> 148 500,00 MAD au total.<span class="e-s">Source : Komtara · 08:12</span></span>'
+      + '<span class="e-s">Carte à confirmer</span><span class="e-carte">Rappel : relancer Atlas vendredi</span><span class="e-ok">Rien ne part sans votre accord</span>'],
+    ['Faisabilité urbanistique', '<span class="e-kv"><span>Parcelle<b>2 450 m²</b></span><span>Emprise au sol max.<b>60 %</b></span><span>Hauteur autorisée<b>R+4</b></span><span>Logements estimés<b>84</b></span></span>'
+      + '<span class="e-s">Marge nette par scénario</span>' + SC('A · R+3', 14) + SC('B · R+4', 19, 1) + SC('C · bureaux', 11)],
+    ['Votre recherche', '<span class="e-chips"><span>Distribution alimentaire</span><span>Prix : 3 à 8 M DH</span><span>Apport : 30 %</span></span>'
+      + AF('Affaire A', 'Industrie · 14 M DH') + AF('Affaire B', 'Distribution · 5,2 M DH', 1) + AF('Affaire C', 'Services · 1,6 M DH') + '<span class="e-ok">Emprunt et plan à 5 ans simulés</span>']
   ];
   const el = (t, c, h) => { const e = document.createElement(t); e.className = c; if (h) e.innerHTML = h; return e; };
   const scene = el('div', 't3d-scene'), ring = el('div', 't3d-ring');
   liens.forEach((a, i) => {
-    const [c, h] = ECRANS[i % ECRANS.length];
-    const e = el('span', 'ecr ' + c, `<span class="e-bar">${I().repeat(3)}</span><span class="e-body">${h}</span>`);
+    const [t, h] = ECRANS[i % ECRANS.length];
+    const e = el('span', 'ecr', `<span class="e-bar"><i></i><i></i><i></i><b>${t}</b><em>Exemple</em></span><span class="e-body">${h}</span>`);
     e.setAttribute('aria-hidden', 'true');
     a.prepend(e); a.draggable = false; ring.append(a);
   });
@@ -390,7 +395,7 @@ function dalles3D(g) {
   const ico = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
   const cmd = el('div', 't3d-cmd',
     `<button type="button" data-d="-1" aria-label="Logiciel précédent">${ico('M15 5l-7 7 7 7')}</button>` +
-    `<span class="t3d-pts" aria-hidden="true">${I().repeat(n)}</span>` +
+    `<span class="t3d-pts" aria-hidden="true">${'<i></i>'.repeat(n)}</span>` +
     `<button type="button" data-d="1" aria-label="Logiciel suivant">${ico('M9 5l7 7-7 7')}</button>`);
   nav.append(scene, cmd);
   nav.classList.add('t3d');
