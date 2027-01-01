@@ -301,8 +301,10 @@ html.still .scene *{animation:none!important}
 .foot address{font-style:normal;line-height:1.7}
 .foot .social{display:flex;gap:10px;margin-top:16px}
 .foot .social li{margin:0}
-.foot .social a{display:grid;place-items:center;width:44px;height:44px;border:1px solid #1E3F70;border-radius:10px}
-.foot .social a:hover{border-color:#00B8F0}
+.foot .social a{display:block;width:44px;height:44px;border-radius:10px;transition:transform .15s}
+.foot .social img{display:block}
+.foot .social a:hover{transform:translateY(-2px)}
+@media(prefers-reduced-motion:reduce){.foot .social a{transition:none}.foot .social a:hover{transform:none}}
 .foot .legal{margin-top:40px;padding-top:20px;border-top:1px solid #1E3F70;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:#A9B4C0;font-family:var(--f-mono);font-size:12.5px}
 
 @media print{.top,.foot,.pause,.menu{display:none}}
