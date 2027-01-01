@@ -352,6 +352,8 @@ document.querySelectorAll('form.prevenir').forEach(form => {
             const d = getComputedStyle(b).display;
             const n = b.children.length;
             const grille = (d === 'grid' || d === 'flex') && n > 1 && n <= 12 && !b.matches('form, .actions, .scene, figure, ul.social, .legal');
+            /* la ligne légale du pied de page reste toujours visible : tout en bas, elle n'atteignait jamais le seuil d'apparition */
+            if (b.matches('.legal')) return;
             (grille ? [...b.children] : [b]).forEach(e => { if (!e.hidden && e.getBoundingClientRect().top > haut) blocs.push(e); });
           });
         });
