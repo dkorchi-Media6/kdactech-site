@@ -295,6 +295,7 @@ document.querySelectorAll('form.prevenir').forEach(form => {
     }
 
     if (g) {
+      dalles3D(g);
       const FIN = 'opacity,visibility,transform';
       const haut = innerHeight;
 
@@ -315,7 +316,7 @@ document.querySelectorAll('form.prevenir').forEach(form => {
           tl.from(mots.words, { autoAlpha: 0, y: 22, duration: .7, stagger: .045, clearProps: 'none', onComplete: () => mots.revert() });
           tl.from(reste, { autoAlpha: 0, y: 18, stagger: .07 }, .12);
         } else tl.from(reste, { autoAlpha: 0, y: 18, stagger: .07 });
-        const dalles = wrap.querySelectorAll('.suite a');
+        const dalles = wrap.querySelectorAll('.suite:not(.t3d) a');
         const cote = wrap.querySelector(':scope > .suite, :scope > .scene, :scope > .showcase, :scope > figure');
         if (cote) tl.from(cote, { autoAlpha: 0, y: 24 }, .15);
         if (dalles.length) tl.from(dalles, { autoAlpha: 0, x: 22, stagger: .08 }, .3);
@@ -357,4 +358,148 @@ document.querySelectorAll('form.prevenir').forEach(form => {
       }
     }
   }
+}
+
+/* Dalles des logiciels en 3D (accueil) : les 4 dalles deviennent un manège qui tourne, chacune avec un écran
+   du logiciel dessiné en CSS. Chaque dalle porte sa propre perspective (même point de fuite, ordre par z-index) :
+   plus sûr que preserve-3d, qui découpe mal les dalles qui se croisent. Pause au survol, au clavier et par le bouton ; glisser au doigt ou à la souris.
+   Sans GSAP ou si le visiteur a demandé moins d'animations, rien ne change : la liste d'origine reste. */
+function dalles3D(g) {
+  const nav = document.querySelector('.hero .suite');
+  const liens = nav ? [...nav.querySelectorAll(':scope > a')] : [];
+  const n = liens.length;
+  if (n < 3) return;
+  const I = h => `<i${h ? ' ' + h : ''}></i>`;
+  const fiche = `<span class="e-f">${I()}<span>${I()}${I()}</span>${I()}</span>`;
+  const lots = 'v,v,,v,o,v,v,,v,v,,,v,o,v,,v,'.split(',').map(c => I(c && `class="${c}"`)).join('');
+  const ECRANS = [
+    ['e-erp', `<span class="e-side">${I().repeat(5)}</span><span class="e-main"><span class="e-kpi">${I().repeat(3)}</span><span class="e-chart">${[.42, .6, .5, .74, .66, .95, .8].map(v => I(`style="--v:${v}"`)).join('')}</span><span class="e-rows">${I().repeat(2)}</span></span>`],
+    ['e-chat', I('style="--w:58%"') + I('class="r" style="--w:44%"') + I('style="--w:72%"') + I('class="r v" style="--w:52%"')],
+    ['e-plan', `<span class="e-lots">${lots}</span><span class="e-prog">${I('style="--v:72%"')}${I('style="--v:46%"')}</span>`],
+    ['e-list', `<span class="e-q"></span>${fiche.repeat(3)}`]
+  ];
+  const el = (t, c, h) => { const e = document.createElement(t); e.className = c; if (h) e.innerHTML = h; return e; };
+  const scene = el('div', 't3d-scene'), ring = el('div', 't3d-ring');
+  liens.forEach((a, i) => {
+    const [c, h] = ECRANS[i % ECRANS.length];
+    const e = el('span', 'ecr ' + c, `<span class="e-bar">${I().repeat(3)}</span><span class="e-body">${h}</span>`);
+    e.setAttribute('aria-hidden', 'true');
+    a.prepend(e); a.draggable = false; ring.append(a);
+  });
+  scene.append(ring);
+  const ico = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  const PAUSE = ico('M9 6v12M15 6v12'), LIRE = ico('M8 5.5v13l11-6.5z');
+  const cmd = el('div', 't3d-cmd',
+    `<button type="button" data-d="-1" aria-label="Logiciel précédent">${ico('M15 5l-7 7 7 7')}</button>` +
+    `<span class="t3d-pts" aria-hidden="true">${I().repeat(n)}</span>` +
+    `<button type="button" class="t3d-p" aria-pressed="false" aria-label="Mettre la rotation en pause">${PAUSE}</button>` +
+    `<button type="button" data-d="1" aria-label="Logiciel suivant">${ico('M9 5l7 7-7 7')}</button>`);
+  nav.append(scene, cmd);
+  nav.classList.add('t3d');
+  const pts = [...cmd.querySelectorAll('.t3d-pts i')], bPause = cmd.querySelector('.t3d-p');
+
+  const inc = { x: 0, y: 0 };         // inclinaison vers la souris, en degrés
+  const etat = { p: -1.4 };           // position du manège, en nombre de dalles
+  let cible = 0, W = 276, R = 200, devant = -1, minuterie = null;
+  const arrets = { survol: false, clavier: false, bouton: false, loin: false, glisse: false, onglet: false };
+  const ecart = i => { let d = ((i - etat.p) % n + n) % n; if (d > n / 2) d -= n; return d; };
+  const mesurer = () => { W = liens[0].offsetWidth || W; R = Math.max(60, Math.min(W * .76, (scene.clientWidth - W * .46) / 2)); };
+  function rendre() {
+    const pas = 2 * Math.PI / n;
+    liens.forEach((a, i) => {
+      const d = ecart(i), k = Math.abs(d);
+      const ry = Math.max(-100, Math.min(100, d * 50));
+      /* le bord intérieur d'une dalle de côté ne doit jamais passer devant la dalle de face (petits écrans) */
+      const x = Math.sin(d * pas) * R, z = Math.min((Math.cos(d * pas) - 1) * R, -Math.abs(Math.sin(ry * Math.PI / 180)) * W / 2 - 14 * Math.min(k, 1));
+      a.style.transform = `perspective(1150px) rotateX(${inc.x.toFixed(2)}deg) rotateY(${inc.y.toFixed(2)}deg) translate3d(${x.toFixed(1)}px,0,${z.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg)`;
+      const o = k <= 1.08 ? 1 : Math.max(0, 1 - (k - 1.08) / .5);
+      a.style.opacity = o.toFixed(3);
+      a.style.visibility = o < .02 ? 'hidden' : '';
+      a.style.zIndex = String(100 - Math.round(k * 20));
+      a.style.setProperty('--t3d-dim', Math.min(.5, k * .4).toFixed(3));
+    });
+    const f = ((Math.round(etat.p) % n) + n) % n;
+    if (f !== devant) {
+      devant = f;
+      liens.forEach((a, i) => a.classList.toggle('on', i === f));
+      pts.forEach((p, i) => p.classList.toggle('on', i === f));
+    }
+  }
+  function planifier() {
+    if (minuterie) minuterie.kill();
+    minuterie = null;
+    if (Object.values(arrets).some(Boolean)) return;
+    minuterie = g.delayedCall(3.2, () => aller(cible + 1));
+  }
+  function aller(k, duree = 1.15) {
+    cible = k;
+    if (minuterie) minuterie.kill();
+    g.to(etat, { p: k, duration: duree, ease: 'power3.inOut', overwrite: true, onUpdate: rendre, onComplete: planifier });
+  }
+  const versDalle = i => aller(Math.round(etat.p) + Math.round(ecart(i)));
+  const arret = (nom, v) => { arrets[nom] = v; planifier(); };
+
+  cmd.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b === bPause) {
+      const v = !arrets.bouton;
+      b.setAttribute('aria-pressed', String(v));
+      b.setAttribute('aria-label', v ? 'Relancer la rotation' : 'Mettre la rotation en pause');
+      b.innerHTML = v ? LIRE : PAUSE;
+      arret('bouton', v);
+    } else aller(cible + Number(b.dataset.d), .9);
+  });
+  /* Un clic sur une dalle de côté l'amène devant ; un clic sur celle de devant ouvre sa page */
+  let aGlisse = false;
+  liens.forEach((a, i) => {
+    a.addEventListener('click', e => {
+      if (aGlisse) { e.preventDefault(); return; }
+      if (i !== devant && !e.metaKey && !e.ctrlKey) { e.preventDefault(); versDalle(i); }
+    });
+    a.addEventListener('focus', () => { if (a.matches(':focus-visible')) versDalle(i); });
+  });
+  nav.addEventListener('focusin', () => arret('clavier', nav.matches(':has(:focus-visible)')));
+  nav.addEventListener('focusout', () => arret('clavier', false));
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    nav.addEventListener('pointerenter', () => arret('survol', true));
+    nav.addEventListener('pointerleave', () => { arret('survol', false); g.to(inc, { x: 0, y: 0, duration: .8, ease: 'power3.out', overwrite: true, onUpdate: rendre }); });
+    /* Le manège s'incline légèrement vers la souris */
+    scene.addEventListener('pointermove', e => {
+      const r = scene.getBoundingClientRect();
+      g.to(inc, { y: ((e.clientX - r.left) / r.width - .5) * 9, x: -((e.clientY - r.top) / r.height - .5) * 7, duration: .6, ease: 'power3.out', overwrite: true, onUpdate: rendre });
+    });
+  }
+  /* Glisser à la souris ou au doigt */
+  let x0 = 0, p0 = 0, suivi = null;
+  scene.addEventListener('pointerdown', e => {
+    if (e.button) return;
+    suivi = e.pointerId; x0 = e.clientX; p0 = etat.p; aGlisse = false;
+  });
+  scene.addEventListener('pointermove', e => {
+    if (e.pointerId !== suivi) return;
+    const dx = e.clientX - x0;
+    if (!aGlisse && Math.abs(dx) < 8) return;
+    if (!aGlisse) { aGlisse = true; g.killTweensOf(etat); scene.classList.add('glisse'); scene.setPointerCapture(suivi); arret('glisse', true); }
+    etat.p = p0 - dx / (W * .85);
+    rendre();
+  });
+  const lacher = e => {
+    if (e.pointerId !== suivi) return;
+    suivi = null;
+    if (!aGlisse) return;
+    scene.classList.remove('glisse');
+    arrets.glisse = false;
+    aller(Math.round(etat.p), .6);
+    setTimeout(() => { aGlisse = false; }, 0);
+  };
+  scene.addEventListener('pointerup', lacher);
+  scene.addEventListener('pointercancel', lacher);
+
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => arret('loin', !es[0].isIntersecting), { threshold: .2 }).observe(scene);
+  document.addEventListener('visibilitychange', () => arret('onglet', document.hidden));
+  addEventListener('resize', () => { mesurer(); rendre(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { mesurer(); rendre(); });
+  mesurer(); rendre();
+  aller(0, 1.7);                       // entrée : le manège arrive en tournant
 }
