@@ -1,5 +1,5 @@
 {
- "maj": "2027-01-01T07:47Z",
+ "maj": "2027-01-02T07:47Z",
  "infos": [
   {
    "titre": "SpaceX lance Grok 5 en bêta, son nouveau modèle d’IA pour le code et l’ingénierie",
@@ -17,6 +17,12 @@
    "titre": "Xiaomi présente Xiaomi-Robotics-2, un modèle d’IA destiné aux robots polyvalents",
    "url": "https://robotics.xiaomi.com/xiaomi-robotics-2.html",
    "source": "Xiaomi",
+   "date": "2026-12-30"
+  },
+  {
+   "titre": "Alibaba Cloud ajoute Qwen-Audio-4, des modèles d’IA pour la voix et la transcription",
+   "url": "https://help.aliyun.com/zh/model-studio/newly-released-models",
+   "source": "Alibaba Cloud",
    "date": "2026-12-30"
   },
   {
@@ -53,12 +59,6 @@
    "titre": "Mistral AI dévoile Mistral 5 Nano et Flash en préversion, avec NVIDIA",
    "url": "https://mistral.ai/news/mistral-5/",
    "source": "Mistral AI",
-   "date": "2026-12-17"
-  },
-  {
-   "titre": "Meta ouvre Muse Realtime Voice, son modèle de conversation vocale, aux développeurs",
-   "url": "https://research.meta.ai/blog/muse-realtime-voice",
-   "source": "Meta",
    "date": "2026-12-17"
   }
  ]
